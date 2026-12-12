@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>Bruno Cullen: Portfolio Prototype</title>
+<title>Bruno Cullen | Senior Product Designer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -25,7 +25,7 @@ html,body{overflow-x:hidden}
 @supports (overflow:clip){html,body{overflow-x:clip}}
 body{margin:0;font-family:'Noto Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
 /* No grid or flex child may force the page wider than the screen: navigation and layout always win over content size */
-.cases>*,.grid>*,.gallery-grid>*,.video-grid>*,.proj-content>*,.proj-content-2col>*,.diario-cols>*,.diario-facts>*,.proj-meta-grid>*,.proj-nav>*,.contact-grid>*,.about-grid>*,.process-grid>*,.steps>*,.detail-grid>*,.stats>*{min-width:0}
+.cases>*,.grid>*,.gallery-grid>*,.video-grid>*,.proj-content>*,.proj-content-2col>*,.diario-cols>*,.diario-facts>*,.proj-meta-grid>*,.proj-nav>*,.contact-grid>*,.about-grid>*,.process-grid>*,.detail-grid>*,.stats>*{min-width:0}
 .proj-media figure{min-width:0}
 .pill{max-width:100%}
 h1,h2,h3,h4{font-family:'Noto Sans',system-ui,sans-serif;line-height:1.2;margin:0}
@@ -191,17 +191,6 @@ img{max-width:100%;display:block}
 .process-card li{font-size:13.5px;padding-left:16px;position:relative;color:var(--ink2)}
 .process-card li::before{content:"•";position:absolute;left:0;color:var(--accent);font-weight:600}
 
-/* FRAMER / ANIMATION */
-.code-card{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--radius);padding:34px 28px;margin-top:28px}
-@media(min-width:768px){.code-card{padding:40px 36px}}
-.code-card h3{font-size:18px;margin:0 0 12px;line-height:1.35}
-.code-card p{color:var(--muted);font-size:14px;margin:0 0 20px;max-width:640px;line-height:1.7}
-.code-card pre{background:var(--bg-alt);border:1px solid var(--line);border-radius:10px;padding:20px;overflow-x:auto;font-family:'Noto Sans Mono',monospace;font-size:12.5px;line-height:1.7;color:var(--ink2);margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
-.steps{display:grid;gap:22px;margin-top:28px}
-@media(min-width:768px){.steps{grid-template-columns:repeat(4,1fr)}}
-.step{border:1px solid var(--line);border-radius:12px;padding:28px;background:var(--surface)}
-.step b{display:block;color:var(--accent);font-size:12.5px;margin-bottom:10px}
-.step span{font-size:13.5px;line-height:1.6;color:var(--ink2)}
 
 /* ABOUT */
 .about-grid{display:grid;gap:40px}
@@ -496,37 +485,6 @@ footer a{font-weight:600;text-decoration:none}
     </div>
   </section>
 
-  <!-- FRAMER / ANIMATIONS -->
-  <section class="section" id="animacoes" data-page="about">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="kicker" data-i18n="anim_kicker">Animations</span>
-        <h2 data-i18n="anim_h2">A light entrance on the cards, the Framer way</h2>
-        <p data-i18n="anim_p">A light fade and rise on the featured cards. The Framer Appear effect, built with Motion.</p>
-      </div>
-      <div class="code-card reveal">
-        <h3 data-i18n="anim_card_h">The same effect, ready to paste into Framer</h3>
-        <p data-i18n="anim_card_p">Motion component, ready to paste into Framer.</p>
-        <pre>// Framer / Motion: smooth card entrance
-import { motion } from "framer-motion"
-
-&lt;motion.div
-  initial={{ opacity: 0, y: 16 }}
-  whileInView={{ opacity: 1, y: 0 }}
-  viewport={{ once: true, amount: 0.15 }}
-  transition={{ duration: 0.55, ease: [0.22, 0.61, 0.36, 1], delay: index * 0.09 }}
-&gt;
-  {/* card content */}
-&lt;/motion.div&gt;</pre>
-      </div>
-      <div class="steps">
-        <div class="step reveal"><b data-i18n="step_b1">Step 1</b><span data-i18n="step1">You approve texts and section order here.</span></div>
-        <div class="step reveal" style="--d:80ms"><b data-i18n="step_b2">Step 2</b><span data-i18n="step2">We replicate layout, colors and font in Framer.</span></div>
-        <div class="step reveal" style="--d:160ms"><b data-i18n="step_b3">Step 3</b><span data-i18n="step3">We upload real screens, watermarked, and case videos.</span></div>
-        <div class="step reveal" style="--d:240ms"><b data-i18n="step_b4">Step 4</b><span data-i18n="step4">We publish on brunocullen.com and test on mobile.</span></div>
-      </div>
-    </div>
-  </section>
 
   <!-- ABOUT -->
   <section class="section" id="sobre" data-page="about">
@@ -556,7 +514,6 @@ import { motion } from "framer-motion"
             <div class="skill-group"><h4 data-i18n="sg3">Tech &amp; Business</h4><div class="tags"><span class="tag">HTML / Web</span><span class="tag">WordPress</span><span class="tag" data-i18n="tag_mkt">Marketing &amp; Advertising</span><span class="tag" data-i18n="tag_sales">Consultative sales</span><span class="tag" data-i18n="tag_ai">AI applied to design</span><span class="tag" data-i18n="tag_a11y">Accessibility</span></div></div>
             <div class="skill-group"><h4 data-i18n="sg4">Education</h4><div class="tags"><span class="tag" data-i18n="tag_deg1">Bachelor degree in Marketing and Advertising</span><span class="tag" data-i18n="tag_deg2">Technical degree in Technology</span></div></div>
             <a class="btn btn-ghost" href="#contato" style="width:100%;margin-top:24px" data-nav="home" data-scroll="contato" data-i18n="cv_btn">Request CV in PDF</a>
-            <p style="font-size:12px;color:var(--muted);margin:14px 0 0;line-height:1.6" data-i18n="cv_note">On the final site, this button downloads the PDF.</p>
           </div>
         </div>
       </div>
@@ -606,7 +563,7 @@ import { motion } from "framer-motion"
   <div class="wrap" style="display:block">
     <div class="logo-band"><img src="assets/e156cfe8aef9ba2b.png" alt="Cleave Studios: Design. Insight. Growth"></div>
     <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center">
-    <p data-i18n="footer_l">© Bruno Cullen · Cleave Studios · Prototype for approval</p>
+    <p data-i18n="footer_l">© Bruno Cullen · Cleave Studios</p>
     <p><a href="#inicio" data-nav="home" data-i18n="footer_top">Back to top ↑</a> &nbsp;·&nbsp; <a href="https://www.brunocullen.com" target="_blank" rel="noopener" data-i18n="footer_site">Current site ↗</a></p>
     </div>
   </div>
@@ -633,7 +590,7 @@ import { motion } from "framer-motion"
 var LANG='en';
 var I18N={
 en:{
- title:'Bruno Cullen: Portfolio Prototype',
+ title:'Bruno Cullen | Senior Product Designer',
  nav_home:'Home',nav_work:'Work',nav_all:'All projects',nav_process:'Process',nav_about:'About & Resume',nav_contact:'Let’s talk',nav_work_m:'Featured work',nav_contact_m:'Contact',
  hero_h1:'Real Design Requires <span class="cracked" data-text="Breaking">Breaking</span> rules',
  hero_subtitle:'Solving real problems, not only aesthetics.',
@@ -651,10 +608,6 @@ en:{
  p1_num:'01 · Sprints',p1_p:'Lean sprints to find the real problem and validate fast.',p1_l1:'Shared vision across product and tech',p1_l2:'Ideas validated without heavy investment',p1_l3:'Clear, measurable next steps',
  p2_num:'02 · Systems',p2_p:'Reusable components and living documentation for a consistent, scalable product.',p2_l1:'Faster development with reusable components',p2_l2:'Visual and UX consistency across the product',p2_l3:'Documentation that connects design and code',
  p3_num:'03 · Prototypes',p3_h:'Prototypes that feel real',p3_p:'Interactive prototypes tested with users before development.',p3_l1:'User feedback before development',p3_l2:'Clearer handoff for developers',p3_l3:'Less rework after launch',
- anim_kicker:'Animations',anim_h2:'A light entrance on the cards, the Framer way',anim_p:'A light fade and rise on the featured cards. The Framer Appear effect, built with Motion.',
- anim_card_h:'The same effect, ready to paste into Framer',anim_card_p:'Motion component, ready to paste into Framer.',
- step_b1:'Step 1',step_b2:'Step 2',step_b3:'Step 3',step_b4:'Step 4',
- step1:'You approve texts and section order here.',step2:'We replicate layout, colors and font in Framer.',step3:'We upload real screens, watermarked, and case videos.',step4:'We publish on brunocullen.com and test on mobile.',
  about_kicker:'About & Resume',about_h2:'Senior is not time served. It is range that solves.',
  about_p1:'Technical degree in technology, bachelor in Marketing and Advertising. A background across sales, agencies, marketing, systems, web, UI/UX and audiovisual, so I can talk to business, design and engineering in the same meeting.',
  about_p2:'Recent focus: Product Design for complex products, platforms, dashboards, design systems and onboarding video.',
@@ -665,7 +618,7 @@ en:{
  book_h:'Why is Milo here?',book_p:'A complete author project: create, produce, publish and promote, in two languages.',
  skills_h:'Skills',sg1:'Product & UX',sg2:'Design & Motion',sg3:'Tech & Business',sg4:'Education',
  tag_proto:'Prototyping',tag_usab:'Usability testing',tag_video:'Video editing',tag_tut:'Tutorials & Screencast',tag_mkt:'Marketing & Advertising',tag_sales:'Consultative sales',tag_ai:'AI applied to design',tag_a11y:'Accessibility',tag_deg1:'Bachelor degree in Marketing and Advertising',tag_deg2:'Technical degree in Technology',
- cv_btn:'Request CV in PDF',cv_note:'On the final site, this button downloads the PDF.',
+ cv_btn:'Request CV in PDF',
  contact_kicker:'Contact',contact_h2:'Shall we talk about your product?',contact_p:'Senior roles, freelance, UX/UI, design systems and onboarding video. I reply personally.',
  c1_h:'Straight to the point',c1_p:'Use the form, or visit the current site.',copy_btn:'Copy site address',
  c1_note:'The form generates a ready message to paste into your email.',
@@ -674,7 +627,7 @@ en:{
  form_h:'Send a message',form_p:'Fill it in. The message opens ready in your email.',
  f_name:'Your name',f_name_ph:'E.g.: Ana, product manager',f_type:'Type of opportunity',opt1:'Senior role, Product Design / UX/UI',opt2:'Freelance / Project',opt3:'Platform consulting / Design System',opt4:'Video / Onboarding',opt5:'Other',
  f_msg:'Message',f_msg_ph:'Say in 2 or 3 lines what you need and the deadline...',form_btn:'Generate ready message',
- footer_l:'© Bruno Cullen · Cleave Studios · Prototype for approval',footer_top:'Back to top ↑',footer_site:'Current site ↗',
+ footer_l:'© Bruno Cullen · Cleave Studios',footer_top:'Back to top ↑',footer_site:'Current site ↗',
  modal_cta:'I want a project like this',modal_back:'Back to projects',
  open_case:'Open case →',view_final:'Open project →',concept:'Concept',full_case:'Full case',campaigns:'Campaigns',
  d_briefing:'Reconstructed briefing',d_problem:'The problem',d_deliver:'Deliverables',d_did:'What I did',d_result:'Result',close:'Close',
@@ -687,7 +640,7 @@ en:{
  msg_subject:'Subject',msg_hello:'Hello, Bruno!',msg_note:'(On the final site, this button sends straight to your confirmed email.)',menu_open:'Open menu',menu_close:'Close menu'
 },
 pt:{
- title:'Bruno Cullen: Protótipo de Portfólio',
+ title:'Bruno Cullen | Senior Product Designer',
  nav_home:'Início',nav_work:'Trabalhos',nav_all:'Todos os projetos',nav_process:'Processo',nav_about:'Sobre & Currículo',nav_contact:'Falar comigo',nav_work_m:'Trabalhos em destaque',nav_contact_m:'Contato',
  hero_h1:'Um design de verdade exige <span class="cracked" data-text="quebrar">quebrar</span> regras',
  hero_subtitle:'Resolvendo problemas reais, não só estética.',
@@ -705,10 +658,6 @@ pt:{
  p1_num:'01 · Sprints',p1_p:'Sprints enxutos para achar o problema real e validar rápido.',p1_l1:'Visão alinhada entre produto e tech',p1_l2:'Ideias validadas sem investimento pesado',p1_l3:'Próximos passos claros e mensuráveis',
  p2_num:'02 · Sistemas',p2_p:'Componentes reutilizáveis e documentação viva para um produto consistente e escalável.',p2_l1:'Dev mais rápido com componentes reutilizáveis',p2_l2:'Consistência visual e de UX em todo o produto',p2_l3:'Documentação que conecta design e código',
  p3_num:'03 · Protótipos',p3_h:'Protótipos que parecem reais',p3_p:'Protótipos interativos testados com usuário antes de desenvolver.',p3_l1:'Feedback de usuário antes de desenvolver',p3_l2:'Handoff mais claro para desenvolvedores',p3_l3:'Menos retrabalho depois do lançamento',
- anim_kicker:'Animações',anim_h2:'Entrada leve nos cards, do jeito do Framer',anim_p:'Fade e subida leve nos cards de destaque. O efeito Appear do Framer, feito com Motion.',
- anim_card_h:'O mesmo efeito, pronto para colar no Framer',anim_card_p:'Componente em Motion, pronto para colar no Framer.',
- step_b1:'Passo 1',step_b2:'Passo 2',step_b3:'Passo 3',step_b4:'Passo 4',
- step1:'Você aprova textos e ordem das seções.',step2:'Replicamos layout, cores e fonte no Framer.',step3:'Subimos telas reais com marca d’água e vídeos dos cases.',step4:'Publicamos em brunocullen.com e testamos no celular.',
  about_kicker:'Sobre & Currículo',about_h2:'Sênior não é tempo de casa. É repertório que resolve.',
  about_p1:'Formação técnica em tecnologia e bacharelado em Marketing e Publicidade. Trajetória por vendas, agências, marketing, sistemas, web, UI/UX e audiovisual, para conversar com negócio, design e engenharia na mesma reunião.',
  about_p2:'Foco recente: Product Design para produtos complexos, plataformas, dashboards, design systems e vídeo de onboarding.',
@@ -719,7 +668,7 @@ pt:{
  book_h:'Por que o Milo está aqui?',book_p:'Projeto autoral completo: criar, produzir, publicar e promover, em dois idiomas.',
  skills_h:'Competências',sg1:'Produto & UX',sg2:'Design & Motion',sg3:'Tech & Negócio',sg4:'Formação',
  tag_proto:'Prototipação',tag_usab:'Testes de usabilidade',tag_video:'Edição de vídeo',tag_tut:'Tutoriais & Screencast',tag_mkt:'Marketing & Publicidade',tag_sales:'Vendas consultivas',tag_ai:'IA aplicada a design',tag_a11y:'Acessibilidade',tag_deg1:'Bacharelado em Marketing e Publicidade',tag_deg2:'Técnico em Tecnologia',
- cv_btn:'Pedir CV em PDF',cv_note:'No site final, este botão baixa o PDF.',
+ cv_btn:'Pedir CV em PDF',
  contact_kicker:'Contato',contact_h2:'Vamos conversar sobre o seu produto?',contact_p:'Vagas sênior, freelas, UX/UI, design system e vídeo de onboarding. Respondo pessoalmente.',
  c1_h:'Direto ao ponto',c1_p:'Use o formulário, ou acesse o site atual.',copy_btn:'Copiar endereço do site',
  c1_note:'O formulário gera a mensagem pronta para colar no seu e-mail.',
@@ -728,7 +677,7 @@ pt:{
  form_h:'Enviar uma mensagem',form_p:'Preencha. A mensagem abre pronta no seu e-mail.',
  f_name:'Seu nome',f_name_ph:'Ex.: Ana, gerente de produto',f_type:'Tipo de oportunidade',opt1:'Vaga sênior, Product Design / UX/UI',opt2:'Freela / Projeto',opt3:'Consultoria de plataforma / Design System',opt4:'Vídeo / Onboarding',opt5:'Outro',
  f_msg:'Mensagem',f_msg_ph:'Conte em 2 a 3 linhas o que você precisa e o prazo...',form_btn:'Gerar mensagem pronta',
- footer_l:'© Bruno Cullen · Cleave Studios · Protótipo para aprovação',footer_top:'Voltar ao topo ↑',footer_site:'Site atual ↗',
+ footer_l:'© Bruno Cullen · Cleave Studios',footer_top:'Voltar ao topo ↑',footer_site:'Site atual ↗',
  modal_cta:'Quero um projeto assim',modal_back:'Voltar aos projetos',
  open_case:'Abrir case →',view_final:'Abrir projeto →',concept:'Conceito',full_case:'Case completo',campaigns:'Campanhas',
  d_briefing:'Briefing reconstruído',d_problem:'O problema',d_deliver:'Entregas',d_did:'O que eu fiz',d_result:'Resultado',close:'Fechar',
