@@ -1,0 +1,1169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Bruno Cullen: Portfolio Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFFFF; --bg-alt:#F8FAFC; --surface:#FFFFFF;
+  --ink:#1D1D1B; --ink2:#3F3F3B; --muted:#66665F; --line:#EFEDE7; --line2:#E4E2DA;
+  --accent:#2563EB; --accent-dark:#1D4ED8; --accent-soft:#EFF6FF;
+  --radius:12px;
+  --shadow:0 1px 2px rgba(29,29,27,.04); --shadow-lg:0 8px 24px rgba(29,29,27,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#111827; --bg-alt:#1F2937; --surface:#1F2937; --ink:#F9FAFB; --ink2:#D1D5DB; --muted:#9CA3AF; --line:#2B3543; --line2:#39434F; --accent:#60A5FA; --accent-dark:#93C5FD; --accent-soft:#1E3A5F; --shadow:0 1px 2px rgba(0,0,0,.2); --shadow-lg:0 8px 24px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+html,body{overflow-x:hidden}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+body{margin:0;font-family:'Noto Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+/* No grid or flex child may force the page wider than the screen: navigation and layout always win over content size */
+.cases>*,.grid>*,.gallery-grid>*,.video-grid>*,.proj-content>*,.proj-content-2col>*,.diario-cols>*,.diario-facts>*,.proj-meta-grid>*,.proj-nav>*,.contact-grid>*,.about-grid>*,.process-grid>*,.steps>*,.detail-grid>*,.stats>*{min-width:0}
+.proj-media figure{min-width:0}
+.pill{max-width:100%}
+h1,h2,h3,h4{font-family:'Noto Sans',system-ui,sans-serif;line-height:1.2;margin:0}
+a{color:inherit} button{font-family:inherit;cursor:pointer}
+strong,b{font-weight:600}
+img{max-width:100%;display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+@media(min-width:768px){.wrap{padding:0 28px}}
+
+/* NAV */
+.topbar{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:62px}
+.logo{font-weight:600;font-size:17px;text-decoration:none;display:flex;align-items:center;letter-spacing:-.01em}
+.logo small{display:block;font-size:11px;color:var(--muted);font-weight:500;line-height:1.2}
+.navlinks{display:none;gap:2px}
+@media(min-width:820px){.navlinks{display:flex}}
+.navlinks a{text-decoration:none;font-size:14px;font-weight:600;padding:9px 13px;border-radius:8px;color:var(--ink2)}
+.navlinks a:hover{background:var(--bg-alt);color:var(--ink)}
+.navlinks a.active{color:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:10px;font-weight:600;font-size:14px;text-decoration:none;border:1px solid transparent;transition:background .18s,border-color .18s}
+.btn-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn-primary:hover{background:var(--accent-dark);border-color:var(--accent-dark);color:#fff}
+.btn-accent{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn-accent:hover{background:var(--accent-dark)}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line2)}
+.btn-ghost:hover{border-color:var(--muted)}
+.menu-btn{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;font-size:19px;flex-shrink:0}
+@media(min-width:820px){.menu-btn{display:none}}
+@media(max-width:600px){.topbar .btn-primary{display:none}}
+.mobile-nav{display:none;border-top:1px solid var(--line);padding:10px 20px 14px;background:var(--bg)}
+.mobile-nav.open{display:block}
+.mobile-nav a{display:flex;align-items:center;min-height:46px;text-decoration:none;font-weight:600;border-bottom:1px solid var(--line);font-size:15px}
+.mobile-nav a:last-child{border:none}
+
+/* LANGUAGE TOGGLE */
+.lang-toggle{display:flex;border:1px solid var(--line2);border-radius:999px;overflow:hidden;background:var(--surface);flex-shrink:0}
+.lang-toggle button{border:none;background:transparent;padding:5px 10px;font-size:12px;font-weight:600;color:var(--muted);min-height:30px;line-height:1}
+.lang-toggle button.active{background:var(--accent);color:#fff}
+
+/* HERO */
+.hero{padding:52px 0 48px}
+@media(min-width:768px){.hero{padding:68px 0 56px}}
+@media(max-width:767px){
+  .hero{min-height:calc(100svh - 63px);min-height:calc(100dvh - 63px);display:flex;flex-direction:column;padding:32px 0 36px}
+  .hero .wrap{width:100%;flex:1;display:flex;flex-direction:column}
+  .hero-grid{flex:1;display:flex;flex-direction:column}
+  .hero-grid>div{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+  .eyebrow{margin-bottom:0}
+  .hero h1{margin-bottom:0}
+  .hero-subtitle{margin-bottom:0}
+  .hero-lead{margin-bottom:0}
+  .hero-ctas{margin-bottom:0;gap:14px}
+  .hero-meta{margin-top:0}
+}
+.hero-grid{max-width:720px}
+.eyebrow{font-size:13px;font-weight:600;color:var(--accent);margin:0 0 18px;letter-spacing:.02em}
+.hero h1{font-size:clamp(32px,4.6vw,46px);line-height:1.18;letter-spacing:-.02em;font-weight:600;margin:0 0 20px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.cracked{position:relative;display:inline-block;color:transparent;white-space:nowrap}
+.cracked::before,.cracked::after{content:attr(data-text);position:absolute;left:0;top:0;width:100%;height:100%;color:var(--accent);pointer-events:none}
+.cracked::before{clip-path:polygon(0 0,100% 0,100% 40%,80% 47%,66% 36%,53% 51%,39% 42%,25% 55%,11% 46%,0 54%);transform:translate(-.045em,-.024em) rotate(-1.2deg);transform-origin:18% 50%;animation:crackTop 7s cubic-bezier(.22,.61,.36,1) 1.5s both}
+.cracked::after{clip-path:polygon(0 54%,11% 46%,25% 55%,39% 42%,53% 51%,66% 36%,80% 47%,100% 40%,100% 100%,0 100%);transform:translate(.045em,.03em) rotate(.8deg);transform-origin:82% 50%;animation:crackBottom 7s cubic-bezier(.22,.61,.36,1) 1.5s both}
+@keyframes crackTop{0%{transform:translate(0,0) rotate(0deg)}100%{transform:translate(-.045em,-.024em) rotate(-1.2deg)}}
+@keyframes crackBottom{0%{transform:translate(0,0) rotate(0deg)}100%{transform:translate(.045em,.03em) rotate(.8deg)}}
+@media (prefers-reduced-motion: reduce){ .cracked::before,.cracked::after{animation:none} }
+.hero-subtitle{font-size:clamp(19px,2.5vw,23px);line-height:1.5;font-weight:500;color:var(--ink);letter-spacing:-.01em;margin:0 0 22px}
+.hero-lead{font-size:17px;line-height:1.75;color:var(--ink2);margin:0 0 34px}
+.hero-lead strong{color:var(--ink)}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--ink2)}
+.chip i{width:7px;height:7px;border-radius:50%;background:#22A06B;display:inline-block;flex-shrink:0}
+.hero-media{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:#0B1526}
+.hero-media video{width:100%;height:100%;min-height:240px;object-fit:cover;display:block;aspect-ratio:16/10}
+.hero-media figcaption{padding:12px 16px;font-size:13px;color:var(--muted);background:var(--surface);border-top:1px solid var(--line)}
+.stats{display:flex;flex-wrap:wrap;gap:16px 36px;margin-top:44px;padding-top:28px;border-top:1px solid var(--line)}
+.stat strong{display:block;font-size:24px;line-height:1.1;font-weight:600;letter-spacing:-.02em}
+.stat strong span{color:var(--accent);font-size:16px;font-weight:600}
+.stat span.lbl{display:block;margin-top:3px;font-size:13px;color:var(--muted);line-height:1.45;max-width:190px}
+
+/* CLIENTS */
+.clients{padding:8px 0 4px}
+.clients-track{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 4px}
+.client{font-weight:600;font-size:13.5px;color:var(--muted);padding:4px 12px;white-space:nowrap}
+
+/* SECTIONS */
+.section{padding:60px 0}
+@media(min-width:768px){.section{padding:76px 0}}
+.section-alt{background:var(--bg-alt);background:color-mix(in srgb, var(--bg-alt) 62%, transparent)}
+.sec-head{margin-bottom:40px;max-width:680px}
+.sec-head h2{font-size:clamp(24px,3.2vw,32px);line-height:1.25;letter-spacing:-.02em;font-weight:600;margin:0 0 16px}
+.sec-head p{color:var(--muted);margin:0;font-size:15.5px;line-height:1.7}
+.kicker{font-size:13px;font-weight:600;color:var(--accent);display:block;margin-bottom:14px;letter-spacing:.02em}
+
+/* REVEAL ANIMATION */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s cubic-bezier(.22,.61,.36,1);transition-delay:var(--d,0ms)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+}
+
+/* CARD ENTRANCE: runs on load, always ends fully visible */
+@keyframes cardIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.case-card,.proj{animation:cardIn .5s cubic-bezier(.22,.61,.36,1) both;animation-delay:var(--d,0ms)}
+@media (prefers-reduced-motion: reduce){ .case-card,.proj{animation:none} }
+
+/* FEATURED CASES */
+.cases{display:grid;gap:32px}
+@media(min-width:820px){.cases{grid-template-columns:1fr 1fr}}
+.case-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;text-align:left;width:100%;padding:0;display:block;transition:border-color .2s}
+.case-card:hover{border-color:color-mix(in srgb, var(--accent) 32%, var(--line))}
+.case-media{position:relative;overflow:hidden;background:var(--bg-alt)}
+.case-media img{width:100%;height:auto;object-fit:contain;display:block}
+.case-media video{width:100%;height:auto;object-fit:contain;display:block;background:#EFF6FF}
+.case-media .wm{position:absolute;bottom:10px;right:10px;font-size:10.5px;font-weight:600;color:#fff;background:rgba(0,0,0,.45);padding:4px 8px;border-radius:6px;letter-spacing:.02em}
+.case-media-fallback{display:flex;align-items:center;padding:32px;min-height:220px;aspect-ratio:16/9}
+.case-media-fallback h3{color:#fff;font-size:22px;line-height:1.25;font-weight:600;max-width:420px}
+.v-agora{background:#2563EB}
+.v-buzz{background:#1E40AF}
+.case-body{padding:34px 28px 36px}
+@media(min-width:768px){.case-body{padding:36px 36px 40px}}
+.case-body .client-name{font-size:12.5px;font-weight:600;color:var(--accent);margin:0 0 10px;letter-spacing:.02em}
+.case-body h3{font-size:19px;line-height:1.4;font-weight:600;margin:0 0 14px;letter-spacing:-.01em}
+.case-body p.desc{margin:0 0 24px;color:var(--ink2);font-size:14.5px;line-height:1.7}
+.case-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:20px}
+.case-foot .tags{font-size:12.5px;color:var(--muted);font-weight:500}
+.case-foot strong{font-size:13.5px;color:var(--accent);white-space:nowrap}
+.note{font-size:13.5px;color:var(--muted);line-height:1.65;margin-top:28px;max-width:760px}
+.note strong{color:var(--ink2)}
+.cover-note{margin:0;padding:14px 20px;font-size:13px;line-height:1.65;color:var(--ink2);background:var(--accent-soft);border-top:1px solid var(--line);text-align:left}
+.cover-note strong{color:var(--ink)}
+.proj-cover-note{margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:16px 18px;font-size:13.5px;line-height:1.65;color:var(--ink2);background:var(--accent-soft)}
+.proj-cover-note strong{color:var(--ink)}
+.proj-cover-note p{margin:0}
+
+/* FILTER + GRID */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}
+.filter-btn{min-height:40px;padding:8px 15px;border-radius:999px;border:1px solid var(--line2);background:var(--surface);font-weight:600;font-size:13px;color:var(--ink2)}
+.filter-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.grid{display:grid;gap:26px}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:960px){.grid{grid-template-columns:1fr 1fr 1fr}}
+.proj{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:32px 28px;text-align:left;width:100%;transition:border-color .18s,box-shadow .18s}
+@media(min-width:768px){.proj{padding:34px 32px}}
+.proj:hover{border-color:color-mix(in srgb, var(--accent) 32%, var(--line))}
+.proj .cat{font-size:12px;font-weight:600;color:var(--accent);letter-spacing:.02em}
+.proj h3{margin:10px 0 10px;font-size:16.5px;line-height:1.4}
+.proj p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.65}
+.proj .foot{margin-top:24px;display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600}
+.proj .foot em{font-style:normal;color:var(--muted);font-weight:500}
+.badge-concept{background:var(--accent-soft);color:var(--accent-dark);border:1px solid var(--line);font-size:10.5px;font-weight:600;padding:3px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.03em;vertical-align:2px}
+
+/* PROCESS */
+.process-grid{display:grid;gap:26px}
+@media(min-width:820px){.process-grid{grid-template-columns:repeat(3,1fr)}}
+.process-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:36px 30px}
+@media(min-width:768px){.process-card{padding:40px 36px}}
+.process-num{font-size:12.5px;color:var(--accent);font-weight:600}
+.process-card h3{font-size:19px;margin:14px 0 12px;line-height:1.35}
+.process-card p{color:var(--ink2);font-size:14.5px;margin:0 0 22px;line-height:1.75}
+.process-card ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.process-card li{font-size:13.5px;padding-left:16px;position:relative;color:var(--ink2)}
+.process-card li::before{content:"•";position:absolute;left:0;color:var(--accent);font-weight:600}
+
+/* FRAMER / ANIMATION */
+.code-card{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--radius);padding:34px 28px;margin-top:28px}
+@media(min-width:768px){.code-card{padding:40px 36px}}
+.code-card h3{font-size:18px;margin:0 0 12px;line-height:1.35}
+.code-card p{color:var(--muted);font-size:14px;margin:0 0 20px;max-width:640px;line-height:1.7}
+.code-card pre{background:var(--bg-alt);border:1px solid var(--line);border-radius:10px;padding:20px;overflow-x:auto;font-family:'Noto Sans Mono',monospace;font-size:12.5px;line-height:1.7;color:var(--ink2);margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.steps{display:grid;gap:22px;margin-top:28px}
+@media(min-width:768px){.steps{grid-template-columns:repeat(4,1fr)}}
+.step{border:1px solid var(--line);border-radius:12px;padding:28px;background:var(--surface)}
+.step b{display:block;color:var(--accent);font-size:12.5px;margin-bottom:10px}
+.step span{font-size:13.5px;line-height:1.6;color:var(--ink2)}
+
+/* ABOUT */
+.about-grid{display:grid;gap:40px}
+@media(min-width:960px){.about-grid{grid-template-columns:1.1fr .9fr;gap:52px}}
+.about-grid h2{font-size:clamp(24px,3.2vw,31px);letter-spacing:-.02em;line-height:1.25;margin:0 0 20px}
+.about-grid p{color:var(--ink2);font-size:15.5px;line-height:1.75;margin:0 0 18px}
+.timeline{border-left:2px solid var(--line);margin-top:32px;display:grid;gap:0}
+.tl-item{padding:0 0 28px 22px;position:relative}
+.tl-item::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--accent);position:absolute;left:-5.5px;top:7px}
+.tl-item .when{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.02em}
+.tl-item h4{margin:6px 0 6px;font-size:15.5px;line-height:1.4}
+.tl-item p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.65}
+.skills-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:36px 30px}
+@media(min-width:768px){.skills-box{padding:40px 36px}}
+.skills-box h3{margin:0 0 20px;font-size:17px}
+.skill-group{margin-bottom:24px}.skill-group:last-of-type{margin-bottom:0}
+.skill-group h4{font-size:12px;color:var(--muted);margin:0 0 12px;font-weight:600;letter-spacing:.03em;text-transform:uppercase}
+.tags{display:flex;flex-wrap:wrap;gap:7px}
+.tag{font-size:12.5px;font-weight:600;padding:6px 10px;background:var(--bg-alt);border:1px solid var(--line);border-radius:999px}
+.book-callout{margin-top:28px;border-top:1px solid var(--line);padding-top:24px}
+.book-callout h4{margin:0 0 8px;font-size:15.5px}
+.book-callout p{margin:0;font-size:14px;color:var(--ink2);line-height:1.7}
+
+/* CONTACT */
+.contact-grid{display:grid;gap:28px}
+@media(min-width:820px){.contact-grid{grid-template-columns:1fr 1fr}}
+.contact-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:36px 28px}
+@media(min-width:768px){.contact-card{padding:40px 36px}}
+.contact-card h3{margin:0 0 12px;font-size:18px;line-height:1.35}
+.contact-card p{color:var(--muted);font-size:14.5px;line-height:1.7;margin:0 0 16px}
+.field{margin-bottom:20px}
+.field label{display:block;font-size:13px;font-weight:600;margin-bottom:8px}
+.field input,.field textarea,.field select{width:100%;border:1px solid var(--line2);border-radius:10px;padding:11px 13px;font:inherit;font-size:15px;background:var(--bg);color:var(--ink);min-height:46px}
+.field textarea{min-height:104px;resize:vertical}
+.notice{font-size:13px;color:var(--muted);background:var(--bg-alt);border-radius:10px;padding:16px;line-height:1.65}
+footer{border-top:1px solid var(--line);padding:32px 0 40px;background:var(--bg-alt);background:color-mix(in srgb, var(--bg-alt) 62%, transparent)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+footer p{margin:0;font-size:13px;color:var(--muted)}
+footer a{font-weight:600;text-decoration:none}
+
+/* MODAL */
+.modal-backdrop{position:fixed;inset:0;background:rgba(10,10,10,.6);z-index:80;display:none;align-items:flex-end;justify-content:center;padding:0}
+.modal-backdrop.open{display:flex}
+@media(min-width:768px){.modal-backdrop{align-items:center;padding:24px}}
+.modal{background:var(--bg);width:100%;max-width:740px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;box-shadow:var(--shadow-lg)}
+@media(min-width:768px){.modal{border-radius:18px}}
+.modal-hero{position:relative}
+.modal-hero img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;display:block}
+.modal-hero-fallback{padding:44px 24px 24px}
+.modal-hero-fallback h2{color:#fff;font-size:23px;font-weight:600;line-height:1.25;max-width:520px}
+.modal-titlebar{padding:30px 28px 0}
+@media(min-width:768px){.modal-titlebar{padding:36px 36px 0}}
+.modal-titlebar h2{font-size:22px;font-weight:600;line-height:1.35;letter-spacing:-.01em}
+.modal-close{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;border:none;background:#fff;color:#111;font-size:18px;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:2}
+.modal-body{padding:26px 28px 36px}
+@media(min-width:768px){.modal-body{padding:28px 36px 40px}}
+.modal-body .meta{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 24px}
+.pill{font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:var(--bg-alt);color:var(--ink2);border:1px solid var(--line)}
+.pill.accent{background:var(--accent-soft);color:var(--accent-dark);border-color:transparent}
+.detail-grid{display:grid;gap:24px}
+@media(min-width:640px){.detail-grid{grid-template-columns:1fr 1fr}}
+.detail-block{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:30px 28px}
+@media(min-width:768px){.detail-block{padding:32px}}
+.detail-block.full{grid-column:1/-1}
+.detail-block h4{margin:0 0 12px;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
+.detail-block p,.detail-block li{font-size:14.5px;color:var(--ink2);line-height:1.7}
+.detail-block p{margin:0}.detail-block ul{margin:0;padding-left:17px;display:grid;gap:8px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(16px);background:var(--ink);color:var(--bg);padding:11px 17px;border-radius:999px;font-size:13.5px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:100;box-shadow:var(--shadow-lg);max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.hidden{display:none!important}
+
+/* PROJECT INTERNAL PAGE */
+.proj-page-section{padding:36px 0 72px}
+@media(min-width:768px){.proj-page-section{padding:48px 0 88px}}
+.proj-back-row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:32px;flex-wrap:wrap}
+.proj-back-btn{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:9px 16px;border-radius:999px;border:1px solid var(--line2);background:var(--surface);font-weight:600;font-size:13.5px;color:var(--ink);text-decoration:none}
+.proj-back-btn:hover{border-color:var(--accent);color:var(--accent)}
+.proj-crumb{font-size:13px;color:var(--muted);font-weight:500}
+.proj-crumb strong{color:var(--ink2);font-weight:600}
+.proj-hero-media{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg-alt);position:relative}
+.proj-hero-media img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;display:block}
+.proj-hero-media video{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;display:block;background:#EFF6FF}
+.proj-hero-media .wm{position:absolute;bottom:12px;right:12px;font-size:11px;font-weight:600;color:#fff;background:rgba(0,0,0,.48);padding:5px 9px;border-radius:6px}
+.proj-hero-fallback{padding:56px 32px 48px;min-height:220px;display:flex;flex-direction:column;justify-content:flex-end}
+@media(min-width:768px){.proj-hero-fallback{padding:64px 44px 52px;min-height:260px}}
+.proj-hero-fallback .fallback-kicker{font-size:12.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,.82);margin:0 0 12px}
+.proj-hero-fallback h2{color:#fff;font-size:clamp(26px,4vw,38px);line-height:1.15;font-weight:600;letter-spacing:-.02em;max-width:640px;margin:0}
+.v-design{background:#334155}.v-momento{background:#0F766E}.v-unicamp{background:#7C3AED}.v-nike{background:#111827}.v-game{background:#9A3412}
+.proj-header{padding:36px 0 0;max-width:780px}
+@media(min-width:768px){.proj-header{padding:44px 0 0}}
+.proj-header .client-name{font-size:13px;font-weight:600;color:var(--accent);letter-spacing:.02em;margin:0 0 14px}
+.proj-header h1{font-size:clamp(28px,4.4vw,40px);line-height:1.22;letter-spacing:-.02em;font-weight:600;margin:0 0 20px}
+.proj-header .lead{font-size:17px;line-height:1.75;color:var(--ink2);margin:0 0 28px}
+.proj-meta-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:36px}
+.proj-meta-grid{display:grid;gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface);margin-bottom:44px}
+@media(min-width:720px){.proj-meta-grid{grid-template-columns:1fr 1fr 1fr}}
+.proj-meta-cell{padding:24px 24px 26px;border-bottom:1px solid var(--line)}
+@media(min-width:720px){.proj-meta-cell{border-bottom:none;border-right:1px solid var(--line)}.proj-meta-cell:last-child{border-right:none}}
+.proj-meta-cell:last-child{border-bottom:none}
+.proj-meta-cell span{display:block;font-size:11.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.proj-meta-cell strong{display:block;font-size:14.5px;line-height:1.55;font-weight:600;color:var(--ink)}
+.proj-meta-cell p{margin:0;font-size:14px;line-height:1.6;color:var(--ink2)}
+.proj-content{display:grid;gap:28px}
+@media(min-width:820px){.proj-content-2col{display:grid;grid-template-columns:1fr 1fr;gap:28px}}
+.proj-block{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:34px 28px}
+@media(min-width:768px){.proj-block{padding:38px 36px}}
+.proj-block h4{margin:0 0 16px;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.proj-block p{margin:0;font-size:15px;line-height:1.75;color:var(--ink2)}
+.proj-block ul{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+.proj-block li{font-size:15px;line-height:1.7;color:var(--ink2);padding-left:20px;position:relative}
+.proj-block li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);position:absolute;left:0;top:10px}
+.proj-block.result{background:var(--accent-soft);border-color:transparent}
+.proj-block.result h4{color:var(--accent-dark)}
+.proj-block.result p{color:var(--ink);font-size:15.5px}
+.proj-nav{display:grid;gap:16px;margin-top:44px}
+@media(min-width:720px){.proj-nav{grid-template-columns:1fr 1fr}}
+.proj-nav-card{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:26px 24px;text-align:left;width:100%;transition:border-color .18s}
+.proj-nav-card:hover{border-color:color-mix(in srgb, var(--accent) 36%, var(--line))}
+.proj-nav-card span{display:block;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.proj-nav-card strong{display:block;font-size:16px;line-height:1.4;font-weight:600;color:var(--ink)}
+.proj-nav-card.next{text-align:right}
+.proj-cta{margin-top:28px;border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:36px 28px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+@media(min-width:768px){.proj-cta{padding:40px 36px}}
+.proj-cta h3{font-size:19px;font-weight:600;line-height:1.35;margin:0 0 8px}
+.proj-cta p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.65;max-width:520px}
+
+/* PROJECT MEDIA: GALLERY + VIDEOS */
+.proj-media{margin-top:28px}
+.proj-media .gallery-grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));align-items:start}
+.proj-media .gallery-grid.phones{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.proj-media .gallery-grid.wide{grid-template-columns:1fr}
+@media(min-width:720px){.proj-media .gallery-grid.wide{grid-template-columns:1fr 1fr}.proj-media .gallery-grid.wide figure.span{grid-column:1/-1}}
+@media(max-width:640px){
+  .proj-media .gallery-grid,.proj-media .gallery-grid.phones{grid-template-columns:1fr;gap:20px}
+}
+.proj-media figure{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg-alt)}
+.proj-media figure img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;display:block}
+.proj-media figure.tall img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain}
+.proj-media .gallery-grid.phones figure img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain}
+.proj-media figcaption{padding:10px 12px;font-size:12px;color:var(--muted);line-height:1.5;background:var(--surface)}
+.video-grid{display:grid;gap:16px}
+@media(min-width:720px){.video-grid{grid-template-columns:1fr 1fr}}
+.video-card{display:flex;align-items:center;flex-wrap:wrap;gap:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:20px;text-decoration:none;transition:border-color .18s}
+.video-card>span:nth-of-type(2){min-width:0}
+.video-card strong{overflow-wrap:anywhere}
+.video-card:hover{border-color:color-mix(in srgb, var(--accent) 36%, var(--line))}
+.video-play{width:46px;height:46px;border-radius:50%;background:var(--accent);display:grid;place-items:center;flex-shrink:0}
+.video-play svg{width:16px;height:16px;fill:#fff;margin-left:2px}
+.video-card strong{display:block;font-size:14.5px;line-height:1.45;font-weight:600;color:var(--ink)}
+.video-card span{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
+.video-card .watch{margin-left:auto;font-size:13px;font-weight:600;color:var(--accent);white-space:nowrap}
+.logo-band{display:inline-flex;background:#0B1526;border-radius:12px;padding:14px 20px;margin-bottom:18px}
+.logo-band img{height:44px;width:auto;display:block}
+
+/* DIARIO POPULAR SUB-CASE (inside Agora é Manchete) */
+.diario-block{padding:38px 28px}
+@media(min-width:768px){.diario-block{padding:44px 36px}}
+.diario-block h3{font-size:clamp(22px,3vw,27px);line-height:1.3;font-weight:600;letter-spacing:-.01em;margin:0 0 16px}
+.diario-block .diario-lead{font-size:15.5px;line-height:1.75;color:var(--ink2);margin:0 0 18px}
+.diario-block .diario-lead strong{color:var(--ink)}
+.diario-facts{display:grid;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:26px 0 30px;background:var(--surface)}
+@media(min-width:720px){.diario-facts{grid-template-columns:1fr 1fr 1fr}}
+.diario-fact{padding:20px 20px 22px;border-bottom:1px solid var(--line)}
+@media(min-width:720px){.diario-fact{border-bottom:none;border-right:1px solid var(--line)}.diario-fact:last-child{border-right:none}}
+.diario-fact:last-child{border-bottom:none}
+.diario-fact span{display:block;font-size:11.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.diario-fact strong{display:block;font-size:14.5px;line-height:1.55;font-weight:600;color:var(--ink)}
+.diario-logo-stage{background:#fff;border:1px solid var(--line2);border-radius:12px;padding:34px 22px 28px;margin:0 0 14px;overflow:hidden}
+@media(min-width:768px){.diario-logo-stage{padding:44px 40px 36px}}
+.diario-logo-stage img{width:100%;max-width:100%;height:auto;display:block}
+.diario-logo-cap{font-size:13px;line-height:1.65;color:var(--muted);margin:0 0 28px}
+.diario-logo-cap strong{color:var(--ink2)}
+.diario-cols{display:grid;gap:22px;margin-bottom:28px}
+@media(min-width:720px){.diario-cols{grid-template-columns:1fr 1fr}}
+.diario-cols h5{margin:0 0 12px;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.diario-cols p{margin:0;font-size:14.5px;line-height:1.7;color:var(--ink2)}
+.diario-cols ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.diario-cols li{font-size:14.5px;line-height:1.65;color:var(--ink2);padding-left:20px;position:relative}
+.diario-cols li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);position:absolute;left:0;top:9px}
+.diario-outcome{background:var(--bg-alt);border:1px solid var(--line);border-radius:12px;padding:26px 24px;margin-bottom:30px}
+.diario-outcome h5{margin:0 0 10px;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.diario-outcome p{margin:0;font-size:14.5px;line-height:1.7;color:var(--ink2)}
+.diario-outcome p strong{color:var(--ink)}
+.diario-gallery-head{margin:0 0 8px;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.diario-gallery-intro{font-size:14px;line-height:1.65;color:var(--muted);margin:0 0 20px}
+
+/* NARROW SCREENS: text yields, navigation never does */
+.proj-crumb{min-width:0}
+.logo-band{max-width:100%}
+.logo-band img{max-width:100%}
+@media(max-width:560px){
+  .video-card .watch{margin-left:62px;white-space:normal}
+  .case-foot{flex-wrap:wrap}
+  .proj-cta .btn,.proj-cta button{max-width:100%}
+  .diario-logo-cap,.diario-block .diario-lead{overflow-wrap:anywhere}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="logo" href="#inicio" data-nav="home"><span>Bruno Cullen<small>Cleave Studios</small></span></a>
+    <nav class="navlinks" aria-label="Main">
+      <a href="#inicio" data-nav="home" data-i18n="nav_home">Home</a><a href="#todos" data-nav="work" data-i18n="nav_work">Work</a><a href="#sobre" data-nav="about" data-i18n="nav_about">About &amp; Resume</a>
+    </nav>
+    <div style="display:flex;gap:10px;align-items:center">
+      <div class="lang-toggle" role="group" aria-label="Language / Idioma">
+        <button type="button" id="langEn" class="active" aria-pressed="true">EN</button>
+        <button type="button" id="langPt" aria-pressed="false">PT</button>
+      </div>
+      <a class="btn btn-primary" href="#contato" style="min-height:42px" data-nav="home" data-scroll="contato" data-i18n="nav_contact">Let’s talk</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav">
+    <a href="#inicio" data-nav="home" data-i18n="nav_home">Home</a><a href="#todos" data-nav="work" data-i18n="nav_work">Work</a><a href="#sobre" data-nav="about" data-i18n="nav_about">About &amp; Resume</a><a href="#contato" data-nav="home" data-scroll="contato" data-i18n="nav_contact_m">Contact</a>
+  </nav>
+</header>
+
+<main id="inicio">
+  <!-- HERO -->
+  <section class="hero" data-page="home">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="reveal in">
+          <p class="eyebrow">Product Design · UX/UI · Design System · Motion</p>
+          <h1 data-i18n-html="hero_h1">Real Design Requires <span class="cracked" data-text="Breaking">Breaking</span> rules</h1>
+          <p class="hero-subtitle" data-i18n="hero_subtitle">Solving real problems, not only aesthetics.</p>
+          <p class="hero-lead" data-i18n-html="hero_lead">I’m a senior designer with 20 years across tech, marketing and audiovisual. Platforms for <strong>INPE, ISU, UNICAMP and Buzzvel</strong>, always starting from the problem.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-accent" href="#trabalhos" data-i18n="hero_cta1">See featured cases</a>
+            <a class="btn btn-ghost" href="#sobre" data-nav="about" data-i18n="hero_cta2">My resume</a>
+          </div>
+          <div class="hero-meta">
+            <span class="chip"><i></i> <span data-i18n="hero_chip1">Available for projects and senior roles</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED -->
+  <section class="section" id="trabalhos" data-page="home">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker" data-i18n="feat_kicker">Featured work</span>
+        <h2 data-i18n="feat_h2">Complete cases, from start to finish</h2>
+        <p data-i18n="feat_p">Problem, approach and result. Tap a case to open.</p>
+      </div>
+      <div class="cases" id="featuredCases"></div>
+      <div id="seeAllWorkWrap" style="margin-top:40px">
+        <a class="btn btn-ghost" href="#todos" data-nav="work" data-i18n="feat_all_btn">See all work</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALL PROJECTS -->
+  <section class="section" id="todos" data-page="work">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker" data-i18n="all_kicker">Archive</span>
+        <h2 data-i18n="all_h2">All projects in this selection</h2>
+        <p data-i18n="all_p">Each project with its own page. Filter by area.</p>
+      </div>
+      <div class="filters" id="filters">
+        <button class="filter-btn active" data-filter="all" data-i18n="f_all">All</button>
+        <button class="filter-btn" data-filter="produto" data-i18n="f_product">Product / UX/UI</button>
+        <button class="filter-btn" data-filter="video" data-i18n="f_video">Video &amp; Motion</button>
+        <button class="filter-btn" data-filter="branding" data-i18n="f_branding">Branding &amp; Campaigns</button>
+        <button class="filter-btn" data-filter="web" data-i18n="f_web">Web &amp; Landing Pages</button>
+        <button class="filter-btn" data-filter="conceito" data-i18n="f_concept">Concepts</button>
+      </div>
+      <div class="grid" id="projectGrid"></div>
+      <p id="emptyState" class="hidden" style="color:var(--muted);padding:16px 0" data-i18n="empty">No projects in this category.</p>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section" id="processo" data-page="about">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker" data-i18n="proc_kicker">Process</span>
+        <h2 data-i18n="proc_h2">I do not start with the interface. I start with the problem.</h2>
+        <p data-i18n="proc_p">Sprints, systems and prototypes to reduce risk and ship better products.</p>
+      </div>
+      <div class="process-grid">
+        <article class="process-card reveal"><span class="process-num" data-i18n="p1_num">01 · Sprints</span><h3>Design Sprints</h3><p data-i18n="p1_p">Lean sprints to find the real problem and validate fast.</p><ul><li data-i18n="p1_l1">Shared vision across product and tech</li><li data-i18n="p1_l2">Ideas validated without heavy investment</li><li data-i18n="p1_l3">Clear, measurable next steps</li></ul></article>
+        <article class="process-card reveal" style="--d:90ms"><span class="process-num" data-i18n="p2_num">02 · Systems</span><h3>Design Systems</h3><p data-i18n="p2_p">Reusable components and living documentation for a consistent, scalable product.</p><ul><li data-i18n="p2_l1">Faster development with reusable components</li><li data-i18n="p2_l2">Visual and UX consistency across the product</li><li data-i18n="p2_l3">Documentation that connects design and code</li></ul></article>
+        <article class="process-card reveal" style="--d:180ms"><span class="process-num" data-i18n="p3_num">03 · Prototypes</span><h3 data-i18n="p3_h">Prototypes that feel real</h3><p data-i18n="p3_p">Interactive prototypes tested with users before development.</p><ul><li data-i18n="p3_l1">User feedback before development</li><li data-i18n="p3_l2">Clearer handoff for developers</li><li data-i18n="p3_l3">Less rework after launch</li></ul></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FRAMER / ANIMATIONS -->
+  <section class="section" id="animacoes" data-page="about">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker" data-i18n="anim_kicker">Animations</span>
+        <h2 data-i18n="anim_h2">A light entrance on the cards, the Framer way</h2>
+        <p data-i18n="anim_p">A light fade and rise on the featured cards. The Framer Appear effect, built with Motion.</p>
+      </div>
+      <div class="code-card reveal">
+        <h3 data-i18n="anim_card_h">The same effect, ready to paste into Framer</h3>
+        <p data-i18n="anim_card_p">Motion component, ready to paste into Framer.</p>
+        <pre>// Framer / Motion: smooth card entrance
+import { motion } from "framer-motion"
+
+&lt;motion.div
+  initial={{ opacity: 0, y: 16 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  viewport={{ once: true, amount: 0.15 }}
+  transition={{ duration: 0.55, ease: [0.22, 0.61, 0.36, 1], delay: index * 0.09 }}
+&gt;
+  {/* card content */}
+&lt;/motion.div&gt;</pre>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><b data-i18n="step_b1">Step 1</b><span data-i18n="step1">You approve texts and section order here.</span></div>
+        <div class="step reveal" style="--d:80ms"><b data-i18n="step_b2">Step 2</b><span data-i18n="step2">We replicate layout, colors and font in Framer.</span></div>
+        <div class="step reveal" style="--d:160ms"><b data-i18n="step_b3">Step 3</b><span data-i18n="step3">We upload real screens, watermarked, and case videos.</span></div>
+        <div class="step reveal" style="--d:240ms"><b data-i18n="step_b4">Step 4</b><span data-i18n="step4">We publish on brunocullen.com and test on mobile.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="sobre" data-page="about">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="reveal">
+          <span class="kicker" data-i18n="about_kicker">About &amp; Resume</span>
+          <h2 data-i18n="about_h2">Senior is not time served. It is range that solves.</h2>
+          <p data-i18n="about_p1">Technical degree in technology, bachelor in Marketing and Advertising. A background across sales, agencies, marketing, systems, web, UI/UX and audiovisual, so I can talk to business, design and engineering in the same meeting.</p>
+          <p data-i18n="about_p2">Recent focus: Product Design for complex products, platforms, dashboards, design systems and onboarding video.</p>
+          <div class="timeline">
+            <div class="tl-item"><span class="when" data-i18n="tl1_when">2019 to 2025 · Selected work</span><h4 data-i18n="tl1_h">Product Design, UX/UI and Motion</h4><p data-i18n="tl1_p">PlaceRH, SolarView, ISU, INPE, Buzzvel/BuzzLabs and Agora é Manchete: platforms, systems and onboarding videos.</p></div>
+            <div class="tl-item"><span class="when" data-i18n="tl2_when">10 years · Internal marketing &amp; Campaigns</span><h4 data-i18n="tl2_h">Momento Saúde and internal campaigns</h4><p data-i18n="tl2_p">Banners, campaigns and internal communication for a decade.</p></div>
+            <div class="tl-item"><span class="when" data-i18n="tl3_when">Career · 20 years</span><h4 data-i18n="tl3_h">Design, development and audiovisual</h4><p data-i18n="tl3_p">From systems and web to video and advertising.</p></div>
+            <div class="tl-item"><span class="when" data-i18n="tl4_when">Author</span><h4>“Milo and His Box / Milo y Su Caja”</h4><p data-i18n="tl4_p">Bilingual children book (EN/ES) on Amazon. Text, art and promotion. Second book scripted.</p></div>
+          </div>
+          <div class="book-callout">
+            <h4 data-i18n="book_h">Why is Milo here?</h4>
+            <p data-i18n="book_p">A complete author project: create, produce, publish and promote, in two languages.</p>
+          </div>
+        </div>
+        <div class="reveal" style="--d:100ms">
+          <div class="skills-box">
+            <h3 data-i18n="skills_h">Skills</h3>
+            <div class="skill-group"><h4 data-i18n="sg1">Product &amp; UX</h4><div class="tags"><span class="tag">Product Design</span><span class="tag">UX Research</span><span class="tag">Design Sprints</span><span class="tag">Design System</span><span class="tag" data-i18n="tag_proto">Prototyping</span><span class="tag" data-i18n="tag_usab">Usability testing</span><span class="tag">Dashboards</span><span class="tag">Onboarding</span></div></div>
+            <div class="skill-group"><h4 data-i18n="sg2">Design &amp; Motion</h4><div class="tags"><span class="tag">UI Design</span><span class="tag">Figma</span><span class="tag">Motion Design</span><span class="tag" data-i18n="tag_video">Video editing</span><span class="tag" data-i18n="tag_tut">Tutorials &amp; Screencast</span><span class="tag">Social / Reels / Shorts</span><span class="tag">Branding</span></div></div>
+            <div class="skill-group"><h4 data-i18n="sg3">Tech &amp; Business</h4><div class="tags"><span class="tag">HTML / Web</span><span class="tag">WordPress</span><span class="tag" data-i18n="tag_mkt">Marketing &amp; Advertising</span><span class="tag" data-i18n="tag_sales">Consultative sales</span><span class="tag" data-i18n="tag_ai">AI applied to design</span><span class="tag" data-i18n="tag_a11y">Accessibility</span></div></div>
+            <div class="skill-group"><h4 data-i18n="sg4">Education</h4><div class="tags"><span class="tag" data-i18n="tag_deg1">Bachelor degree in Marketing and Advertising</span><span class="tag" data-i18n="tag_deg2">Technical degree in Technology</span></div></div>
+            <a class="btn btn-ghost" href="#contato" style="width:100%;margin-top:24px" data-nav="home" data-scroll="contato" data-i18n="cv_btn">Request CV in PDF</a>
+            <p style="font-size:12px;color:var(--muted);margin:14px 0 0;line-height:1.6" data-i18n="cv_note">On the final site, this button downloads the PDF.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECT INTERNAL PAGE -->
+  <section class="proj-page-section" id="projeto" data-page="project">
+    <div class="wrap">
+      <div id="projectPageContent"></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contato" data-page="home">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker" data-i18n="contact_kicker">Contact</span>
+        <h2 data-i18n="contact_h2">Shall we talk about your product?</h2>
+        <p data-i18n="contact_p">Senior roles, freelance, UX/UI, design systems and onboarding video. I reply personally.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card reveal">
+          <h3 data-i18n="c1_h">Straight to the point</h3>
+          <p data-i18n="c1_p">Use the form, or visit the current site.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 20px">
+            <button class="btn btn-primary" id="copyEmailBtn" data-i18n="copy_btn">Copy site address</button>
+            <a class="btn btn-ghost" href="https://www.brunocullen.com" target="_blank" rel="noopener">brunocullen.com ↗</a>
+          </div>
+          <p style="font-size:13px" data-i18n="c1_note">The form generates a ready message to paste into your email.</p>
+        </div>
+        <form class="contact-card reveal" id="contactForm" style="--d:100ms">
+          <h3 data-i18n="form_h">Send a message</h3>
+          <p data-i18n="form_p">Fill it in. The message opens ready in your email.</p>
+          <div class="field"><label for="fName" data-i18n="f_name">Your name</label><input id="fName" required data-i18n-ph="f_name_ph" placeholder="E.g.: Ana, product manager"></div>
+          <div class="field"><label for="fType" data-i18n="f_type">Type of opportunity</label><select id="fType"><option data-i18n="opt1">Senior role, Product Design / UX/UI</option><option data-i18n="opt2">Freelance / Project</option><option data-i18n="opt3">Platform consulting / Design System</option><option data-i18n="opt4">Video / Onboarding</option><option data-i18n="opt5">Other</option></select></div>
+          <div class="field"><label for="fMsg" data-i18n="f_msg">Message</label><textarea id="fMsg" required data-i18n-ph="f_msg_ph" placeholder="Say in 2 or 3 lines what you need and the deadline..."></textarea></div>
+          <button class="btn btn-accent" type="submit" style="width:100%;margin-top:6px" data-i18n="form_btn">Generate ready message</button>
+          <div id="msgOutput" class="notice hidden" style="margin-top:20px;white-space:pre-wrap"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap" style="display:block">
+    <div class="logo-band"><img src="assets/e156cfe8aef9ba2b.png" alt="Cleave Studios: Design. Insight. Growth"></div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center">
+    <p data-i18n="footer_l">© Bruno Cullen · Cleave Studios · Prototype for approval</p>
+    <p><a href="#inicio" data-nav="home" data-i18n="footer_top">Back to top ↑</a> &nbsp;·&nbsp; <a href="https://www.brunocullen.com" target="_blank" rel="noopener" data-i18n="footer_site">Current site ↗</a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal-hero" id="modalHero"></div>
+    <div class="modal-titlebar"><h2 id="modalTitle"></h2></div>
+    <div class="modal-body">
+      <div class="meta" id="modalMeta"></div>
+      <div class="detail-grid" id="modalGrid"></div>
+      <div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:12px">
+        <a class="btn btn-primary" href="#contato" id="modalCta" data-i18n="modal_cta">I want a project like this</a>
+        <button class="btn btn-ghost" id="modalClose2" data-i18n="modal_back">Back to projects</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast">Copied!</div>
+
+<script>
+var LANG='en';
+var I18N={
+en:{
+ title:'Bruno Cullen: Portfolio Prototype',
+ nav_home:'Home',nav_work:'Work',nav_all:'All projects',nav_process:'Process',nav_about:'About & Resume',nav_contact:'Let’s talk',nav_work_m:'Featured work',nav_contact_m:'Contact',
+ hero_h1:'Real Design Requires <span class="cracked" data-text="Breaking">Breaking</span> rules',
+ hero_subtitle:'Solving real problems, not only aesthetics.',
+ hero_lead:'I’m a senior designer with 20 years across tech, marketing and audiovisual. Platforms for <strong>INPE, ISU, UNICAMP and Buzzvel</strong>, always starting from the problem.',
+ hero_cta1:'See featured cases',hero_cta2:'My resume',hero_chip1:'Available for projects and senior roles',hero_chip2:'Brazil · remote / hybrid',
+ hero_video_aria:'Sea waves video from the current homepage of brunocullen.com',hero_caption:'Sea waves video, also playing softly in the background of this whole page.',
+ unit_years:'years',unit_projects:'projects',unit_cases:'cases',
+ stat1:'of experience across design, tech, marketing and video',stat2:'focused on UI/UX and Product Design',stat3:'in the full portfolio, a selection in this prototype',stat4:'complete and featured, with briefing and results',
+ clients_aria:'Clients',
+ feat_kicker:'Featured work',feat_h2:'Complete cases, from start to finish',feat_p:'Problem, approach and result. Tap a case to open its page.',
+ feat_all_btn:'See all work',feat_note:'The Agora é Manchete cover is an animated proposal: the modern logo in it is a redesign proposal, not the client logo. The Buzzvel cover will be replaced with the real image as soon as it is released. The others already use the current images from the site.',
+ all_kicker:'Archive',all_h2:'All projects in this selection',all_p:'Each project with its own page. Filter by area.',
+ f_all:'All',f_product:'Product / UX/UI',f_video:'Video & Motion',f_branding:'Branding & Campaigns',f_web:'Web & Landing Pages',f_concept:'Concepts',empty:'No projects in this category.',
+ proc_kicker:'Process',proc_h2:'I do not start with the interface. I start with the problem.',proc_p:'Sprints, systems and prototypes to reduce risk and ship better products.',
+ p1_num:'01 · Sprints',p1_p:'Lean sprints to find the real problem and validate fast.',p1_l1:'Shared vision across product and tech',p1_l2:'Ideas validated without heavy investment',p1_l3:'Clear, measurable next steps',
+ p2_num:'02 · Systems',p2_p:'Reusable components and living documentation for a consistent, scalable product.',p2_l1:'Faster development with reusable components',p2_l2:'Visual and UX consistency across the product',p2_l3:'Documentation that connects design and code',
+ p3_num:'03 · Prototypes',p3_h:'Prototypes that feel real',p3_p:'Interactive prototypes tested with users before development.',p3_l1:'User feedback before development',p3_l2:'Clearer handoff for developers',p3_l3:'Less rework after launch',
+ anim_kicker:'Animations',anim_h2:'A light entrance on the cards, the Framer way',anim_p:'A light fade and rise on the featured cards. The Framer Appear effect, built with Motion.',
+ anim_card_h:'The same effect, ready to paste into Framer',anim_card_p:'Motion component, ready to paste into Framer.',
+ step_b1:'Step 1',step_b2:'Step 2',step_b3:'Step 3',step_b4:'Step 4',
+ step1:'You approve texts and section order here.',step2:'We replicate layout, colors and font in Framer.',step3:'We upload real screens, watermarked, and case videos.',step4:'We publish on brunocullen.com and test on mobile.',
+ about_kicker:'About & Resume',about_h2:'Senior is not time served. It is range that solves.',
+ about_p1:'Technical degree in technology, bachelor in Marketing and Advertising. A background across sales, agencies, marketing, systems, web, UI/UX and audiovisual, so I can talk to business, design and engineering in the same meeting.',
+ about_p2:'Recent focus: Product Design for complex products, platforms, dashboards, design systems and onboarding video.',
+ tl1_when:'2019 to 2025 · Selected work',tl1_h:'Product Design, UX/UI and Motion',tl1_p:'PlaceRH, SolarView, ISU, INPE, Buzzvel/BuzzLabs and Agora é Manchete: platforms, systems and onboarding videos.',
+ tl2_when:'10 years · Internal marketing & Campaigns',tl2_h:'Momento Saúde and internal campaigns',tl2_p:'Banners, campaigns and internal communication for a decade.',
+ tl3_when:'Career · 20 years',tl3_h:'Design, development and audiovisual',tl3_p:'From systems and web to video and advertising.',
+ tl4_when:'Author',tl4_p:'Bilingual children book (EN/ES) on Amazon. Text, art and promotion. Second book scripted.',
+ book_h:'Why is Milo here?',book_p:'A complete author project: create, produce, publish and promote, in two languages.',
+ skills_h:'Skills',sg1:'Product & UX',sg2:'Design & Motion',sg3:'Tech & Business',sg4:'Education',
+ tag_proto:'Prototyping',tag_usab:'Usability testing',tag_video:'Video editing',tag_tut:'Tutorials & Screencast',tag_mkt:'Marketing & Advertising',tag_sales:'Consultative sales',tag_ai:'AI applied to design',tag_a11y:'Accessibility',tag_deg1:'Bachelor degree in Marketing and Advertising',tag_deg2:'Technical degree in Technology',
+ cv_btn:'Request CV in PDF',cv_note:'On the final site, this button downloads the PDF.',
+ contact_kicker:'Contact',contact_h2:'Shall we talk about your product?',contact_p:'Senior roles, freelance, UX/UI, design systems and onboarding video. I reply personally.',
+ c1_h:'Straight to the point',c1_p:'Use the form, or visit the current site.',copy_btn:'Copy site address',
+ c1_note:'The form generates a ready message to paste into your email.',
+ c1_tip:'<strong>Tip for applications:</strong> in the final version, the password for the full portfolio is printed on the CV and in the application letter, so the hiring manager gets in directly, without asking, and your images stay protected from the general public.',
+ c1_resp:'<strong>Response:</strong> usually within 1 business day',c1_full:'<strong>Full portfolio:</strong> 6 public cases plus the full archive with password access for recruiters',
+ form_h:'Send a message',form_p:'Fill it in. The message opens ready in your email.',
+ f_name:'Your name',f_name_ph:'E.g.: Ana, product manager',f_type:'Type of opportunity',opt1:'Senior role, Product Design / UX/UI',opt2:'Freelance / Project',opt3:'Platform consulting / Design System',opt4:'Video / Onboarding',opt5:'Other',
+ f_msg:'Message',f_msg_ph:'Say in 2 or 3 lines what you need and the deadline...',form_btn:'Generate ready message',
+ footer_l:'© Bruno Cullen · Cleave Studios · Prototype for approval',footer_top:'Back to top ↑',footer_site:'Current site ↗',
+ modal_cta:'I want a project like this',modal_back:'Back to projects',
+ open_case:'Open case →',view_final:'Open project →',concept:'Concept',full_case:'Full case',campaigns:'Campaigns',
+ d_briefing:'Reconstructed briefing',d_problem:'The problem',d_deliver:'Deliverables',d_did:'What I did',d_result:'Result',close:'Close',
+ d_gallery:'Gallery',d_videos:'Videos',watch_btn:'Watch on the current site',video_note:'The videos play in the Adobe player on the current site. Tap a video to watch it there.',
+ cap_solar:'Screens from the original SolarView case, in order: cover, the 24 hour challenge, login and onboarding, desktop dashboard, mobile version, design tokens and components, reports and results.',cap_placerh:'PlaceRH screens from the original case, in order: landing, project overview, entering the app, login, welcome, notifications, people list, messages, contracts, review, sending, mobile version, Inside Sales, design system and conclusion.',cap_agora:'Screenshots from the current portfolio: the Agora é Manchete area inside Diário Popular SP on mobile.',cap_buzz:'Lifeguard Fitness App screens, a Buzzvel client project: the full flow, from sign up to the workout dashboard.',cap_designjob:'Campaign pieces from the current portfolio: carousels, posts, banners, email and thumbnails.',
+ diario_kicker:'Part of this case · Inside Agora é Manchete',diario_h:'Diário Popular de São Paulo',diario_lead:'In 2024, <strong>Agora é Manchete produced the Diário Popular de São Paulo</strong>: a complete newspaper project, with its own platform, the participatory area inside it, and all the launch content. Below, the screens as they went live and a new masthead created for the newspaper.',diario_f1_l:'Year',diario_f1_v:'2024',diario_f2_l:'Produced by',diario_f2_v:'Agora é Manchete',diario_f3_l:'Status',diario_f3_v:'Complete project. The publication did not continue.',diario_logo_cap:'<strong>New masthead created for Diário Popular de São Paulo:</strong> a classic newspaper nameplate with a modern finish, in dark blue and red on white. The original site used a blackletter masthead, as seen in the screens below.',diario_built_h:'What was built',diario_built_1:'Newspaper platform at diariopopularsp.com.br, with homepage, news sections and mobile reading',diario_built_2:'The Agora é Manchete area inside the newspaper, where readers publish their own stories',diario_built_3:'Login and publishing flow designed for readers who had never used a CMS',diario_built_4:'Video tutorials, launch video and vertical content to bring readers in',diario_context_h:'The context',diario_context_p:'Diário Popular is a traditional São Paulo newspaper name. The 2024 attempt was to bring it back as a digital newspaper, with participatory journalism as its difference: the reader does not only read, the reader reports.',diario_outcome_h:'An honest outcome',diario_outcome_p:'<strong>The venture did not work out and the publication did not continue.</strong> The design work, however, was complete: platform, publishing flow, onboarding and launch content were designed and delivered. The screens below are from the real site, as it was in 2024.',diario_gallery_h:'The platform, as it went live',diario_gallery_p:'Real screens from the current portfolio, all on mobile: the homepage with the original masthead, the news feed, and the login for reader reporters.',
+ proj_back:'All work',proj_back_arrow:'← All work',proj_client:'Client',proj_scope:'Scope',proj_deliver_short:'Deliverables',
+ proj_prev:'Previous project',proj_next:'Next project',proj_cta_h:'Want a project like this?',proj_cta_p:'Tell me about your product, platform or onboarding. I reply personally.',proj_cta_btn:'Start a conversation',proj_overview:'Overview',
+ toast_site:'Site copied: brunocullen.com',toast_final:'On the final site, this project opens its full page.',toast_msg:'Message ready and copied. Paste it into your email.',
+ msg_subject:'Subject',msg_hello:'Hello, Bruno!',msg_note:'(On the final site, this button sends straight to your confirmed email.)',menu_open:'Open menu',menu_close:'Close menu'
+},
+pt:{
+ title:'Bruno Cullen: Protótipo de Portfólio',
+ nav_home:'Início',nav_work:'Trabalhos',nav_all:'Todos os projetos',nav_process:'Processo',nav_about:'Sobre & Currículo',nav_contact:'Falar comigo',nav_work_m:'Trabalhos em destaque',nav_contact_m:'Contato',
+ hero_h1:'Um design de verdade exige <span class="cracked" data-text="quebrar">quebrar</span> regras',
+ hero_subtitle:'Resolvendo problemas reais, não só estética.',
+ hero_lead:'Sou designer sênior, com 20 anos entre tecnologia, marketing e audiovisual. Plataformas para <strong>INPE, ISU, UNICAMP e Buzzvel</strong>, sempre a partir do problema.',
+ hero_cta1:'Ver cases em destaque',hero_cta2:'Meu currículo',hero_chip1:'Disponível para projetos e vagas sênior',hero_chip2:'Brasil · remoto / híbrido',
+ hero_video_aria:'Vídeo de ondas do mar da página inicial atual de brunocullen.com',hero_caption:'Vídeo de ondas do mar, o mesmo que toca suave no fundo de toda esta página.',
+ unit_years:'anos',unit_projects:'projetos',unit_cases:'cases',
+ stat1:'de trajetória em design, tech, marketing e vídeo',stat2:'focado em UI/UX e Product Design',stat3:'no portfólio completo, seleção neste protótipo',stat4:'completos em destaque, com briefing e resultado',
+ clients_aria:'Clientes',
+ feat_kicker:'Trabalhos em destaque',feat_h2:'Cases completos, com começo, meio e fim',feat_p:'Problema, abordagem e resultado. Toque em um case para abrir a página dele.',
+ feat_all_btn:'Ver todos os trabalhos',feat_note:'A capa do Agora é Manchete é uma proposta animada: o logotipo moderno nela é uma proposta de redesign, não o logotipo do cliente. A capa da Buzzvel será trocada pela imagem real assim que for liberada. As demais já são as imagens atuais do site.',
+ all_kicker:'Arquivo',all_h2:'Todos os projetos da seleção',all_p:'Cada projeto com sua página. Filtre por área.',
+ f_all:'Todos',f_product:'Produto / UX/UI',f_video:'Vídeo & Motion',f_branding:'Branding & Campanhas',f_web:'Web & Landing Pages',f_concept:'Conceitos',empty:'Nenhum projeto nesta categoria.',
+ proc_kicker:'Processo',proc_h2:'Eu não começo pela interface. Começo pelo problema.',proc_p:'Sprints, sistemas e protótipos para reduzir risco e entregar produto melhor.',
+ p1_num:'01 · Sprints',p1_p:'Sprints enxutos para achar o problema real e validar rápido.',p1_l1:'Visão alinhada entre produto e tech',p1_l2:'Ideias validadas sem investimento pesado',p1_l3:'Próximos passos claros e mensuráveis',
+ p2_num:'02 · Sistemas',p2_p:'Componentes reutilizáveis e documentação viva para um produto consistente e escalável.',p2_l1:'Dev mais rápido com componentes reutilizáveis',p2_l2:'Consistência visual e de UX em todo o produto',p2_l3:'Documentação que conecta design e código',
+ p3_num:'03 · Protótipos',p3_h:'Protótipos que parecem reais',p3_p:'Protótipos interativos testados com usuário antes de desenvolver.',p3_l1:'Feedback de usuário antes de desenvolver',p3_l2:'Handoff mais claro para desenvolvedores',p3_l3:'Menos retrabalho depois do lançamento',
+ anim_kicker:'Animações',anim_h2:'Entrada leve nos cards, do jeito do Framer',anim_p:'Fade e subida leve nos cards de destaque. O efeito Appear do Framer, feito com Motion.',
+ anim_card_h:'O mesmo efeito, pronto para colar no Framer',anim_card_p:'Componente em Motion, pronto para colar no Framer.',
+ step_b1:'Passo 1',step_b2:'Passo 2',step_b3:'Passo 3',step_b4:'Passo 4',
+ step1:'Você aprova textos e ordem das seções.',step2:'Replicamos layout, cores e fonte no Framer.',step3:'Subimos telas reais com marca d’água e vídeos dos cases.',step4:'Publicamos em brunocullen.com e testamos no celular.',
+ about_kicker:'Sobre & Currículo',about_h2:'Sênior não é tempo de casa. É repertório que resolve.',
+ about_p1:'Formação técnica em tecnologia e bacharelado em Marketing e Publicidade. Trajetória por vendas, agências, marketing, sistemas, web, UI/UX e audiovisual, para conversar com negócio, design e engenharia na mesma reunião.',
+ about_p2:'Foco recente: Product Design para produtos complexos, plataformas, dashboards, design systems e vídeo de onboarding.',
+ tl1_when:'2019 a 2025 · Trabalhos selecionados',tl1_h:'Product Design, UX/UI e Motion',tl1_p:'PlaceRH, SolarView, ISU, INPE, Buzzvel/BuzzLabs e Agora é Manchete, plataformas, sistemas e vídeos de onboarding.',
+ tl2_when:'10 anos · Endomarketing & Campanhas',tl2_h:'Momento Saúde e campanhas internas',tl2_p:'Banners, campanhas e comunicação interna por uma década.',
+ tl3_when:'Trajetória · 20 anos',tl3_h:'Design, desenvolvimento e audiovisual',tl3_p:'De sistemas e web a vídeo e publicidade.',
+ tl4_when:'Autor',tl4_p:'Livro infantil bilíngue (EN/ES) na Amazon. Texto, arte e divulgação. Segundo livro com roteiro pronto.',
+ book_h:'Por que o Milo está aqui?',book_p:'Projeto autoral completo: criar, produzir, publicar e promover, em dois idiomas.',
+ skills_h:'Competências',sg1:'Produto & UX',sg2:'Design & Motion',sg3:'Tech & Negócio',sg4:'Formação',
+ tag_proto:'Prototipação',tag_usab:'Testes de usabilidade',tag_video:'Edição de vídeo',tag_tut:'Tutoriais & Screencast',tag_mkt:'Marketing & Publicidade',tag_sales:'Vendas consultivas',tag_ai:'IA aplicada a design',tag_a11y:'Acessibilidade',tag_deg1:'Bacharelado em Marketing e Publicidade',tag_deg2:'Técnico em Tecnologia',
+ cv_btn:'Pedir CV em PDF',cv_note:'No site final, este botão baixa o PDF.',
+ contact_kicker:'Contato',contact_h2:'Vamos conversar sobre o seu produto?',contact_p:'Vagas sênior, freelas, UX/UI, design system e vídeo de onboarding. Respondo pessoalmente.',
+ c1_h:'Direto ao ponto',c1_p:'Use o formulário, ou acesse o site atual.',copy_btn:'Copiar endereço do site',
+ c1_note:'O formulário gera a mensagem pronta para colar no seu e-mail.',
+ c1_tip:'<strong>Dica para candidaturas:</strong> na versão final, a senha do portfólio completo vai impressa no CV e na carta de candidatura, o gerente entra direto, sem precisar pedir, e suas imagens continuam protegidas do público geral.',
+ c1_resp:'<strong>Resposta:</strong> normalmente em até 1 dia útil',c1_full:'<strong>Portfólio completo:</strong> 6 cases públicos + arquivo completo com acesso por senha para recrutadores',
+ form_h:'Enviar uma mensagem',form_p:'Preencha. A mensagem abre pronta no seu e-mail.',
+ f_name:'Seu nome',f_name_ph:'Ex.: Ana, gerente de produto',f_type:'Tipo de oportunidade',opt1:'Vaga sênior, Product Design / UX/UI',opt2:'Freela / Projeto',opt3:'Consultoria de plataforma / Design System',opt4:'Vídeo / Onboarding',opt5:'Outro',
+ f_msg:'Mensagem',f_msg_ph:'Conte em 2 a 3 linhas o que você precisa e o prazo...',form_btn:'Gerar mensagem pronta',
+ footer_l:'© Bruno Cullen · Cleave Studios · Protótipo para aprovação',footer_top:'Voltar ao topo ↑',footer_site:'Site atual ↗',
+ modal_cta:'Quero um projeto assim',modal_back:'Voltar aos projetos',
+ open_case:'Abrir case →',view_final:'Abrir projeto →',concept:'Conceito',full_case:'Case completo',campaigns:'Campanhas',
+ d_briefing:'Briefing reconstruído',d_problem:'O problema',d_deliver:'Entregas',d_did:'O que eu fiz',d_result:'Resultado',close:'Fechar',
+ d_gallery:'Galeria',d_videos:'Vídeos',watch_btn:'Assistir no site atual',video_note:'Os vídeos tocam no player da Adobe, no site atual. Toque em um vídeo para assistir lá.',
+ cap_solar:'Telas do case original da SolarView, na ordem: capa, o desafio das 24 horas, login e onboarding, dashboard desktop, versão mobile, tokens e componentes do design system, relatórios e resultados.',cap_placerh:'Telas do PlaceRH do case original, na ordem: landing, project overview, entrando no app, login, boas-vindas, notificações, lista de pessoas, mensagens, contratos, revisão, envio, versão mobile, Inside Sales, design system e conclusão.',cap_agora:'Capturas do portfólio atual: a área do Agora é Manchete dentro do Diário Popular SP, no celular.',cap_buzz:'Telas do Lifeguard Fitness App, projeto de cliente da Buzzvel: o fluxo completo, do cadastro ao dashboard de treino.',cap_designjob:'Peças de campanha do portfólio atual: carrosséis, posts, banners, e-mail e thumbnails.',
+ diario_kicker:'Parte deste case · Dentro do Agora é Manchete',diario_h:'Diário Popular de São Paulo',diario_lead:'Em 2024, o <strong>Agora é Manchete produziu o Diário Popular de São Paulo</strong>: um projeto completo de jornal, com plataforma própria, a área participativa dentro dele e todo o conteúdo de lançamento. Abaixo, as telas como foram ao ar e um novo logotipo criado para o jornal.',diario_f1_l:'Ano',diario_f1_v:'2024',diario_f2_l:'Produzido por',diario_f2_v:'Agora é Manchete',diario_f3_l:'Situação',diario_f3_v:'Projeto completo. A publicação não continuou.',diario_logo_cap:'<strong>Novo logotipo criado para o Diário Popular de São Paulo:</strong> um masthead clássico de jornal, com acabamento moderno, em azul escuro e vermelho sobre branco. O site original usava um masthead em letra gótica, como se vê nas telas abaixo.',diario_built_h:'O que foi construído',diario_built_1:'Plataforma do jornal em diariopopularsp.com.br, com capa, editorias e leitura no celular',diario_built_2:'A área Agora é Manchete dentro do jornal, onde o leitor publica as próprias notícias',diario_built_3:'Fluxo de login e publicação pensado para leitores que nunca usaram um CMS',diario_built_4:'Tutoriais em vídeo, vídeo de lançamento e conteúdo vertical para trazer o leitor',diario_context_h:'O contexto',diario_context_p:'Diário Popular é um nome tradicional do jornalismo paulista. A tentativa de 2024 foi trazê-lo de volta como jornal digital, com o jornalismo participativo como diferencial: o leitor não só lê, o leitor noticia.',diario_outcome_h:'Um desfecho honesto',diario_outcome_p:'<strong>A empreitada não deu certo e a publicação não continuou.</strong> O trabalho de design, porém, foi completo: plataforma, fluxo de publicação, onboarding e conteúdo de lançamento foram desenhados e entregues. As telas abaixo são do site real, como ele estava em 2024.',diario_gallery_h:'A plataforma, como foi ao ar',diario_gallery_p:'Telas reais do portfólio atual, todas no celular: a capa com o masthead original, o feed de notícias e o login dos leitores repórteres.',
+ proj_back:'Todos os trabalhos',proj_back_arrow:'← Todos os trabalhos',proj_client:'Cliente',proj_scope:'Escopo',proj_deliver_short:'Entregas',
+ proj_prev:'Projeto anterior',proj_next:'Próximo projeto',proj_cta_h:'Quer um projeto assim?',proj_cta_p:'Me conte sobre seu produto, plataforma ou onboarding. Respondo pessoalmente.',proj_cta_btn:'Começar uma conversa',proj_overview:'Visão geral',
+ toast_site:'Site copiado: brunocullen.com',toast_final:'No site final, este projeto abre a página completa dele.',toast_msg:'Mensagem pronta e copiada, cole no seu e-mail.',
+ msg_subject:'Assunto',msg_hello:'Olá, Bruno!',msg_note:'(No site final, este botão envia direto para o seu e-mail confirmado.)',menu_open:'Abrir menu',menu_close:'Fechar menu'
+}
+};
+function t(k){return (I18N[LANG]&&I18N[LANG][k])||I18N.en[k]||k}
+
+var CASES_DATA={
+en:[
+ {id:'placerh',cls:'',img:'assets/a920832566aa7f6b.jpg',video:'assets/9a89e71ecc1a4223.mp4',alt:'PlaceRH landing: simplifying people management, from hiring to onboarding',tag:'Product · SaaS',short:'PlaceRH',title:'PlaceRH: Human Resources platform',client:'PlaceRH',cats:['Product Design','UX/UI','Design System'],desc:'HR platform redesign with its own design system. Clearer daily flows.',briefing:'A growing HR platform with inconsistent screens and long daily flows.',problema:'Inconsistency raised the learning curve, rework and errors.',solucao:['Audit of priority screens and flows','Design System with reusable components and documentation','Navigable prototypes of the critical flows before development'],entregas:'Complete UX/UI · Design System · Prototypes · Documented handoff',resultado:'One visual language and a scalable base, with less rework.'},
+ {id:'agora',cls:'v-agora',img:'assets/629113dbdb551442.jpg',video:'assets/beac28fee598f8a5.mp4',alt:'Animated cover proposal for Agora é Manchete: modern logo proposal with a live indicator and a scrolling headline ticker in a newsroom',tag:'Highlight no. 1',short:'Agora é Manchete',title:'Agora é Manchete: The Visionary Client',client:'Agora é Manchete / Diário Popular SP',cats:['Product','Video','Web'],desc:'A complete journalism platform built in 30 days.',coverNote:'Cover proposal: the modern logo in this animated cover is a redesign proposal created for this portfolio. It is not the client logo. The client chose to keep the original logo unchanged.',overview:'A complete journalism platform with streaming, YouTube channels, e-commerce and a reality show, built in 30 days.',did:'I built and led the design team and developed the whole platform, fully responsive, with user management, hierarchies and content management. I also created tutorial videos, a ZenDesk help desk and promo videos for streaming and YouTube.',problema:'Build a complete journalism platform with user and content management, hourly streaming, YouTube and Rumble channels, e-commerce, sales materials and a reality show, all in 30 days.',solucao:['I built and led the design team and developed the whole platform, fully responsive, with user management, hierarchies and content management. I also created tutorial videos, a ZenDesk help desk and promo videos for streaming and YouTube.'],entregas:'Journalism platform · Streaming · YouTube and Rumble · E-commerce · Tutorial and promo videos · ZenDesk help desk',resultado:'Platforms operational in 30 days, work finished in 3 months. Contributions close to 3 million reais, according to the CEO, funded the next 6 months of operation.'},
+ {id:'solar',cls:'',img:'assets/6eabac4775fb7375.jpg',video:'assets/ba875cfc88306b76.mp4',alt:'Animated SolarView cover: Dashboards and reports, a person holding a tablet while the overview donut chart, legend and plant health table appear on the tablet screen with fade effects',tag:'Mobile · 24 hours',short:'SolarView',title:'SolarView: a mobile version in 24 hours',client:'Solarview',cats:['UX/UI','Mobile','Design System'],desc:'Mobile and responsive version of the SolarView dashboard, designed and delivered in 24 hours.',briefing:'Hired by one of the directors as a freelancer to help a small, competent and quite new UI/UX team.',problema:'The team built the desktop interface without considering smartphones, tablets or responsiveness, and that had never been planned in a Design System.',solucao:['Designed and delivered the mobile and responsive version in 24 hours','Kept the dashboard readable on small screens: units, savings, ROI and plant health first','Worked through the undefined points found during development, including the incomplete Design System','Led the team to focus on delivery, taking on what was delayed'],entregas:'Mobile UX/UI · Responsive dashboard · Design System tokens and components',resultado:'Customers praised the rapid development of the responsive and mobile part. Some users who considered ending their contract went back and stayed.'},
+ {id:'inpe',cls:'',img:'assets/7360c94b1e575cdd.jpg',video:'assets/ff78ba24c32704bd.mp4',alt:'Animated cover of the video onboarding tutorials for the new INPE intranet, with the INPE logo static on the blue screen',tag:'Institutional · 50+',short:'INPE',title:'INPE: Mature Content. Not That Mature!',client:'INPE, National Institute for Space Research',cats:['UX','Motion','Onboarding'],desc:'3 tutorial videos for the new intranet, teaching 50+ staff to use it unaided.',overview:'Onboarding video tutorials for INPE, produced as part of the \'Mature Content. Not That Mature!\' series. Three short videos designed to guide new users step by step.',did:'Traditional video editing with AI text, narration and subtitles. Narrator voices alternated between male and female, to cover all genders and test the technology.',problema:'Many INPE users are public servants over 50. Despite the intranet\'s onboarding, they could not find features they used to use, so they asked for tutorial videos in a help area.',solucao:['Traditional video editing with AI text, narration and subtitles. Narrator voices alternated between male and female, to cover all genders and test the technology.'],entregas:'3 tutorial videos · AI text, narration and subtitles',resultado:'New tutorial videos keep being produced from user feedback, collected by email, internal surveys, Hotjar and Google Analytics.'},
+ {id:'buzz',cls:'v-buzz',img:null,alt:'',tag:'Lisbon · Product',short:'Buzzvel / BuzzLabs',title:'Buzzvel / BuzzLabs: presenting what did not exist yet',client:'Buzzvel · BuzzLabs (Lisbon)',cats:['Product','Presentation','UX/UI'],desc:'Designing and presenting solutions BuzzLabs was still going to build.',briefing:'BuzzLabs (Buzzvel, Lisbon) needed to present solutions still in conception. No product to show, a vision to make tangible.',problema:'Present the future without empty promises: what is concept, what is in progress, what each solution solves.',solucao:['Visual narrative of the solutions by problem, not by feature','Conceptual interfaces consistent with the Buzzvel brand and ecosystem','Presentation material designed for real sales conversations'],entregas:'Conceptual UX/UI · Presentation material · Product narrative',resultado:'A concrete, honest way to talk about the future of the product.'},
+ {id:'isu',cls:'',img:'assets/53dc5a2190992f01.jpg',alt:'Platform of the 35th Space Studies Program of the International Space University on tablet, phone and watch',tag:'International · Education',short:'ISU',title:'ISU: design consulting and platform for the Space Studies Program',client:'International Space University',cats:['Consulting','Platform','UX'],desc:'Design consulting and platform for a global space program.',briefing:'The Space Studies Program gathers participants from all over the world. The platform had to live up to the institution.',problema:'Communicate a complex, international program clearly to very different profiles.',solucao:['Design and platform consulting focused on the participant experience','Content organization and hierarchy for international reading','Visual standards consistent with the institutional weight of ISU'],entregas:'Design consulting · Platform · UX',resultado:'A global space institution trusting the digital experience of its main program.'}
+],
+pt:[
+ {id:'placerh',cls:'',img:'assets/a920832566aa7f6b.jpg',video:'assets/9a89e71ecc1a4223.mp4',alt:'Landing do PlaceRH: simplificando a gestão de pessoas, da contratação ao onboarding',tag:'Produto · SaaS',short:'PlaceRH',title:'PlaceRH: plataforma de Recursos Humanos',client:'PlaceRH',cats:['Product Design','UX/UI','Design System'],desc:'Redesign de plataforma de RH com design system próprio. Fluxos diários mais claros.',briefing:'Plataforma de RH em crescimento, telas inconsistentes e fluxos diários longos.',problema:'A inconsistência aumentava aprendizado, retrabalho e erros.',solucao:['Auditoria de telas e fluxos prioritários','Design System com componentes reutilizáveis e documentação','Protótipos navegáveis dos fluxos críticos antes do desenvolvimento'],entregas:'UX/UI completo · Design System · Protótipos · Handoff documentado',resultado:'Linguagem visual única e base escalável, com menos retrabalho.'},
+ {id:'agora',cls:'v-agora',img:'assets/629113dbdb551442.jpg',video:'assets/beac28fee598f8a5.mp4',alt:'Capa animada proposta para o Agora é Manchete: proposta de logotipo moderno com indicador ao vivo e ticker de manchetes em uma redação',tag:'Destaque nº 1',short:'Agora é Manchete',title:'Agora é Manchete: The Visionary Client',client:'Agora é Manchete / Diário Popular SP',cats:['Produto','Vídeo','Web'],desc:'Uma plataforma completa de jornalismo construída em 30 dias.',coverNote:'Proposta de capa: o logotipo moderno nesta capa animada é uma proposta de redesign criada para este portfólio. Não é o logotipo do cliente. O cliente optou por manter o logotipo original sem alterações.',overview:'Uma plataforma completa de jornalismo, com streaming, canais no YouTube, e-commerce e reality show, construída em 30 dias.',did:'Montei e liderei o time de design e desenvolvi a plataforma inteira, totalmente responsiva, com gestão de usuários, hierarquias e conteúdo. Também criei vídeos tutoriais, help desk no ZenDesk e vídeos de divulgação do streaming e do YouTube.',problema:'Criar uma plataforma completa de jornalismo com gestão de usuários e conteúdo, streaming de hora em hora, canais no YouTube e Rumble, e-commerce, materiais de vendas e um reality show, tudo em 30 dias.',solucao:['Montei e liderei o time de design e desenvolvi a plataforma inteira, totalmente responsiva, com gestão de usuários, hierarquias e conteúdo. Também criei vídeos tutoriais, help desk no ZenDesk e vídeos de divulgação do streaming e do YouTube.'],entregas:'Plataforma de jornalismo · Streaming · YouTube e Rumble · E-commerce · Vídeos tutoriais e de divulgação · Help desk no ZenDesk',resultado:'Plataformas operantes em 30 dias, trabalho concluído em 3 meses. Aportes próximos a 3 milhões de reais, segundo o CEO, garantiram os próximos 6 meses de operação.'},
+ {id:'solar',cls:'',img:'assets/6eabac4775fb7375.jpg',video:'assets/ba875cfc88306b76.mp4',alt:'Capa animada da SolarView: Dashboards e relatórios, uma pessoa segurando um tablet enquanto o gráfico de rosca da visão geral, a legenda e a tabela de saúde das usinas surgem na tela do tablet com efeitos de fade',tag:'Mobile · 24 horas',short:'SolarView',title:'SolarView: uma versão mobile em 24 horas',client:'Solarview',cats:['UX/UI','Mobile','Design System'],desc:'Versão mobile e responsiva do dashboard da SolarView, desenhada e entregue em 24 horas.',briefing:'Contratado por um dos diretores, como freelancer, para ajudar uma equipe de UI/UX pequena, competente e bem nova.',problema:'A equipe construiu a interface desktop sem considerar smartphones, tablets ou responsividade, e isso nunca tinha sido planejado num Design System.',solucao:['Desenhei e entreguei a versão mobile e responsiva em 24 horas','Mantive o dashboard legível em telas pequenas: unidades, economia, ROI e saúde das usinas primeiro','Resolvi os pontos indefinidos encontrados durante o desenvolvimento, incluindo o Design System incompleto','Liderei a equipe para focar na entrega, assumindo o que estava atrasado'],entregas:'UX/UI mobile · Dashboard responsivo · Tokens e componentes do Design System',resultado:'Os clientes elogiaram o desenvolvimento rápido da parte responsiva e mobile. Alguns usuários que pensavam em encerrar o contrato voltaram atrás e ficaram.'},
+ {id:'inpe',cls:'',img:'assets/7360c94b1e575cdd.jpg',video:'assets/ff78ba24c32704bd.mp4',alt:'Capa animada dos tutoriais em vídeo de onboarding da nova intranet do INPE, com o logotipo do INPE estático na tela azul',tag:'Institucional · 50+',short:'INPE',title:'INPE: Mature Content. Not That Mature!',client:'INPE, Instituto Nacional de Pesquisas Espaciais',cats:['UX','Motion','Onboarding'],desc:'3 vídeos tutoriais da nova intranet, ensinando servidores 50+ a usar sem ajuda.',overview:'Vídeos tutoriais de onboarding para o INPE, produzidos como parte da série \'Mature Content. Not That Mature!\'. Três vídeos curtos para guiar quem está começando, passo a passo.',did:'Edição tradicional de vídeo, com texto, narração e legendas em inteligência artificial. Vozes masculina e feminina alternadas, para abranger todos os gêneros e testar a tecnologia.',problema:'Muitos usuários do INPE são servidores públicos acima de 50 anos. Apesar do onboarding da intranet, não encontravam recursos que usavam, e pediram vídeos tutoriais em uma área de ajuda.',solucao:['Edição tradicional de vídeo, com texto, narração e legendas em inteligência artificial. Vozes masculina e feminina alternadas, para abranger todos os gêneros e testar a tecnologia.'],entregas:'3 vídeos tutoriais · Texto, narração e legendas em inteligência artificial',resultado:'Novos vídeos tutoriais continuam sendo produzidos a partir do feedback dos usuários, coletado por e-mail, pesquisas internas, Hotjar e Google Analytics.'},
+ {id:'buzz',cls:'v-buzz',img:null,alt:'',tag:'Lisboa · Produto',short:'Buzzvel / BuzzLabs',title:'Buzzvel / BuzzLabs: apresentando o que ainda nem existia',client:'Buzzvel · BuzzLabs (Lisboa)',cats:['Produto','Apresentação','UX/UI'],desc:'Desenhar e apresentar soluções que a BuzzLabs ainda iria construir.',briefing:'A BuzzLabs (Buzzvel, Lisboa) precisava apresentar soluções ainda em concepção. Sem produto para mostrar, uma visão para tornar tangível.',problema:'Apresentar o futuro sem promessa vazia: o que é conceito, o que está em construção, o que cada solução resolve.',solucao:['Narrativa visual das soluções por problema, não por funcionalidade','Interfaces conceituais consistentes com a marca e o ecossistema Buzzvel','Material de apresentação pensado para conversa comercial real'],entregas:'UX/UI conceitual · Material de apresentação · Narrativa de produto',resultado:'Uma forma concreta e honesta de falar do futuro do produto.'},
+ {id:'isu',cls:'',img:'assets/53dc5a2190992f01.jpg',alt:'Plataforma do 35º Space Studies Program da International Space University em tablet, celular e relógio',tag:'Internacional · Educação',short:'ISU',title:'ISU: consultoria de design e plataforma para o Space Studies Program',client:'International Space University',cats:['Consultoria','Plataforma','UX'],desc:'Consultoria de design e plataforma para um programa espacial global.',briefing:'O Space Studies Program reúne participantes do mundo inteiro. A plataforma precisava estar à altura da instituição.',problema:'Comunicar um programa complexo e internacional com clareza, para perfis muito diferentes.',solucao:['Consultoria de design e plataforma com olhar de experiência do participante','Organização de conteúdo e hierarquia para leitura internacional','Padrões visuais consistentes com o peso institucional da ISU'],entregas:'Consultoria de design · Plataforma · UX',resultado:'Instituição global de espaço confiando a experiência digital do seu programa principal.'}
+]};
+var EXTRA_DATA={
+en:[
+ {id:'designjob',cls:'v-design',img:null,alt:'',tag:'Ads · Social',short:'This Is How a Design Job Is',title:'This Is How a Design Job Is: campaigns that show the work behind the work',client:'This Is How a Design Job Is',cats:['Campaigns','Social','Art Direction'],desc:'Campaigns, digital and social media about the design process itself.',briefing:'A series to show clients and followers what a design job really involves, beyond the final image.',problema:'Design is often reduced to “make it pretty”. The process, decisions and revisions stay invisible.',solucao:['Campaign pieces that turn process into story: briefing, sketch, revision and delivery','Short formats for social, with a direct tone and visual consistency','A visual system that can repeat across posts without losing freshness'],entregas:'Campaigns · Social content · Art direction',resultado:'A clearer conversation about value: the client sees the work behind the result.'},
+ {id:'momento',cls:'v-momento',img:null,alt:'',tag:'Internal marketing · 10 years',short:'Momento Saúde',title:'Momento Saúde & banners: 10 years of internal communication',client:'Momento Saúde',cats:['Internal Marketing','Campaigns','Design'],desc:'10 years of internal campaigns and banners that people actually read.',briefing:'Internal communication for a decade: health, campaigns and day to day notices for a large team.',problema:'Internal messages compete for attention. If the design does not help, nobody reads.',solucao:['Clear hierarchy and short copy for fast reading at work','A consistent visual language across years of campaigns','Formats adapted to each channel: banner, email and printed support'],entregas:'Internal campaigns · Banners · Communication design',resultado:'A decade of trust: communication that stayed clear, human and consistent.'},
+ {id:'unicamp',cls:'v-unicamp',img:null,alt:'',tag:'Institutional · Web',short:'UNICAMP',title:'UNICAMP: institutional web with academic weight',client:'UNICAMP',cats:['Web','Institutional','UX'],desc:'Institutional work for a major university.',briefing:'Institutional web work for one of Brazil largest universities, with academic and public audiences.',problema:'Dense institutional content needs hierarchy, or the visitor gets lost before finding what matters.',solucao:['Content organization focused on the visitor task, not the org chart','Visual standards that respect the institutional identity','Pages designed for reading, search and accessibility'],entregas:'Institutional web · UX · Visual design',resultado:'Institutional presence with clarity, at the scale a major university requires.'},
+ {id:'nike',cls:'v-nike',img:null,alt:'',tag:'Concept',short:'Nike — Concept',title:'Nike: concept study for a brand experience',client:'Nike — Concept project',cats:['Concept','Brand Experience','UI'],desc:'Conceptual brand experience study. Not a real client project.',briefing:'A concept study: what would a Nike digital experience feel like if motion and product story came first?',problema:'A concept must be honest: explore freely, but never present study as client work.',solucao:['Experience concept with strong visual rhythm and product focus','Interfaces designed as a study, clearly labelled as concept','Exploration of motion and hierarchy for a sports brand language'],entregas:'Concept · Brand experience · UI exploration',resultado:'A study that shows range and art direction, clearly marked as concept.'},
+ {id:'game',cls:'v-game',img:null,alt:'',tag:'Concept · Games',short:'Game Concept',title:'Game Concept: mechanics, art and experience in one study',client:'Game Concept — Personal study',cats:['Concept','Games','Experience Design'],desc:'Game concept, exploring mechanics, art and experience.',briefing:'A personal concept to explore game design: a simple mechanic, a clear art direction and a complete loop.',problema:'A game concept needs more than a pretty screen: rules, feedback and progression have to make sense together.',solucao:['Core mechanic and progression defined on paper before any screen','Art direction and UI designed for readability during play','Experience flow from first tap to replay'],entregas:'Game concept · Mechanics · Art direction · UI',resultado:'A complete concept base, ready to prototype in GDevelop.'}
+],
+pt:[
+ {id:'designjob',cls:'v-design',img:null,alt:'',tag:'Ads · Social',short:'This Is How a Design Job Is',title:'This Is How a Design Job Is: campanhas que mostram o trabalho por trás do trabalho',client:'This Is How a Design Job Is',cats:['Campanhas','Social','Direção de arte'],desc:'Campanhas, digital e social media sobre o próprio processo de design.',briefing:'Uma série para mostrar a clientes e seguidores o que um trabalho de design envolve de verdade, além da imagem final.',problema:'Design costuma ser reduzido a “deixar bonito”. Processo, decisões e revisões ficam invisíveis.',solucao:['Peças de campanha que transformam processo em história: briefing, rascunho, revisão e entrega','Formatos curtos para social, com tom direto e consistência visual','Sistema visual que se repete entre posts sem perder frescor'],entregas:'Campanhas · Conteúdo social · Direção de arte',resultado:'Uma conversa mais clara sobre valor: o cliente enxerga o trabalho por trás do resultado.'},
+ {id:'momento',cls:'v-momento',img:null,alt:'',tag:'Endomarketing · 10 anos',short:'Momento Saúde',title:'Momento Saúde & banners: 10 anos de comunicação interna',client:'Momento Saúde',cats:['Endomarketing','Campanhas','Design'],desc:'10 anos de campanhas internas e banners que as pessoas realmente leem.',briefing:'Comunicação interna por uma década: saúde, campanhas e avisos do dia a dia para uma equipe grande.',problema:'Mensagem interna disputa atenção. Se o design não ajuda, ninguém lê.',solucao:['Hierarquia clara e texto curto para leitura rápida no trabalho','Linguagem visual consistente ao longo de anos de campanhas','Formatos adaptados a cada canal: banner, e-mail e apoio impresso'],entregas:'Campanhas internas · Banners · Design de comunicação',resultado:'Uma década de confiança: comunicação clara, humana e consistente.'},
+ {id:'unicamp',cls:'v-unicamp',img:null,alt:'',tag:'Institucional · Web',short:'UNICAMP',title:'UNICAMP: web institucional com peso acadêmico',client:'UNICAMP',cats:['Web','Institucional','UX'],desc:'Trabalho institucional para uma grande universidade.',briefing:'Trabalho web institucional para uma das maiores universidades do Brasil, com público acadêmico e público geral.',problema:'Conteúdo institucional denso precisa de hierarquia, ou o visitante se perde antes de achar o que importa.',solucao:['Organização de conteúdo focada na tarefa do visitante, não no organograma','Padrões visuais que respeitam a identidade institucional','Páginas pensadas para leitura, busca e acessibilidade'],entregas:'Web institucional · UX · Design visual',resultado:'Presença institucional com clareza, na escala que uma grande universidade exige.'},
+ {id:'nike',cls:'v-nike',img:null,alt:'',tag:'Conceito',short:'Nike — Conceito',title:'Nike: estudo conceitual de experiência de marca',client:'Nike — Projeto conceitual',cats:['Conceito','Experiência de marca','UI'],desc:'Estudo conceitual de experiência de marca. Não é projeto de cliente real.',briefing:'Um estudo conceitual: como seria uma experiência digital Nike se movimento e história do produto viessem primeiro?',problema:'Conceito precisa ser honesto: explorar livre, mas nunca apresentar estudo como trabalho de cliente.',solucao:['Conceito de experiência com ritmo visual forte e foco no produto','Interfaces desenhadas como estudo, claramente marcadas como conceito','Exploração de movimento e hierarquia para uma linguagem de marca esportiva'],entregas:'Conceito · Experiência de marca · Exploração de UI',resultado:'Um estudo que mostra repertório e direção de arte, claramente marcado como conceito.'},
+ {id:'game',cls:'v-game',img:null,alt:'',tag:'Conceito · Games',short:'Game Concept',title:'Game Concept: mecânica, arte e experiência em um só estudo',client:'Game Concept — Estudo pessoal',cats:['Conceito','Games','Design de experiência'],desc:'Conceito de jogo, com exploração de mecânica, arte e experiência.',briefing:'Um conceito pessoal para explorar game design: mecânica simples, direção de arte clara e um loop completo.',problema:'Conceito de jogo precisa de mais que uma tela bonita: regras, feedback e progressão têm que fazer sentido juntos.',solucao:['Mecânica central e progressão definidas no papel antes de qualquer tela','Direção de arte e UI pensadas para leitura durante o jogo','Fluxo de experiência do primeiro toque ao replay'],entregas:'Conceito de jogo · Mecânica · Direção de arte · UI',resultado:'Uma base conceitual completa, pronta para prototipar no GDevelop.'}
+]};
+var PROJECT_ORDER=['placerh','agora','solar','inpe','buzz','isu','designjob','momento','unicamp','nike','game'];
+/* Cases visíveis online: só os 4 de destaque. Os demais continuam nos dados acima, ocultos.
+   Para reativar um case, adicione o id dele a VISIBLE_CASE_IDS, na ordem desejada.
+   Para voltar a mostrar o arquivo de trabalhos, mude SHOW_WORK_ARCHIVE para true. */
+var VISIBLE_CASE_IDS=['placerh','agora','solar','inpe'];
+var SHOW_WORK_ARCHIVE=false;
+function isVisibleCase(id){return VISIBLE_CASE_IDS.indexOf(id)!==-1}
+var PROJECTS_DATA={
+en:[
+ {t:'PlaceRH',c:'produto',cat:'Product / SaaS',d:'HR platform with Design System and prototypes of the critical flows.',y:'full_case',caseId:'placerh'},
+ {t:'Agora é Manchete, also "The Visionary Client"',c:'produto',cat:'Product · Video',d:'Complete journalism platform with streaming, e-commerce and a reality show, built in 30 days.',y:'full_case',caseId:'agora'},
+ {t:'INPE, Intranet Onboarding, "Mature Content. Not That Mature!"',c:'video',cat:'Video · Onboarding · 50+',d:'3 video tutorials for the new intranet, 50+ audience.',y:'full_case',caseId:'inpe'},
+ {t:'SolarView',c:'produto',cat:'Mobile · Dashboard · Energy',d:'A mobile and responsive version designed and delivered in 24 hours.',y:'full_case',caseId:'solar'},
+ {t:'Buzzvel / BuzzLabs, Lisbon',c:'produto',cat:'Product',d:'Presentation of solutions in conception for a real client.',y:'full_case',caseId:'buzz'},
+ {t:'ISU, Space Studies Program',c:'web',cat:'Consulting · Platform',d:'Design and platform for the International Space University.',y:'full_case',caseId:'isu'},
+ {t:'This Is How a Design Job Is',c:'branding',cat:'Ads · Social',d:'Campaigns, digital and social media.',y:'campaigns',caseId:'designjob'},
+ {t:'Momento Saúde & Other Banners',c:'branding',cat:'Internal marketing',d:'10 years of internal campaigns and banners.',y:'campaigns',caseId:'momento'},
+ {t:'UNICAMP',c:'web',cat:'Institutional · Web',d:'Institutional work for a major university.',y:'Web',caseId:'unicamp'},
+ {t:'Nike, Concept',c:'conceito',cat:'Concept',d:'Conceptual brand experience study.',y:'concept',concept:true,caseId:'nike'},
+ {t:'Game Concept',c:'conceito',cat:'Concept · Games',d:'Game concept, exploring mechanics, art and experience.',y:'concept',concept:true,caseId:'game'}
+],
+pt:[
+ {t:'PlaceRH',c:'produto',cat:'Produto / SaaS',d:'Plataforma de RH com Design System e protótipos dos fluxos críticos.',y:'full_case',caseId:'placerh'},
+ {t:'Agora é Manchete, também “The Visionary Client”',c:'produto',cat:'Produto · Vídeo',d:'Plataforma completa de jornalismo com streaming, e-commerce e reality show, construída em 30 dias.',y:'full_case',caseId:'agora'},
+ {t:'INPE, Onboarding da Intranet, “Mature Content. Not That Mature!”',c:'video',cat:'Vídeo · Onboarding · 50+',d:'3 tutoriais em vídeo da nova intranet, público 50+.',y:'full_case',caseId:'inpe'},
+ {t:'SolarView',c:'produto',cat:'Mobile · Dashboard · Energia',d:'Versão mobile e responsiva desenhada e entregue em 24 horas.',y:'full_case',caseId:'solar'},
+ {t:'Buzzvel / BuzzLabs, Lisboa',c:'produto',cat:'Produto',d:'Apresentação de soluções em concepção para cliente real.',y:'full_case',caseId:'buzz'},
+ {t:'ISU, Space Studies Program',c:'web',cat:'Consultoria · Plataforma',d:'Design e plataforma para a International Space University.',y:'full_case',caseId:'isu'},
+ {t:'This Is How a Design Job Is',c:'branding',cat:'Ads · Social',d:'Campanhas, digital e social media.',y:'campaigns',caseId:'designjob'},
+ {t:'Momento Saúde & Other Banners',c:'branding',cat:'Endomarketing',d:'10 anos de campanhas internas e banners.',y:'campaigns',caseId:'momento'},
+ {t:'UNICAMP',c:'web',cat:'Institucional · Web',d:'Trabalho institucional para uma grande universidade.',y:'Web',caseId:'unicamp'},
+ {t:'Nike, Conceito',c:'conceito',cat:'Conceito',d:'Estudo conceitual de experiência de marca.',y:'concept',concept:true,caseId:'nike'},
+ {t:'Game Concept',c:'conceito',cat:'Conceito · Games',d:'Conceito de jogo, exploração de mecânica, arte e experiência.',y:'concept',concept:true,caseId:'game'}
+]};
+function yLabel(y){ if(y==='full_case')return t('full_case'); if(y==='campaigns')return t('campaigns'); if(y==='concept')return t('concept'); return y; }
+
+var currentFilter='all', openCaseId=null, currentProjectId=null;
+function pill(txt,acc){return '<span class="pill'+(acc?' accent':'')+'">'+txt+'</span>'}
+function getAllCases(){return CASES_DATA[LANG].concat(EXTRA_DATA[LANG])}
+function respectReducedMotionVideos(root){try{if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){(root||document).querySelectorAll('video[autoplay]').forEach(function(v){v.removeAttribute('autoplay');v.pause()})}}catch(e){}}
+function renderFeatured(){
+ var CASES=CASES_DATA[LANG].filter(function(c){return isVisibleCase(c.id)});
+ document.getElementById('featuredCases').innerHTML=CASES.map(function(c,i){
+  var media=c.video
+   ? '<div class="case-media"><video src="'+c.video+'" poster="'+(c.img||'')+'" autoplay muted loop playsinline preload="auto" aria-label="'+c.alt+'"></video><span class="wm">© Bruno Cullen / Cleave Studios</span></div>'
+   : c.img
+   ? '<div class="case-media"><img src="'+c.img+'" alt="'+c.alt+'" loading="lazy"><span class="wm">© Bruno Cullen / Cleave Studios</span></div>'
+   : '<div class="case-media"><div class="case-media-fallback '+c.cls+'"><h3>'+c.short+'</h3></div><span class="wm">© Bruno Cullen / Cleave Studios</span></div>';
+  var coverNoteHtml=c.coverNote?'<p class="cover-note"><strong>'+(LANG==='pt'?'Proposta de capa: ':'Cover proposal: ')+'</strong>'+c.coverNote.replace(/^(Proposta de capa: |Cover proposal: )/,'')+'</p>':'';
+  return '<button class="case-card" style="--d:'+(i%2)*90+'ms" data-case="'+c.id+'">'+media+coverNoteHtml+'<div class="case-body"><p class="client-name">'+c.client+'</p><h3>'+c.title+'</h3><p class="desc">'+c.desc+'</p><div class="case-foot"><span class="tags">'+c.cats.join(' · ')+'</span><strong>'+t('open_case')+'</strong></div></div></button>'
+ }).join('');
+ document.querySelectorAll('#featuredCases [data-case]').forEach(function(b){b.addEventListener('click',function(){openProject(b.getAttribute('data-case'))})});
+ respectReducedMotionVideos(document.getElementById('featuredCases'));
+ observeReveals();
+}
+function renderGrid(filter){
+ currentFilter=filter;
+ var PROJECTS=PROJECTS_DATA[LANG];
+ var list=PROJECTS.filter(function(p){return isVisibleCase(p.caseId)&&(filter==='all'||p.c===filter)});
+ document.getElementById('projectGrid').innerHTML=list.map(function(p,i){
+  return '<button class="proj" style="--d:'+(i%3)*70+'ms" data-case="'+p.caseId+'"><span class="cat">'+p.cat+'</span>'+(p.concept?' <span class="badge-concept">'+t('concept')+'</span>':'')+'<h3>'+p.t+'</h3><p>'+p.d+'</p><div class="foot"><span>'+t('view_final')+'</span><em>'+yLabel(p.y)+'</em></div></button>'
+ }).join('');
+ document.getElementById('emptyState').classList.toggle('hidden',list.length>0);
+ document.querySelectorAll('#projectGrid [data-case]').forEach(function(b){b.addEventListener('click',function(){openProject(b.getAttribute('data-case'))})});
+ observeReveals();
+}
+var MEDIA={
+ placerh:{cap:'cap_placerh',layout:'grid',
+  images:[
+   ['assets/a920832566aa7f6b.jpg','PlaceRH landing: simplifying people management, from hiring to onboarding','Landing do PlaceRH: simplificando a gestão de pessoas, da contratação ao onboarding'],
+   ['assets/f93fc060582d7c70.jpg','Project Overview: PlaceHR client, 6 months of continuous development and the features in this case','Project Overview: cliente PlaceHR, 6 meses de desenvolvimento contínuo e os tópicos deste case'],
+   ['assets/6f0097a20232eb56.jpg','1. Entering the app: after logging in, the first screen was a list of people','1. Entrando no app: depois do login, a primeira tela era uma lista de pessoas'],
+   ['assets/dd6940d4a108eb60.jpg','PlaceRH login screen with email, password and social sign in','Tela de login do PlaceRH com e-mail, senha e acesso social'],
+   ['assets/f21d4eab28a53118.jpg','People list with welcome back modal: 2 unread messages and last activity','Lista de pessoas com modal de boas-vindas: 2 mensagens não lidas e última atividade'],
+   ['assets/57930fafe05bb249.jpg','1.2 Notifications: received messages, with read and unread visually separated','1.2 Notificações: mensagens recebidas, com lidas e não lidas separadas visualmente'],
+   ['assets/4c2b5150ba33966d.jpg','People list with notifications dropdown open, unread and opened document shares','Lista de pessoas com dropdown de notificações aberto, compartilhamentos não lidos e abertos'],
+   ['assets/51438bb2f81bcbdb.jpg','Notifications page grouped by today and yesterday, unread and read','Página de notificações agrupada por hoje e ontem, não lidas e lidas'],
+   ['assets/61e6ea09486122fa.jpg','People list: names, roles, qualification, integration, status and signatures','Lista de pessoas: nomes, cargos, qualificação, integração, status e assinaturas'],
+   ['assets/7d4b42c7953401be.jpg','2. Writing Messages by SMS or email: the Texting Area inside the app','2. Escrevendo mensagens por SMS ou e-mail: a área de mensagens dentro do app'],
+   ['assets/58d9ae2ac670d039.png','Employee profile, Communication: No messages created, click Create Message to start','Perfil do colaborador, Comunicação: nenhuma mensagem criada, clicar em Criar Mensagem para começar'],
+   ['assets/d1a577fe2e442b92.png','Create Message: Personal Protective Equipment (PPE) Usage, with attached documents and confirmation options','Criar Mensagem: Uso de Equipamento de Proteção Individual (EPI), com documentos anexados e opções de confirmação'],
+   ['assets/053eeeac7acb1859.png','Communication: The Message Was Successfully Sent, PPE Usage card under Messages Sent','Comunicação: A mensagem foi enviada com sucesso, card de Uso de EPI em Mensagens Enviadas'],
+   ['assets/10646792f9df74f3.png','Communication: Messages Sent grouped by date, with read, not read and signed status','Comunicação: Mensagens Enviadas agrupadas por data, com status lida, não lida e assinada'],
+   ['assets/2ba0b4e601d4e9bc.png','3. Contracts: contracts must be sent one-by-one or for several candidates at the same time','3. Contratos: contratos devem ser enviados um a um ou para vários candidatos ao mesmo tempo'],
+   ['assets/6e0351eb9b82e8af.png','Signatures: choose between Contracts and Signatures or Forms and Other Agreements','Assinaturas: escolher entre Contratos e Assinaturas ou Formulários e Outros Acordos'],
+   ['assets/216744bad474aac3.png','3.1. Add Contracts (Step 01): add one or more contracts as docs or PDFs','3.1. Adicionar Contratos (Passo 01): adicionar um ou mais contratos como docs ou PDFs'],
+   ['assets/056c9997b41d0965.png','Contracts and Signatures: no documents yet, Add Document','Contratos e Assinaturas: nenhum documento ainda, Adicionar Documento'],
+   ['assets/4710d50bf73def58.png','Contracts: Documents (2), Contract PJ and Contract of Data Protection','Contratos: Documentos (2), Contrato PJ e Contrato de Proteção de Dados'],
+   ['assets/dcb8a0fd9c39f066.png','3.2. Add Signatories (Step 02): at least 03 persons to sign the contracts','3.2. Adicionar Signatários (Passo 02): pelo menos 03 pessoas para assinar os contratos'],
+   ['assets/ec3e7ad88bf41eb5.png','Contracts: add persons involved, Documents (2) and Primary Signatory','Contratos: adicionar pessoas envolvidas, Documentos (2) e Signatário Principal'],
+   ['assets/02f9d79f3d37da91.png','Contracts: Documents (2), Primary Signatory and Other Signatories (3)','Contratos: Documentos (2), Signatário Principal e Outros Signatários (3)'],
+   ['assets/b851a5c6beb4ac1a.png','3.3. Review (Step 03): the user must review before sending everything','3.3. Revisão (Passo 03): o usuário precisa revisar antes de enviar tudo'],
+   ['assets/10593c062c74562f.png','Review: from now, everything is automated, check documents, signatories and expiration date before sending','Revisão: a partir daqui, tudo é automatizado, conferir documentos, signatários e data de expiração antes de enviar'],
+   ['assets/8895d127d4195c22.png','Now Sending: please wait, documents being sent to signatories','Enviando agora: aguarde, documentos sendo enviados aos signatários'],
+   ['assets/82471dd7c87e0f66.png','Congrats! Everything done: documents sent, now waiting for automated signature collection','Parabéns! Tudo pronto: documentos enviados, aguardando a coleta automatizada de assinaturas'],
+   ['assets/f474851222710171.png','Mobile version: employee dependents, edit profile, document requests and feedback','Versão mobile: dependentes do colaborador, editar perfil, solicitação de documentos e feedback'],
+   ['assets/ba3dc6832fbca8ef.png','Employee profile, Harry Reid: Dependents list with documents, CPF and Vaccination System','Perfil do colaborador, Harry Reid: lista de Dependentes com documentos, CPF e Sistema de Vacinação'],
+   ['assets/3b7b1a2528489714.png','5. Inside Sales: personalized campaigns for customers and their plans, updated every 3 months','5. Inside Sales: campanhas personalizadas para clientes e seus planos, atualizadas a cada 3 meses'],
+   ['assets/61e6ea09486122fa.png','People List with Inside Sales banner: find candidates for your job openings','Lista de Pessoas com banner de Inside Sales: encontrar candidatos para suas vagas'],
+   ['assets/e545016427cab4ed.png','Inside Sales popup: find the ideal candidate and manage the entire hiring process, Start Now and schedule a meeting with a specialist','Popup de Inside Sales: encontrar o candidato ideal e gerenciar todo o processo de contratação, Comece Agora e agende uma reunião com um especialista'],
+   ['assets/9b0b3e1098794b80.png','Candidates Database: find and instantly connect with the ideal candidate, using the largest resume database in Latin America','Banco de Currículos: encontrar e conectar na hora com o candidato ideal, usando o maior banco de currículos da América Latina'],
+   ['assets/23a51608b122345e.png','Talent Bank: replace talents who left the company instantly, with experience comparison and talent management','Banco de Talentos: repor na hora os talentos que saíram da empresa, com comparação de experiência e gestão de talentos'],
+   ['assets/3934872d7ac28440.png','6. Design System & Component Architecture: reusable components, defined states, spacing logic, typography scale and color tokens','6. Design System e Arquitetura de Componentes: componentes reutilizáveis, estados definidos, lógica de espaçamento, escala tipográfica e tokens de cor'],
+   ['assets/d44938ce2e31826d.png','Design guidelines: color palette with tokens, typography gray colors and the font scale in Montserrat and Roboto','Diretrizes de design: paleta de cores com tokens, cinzas da tipografia e a escala de fontes em Montserrat e Roboto','tall'],
+   ['assets/42716b498d1ecae6.png','Components: header menu, sidebar, search bar, text field, buttons, horizontal card, status chips and menu items','Componentes: menu superior, barra lateral, barra de busca, campo de texto, botões, card horizontal, selos de status e itens de menu','tall'],
+   ['assets/71376f65f5578538.png','Icon library: the full icon set used across the product','Biblioteca de ícones: o conjunto completo de ícones usados em todo o produto','tall'],
+   ['assets/c1a529d9ab775b3b.png','7. Conclusion: structured product thinking, scalable components and pragmatic execution. Thank You!','7. Conclusão: pensamento de produto estruturado, componentes escaláveis e execução pragmática. Obrigado!']]},
+ agora:{cap:'cap_agora',layout:'phones',
+  images:[
+   ['assets/a8dda3cf0f4aefb5.jpg','Smartphone: Agora é Manchete inside Diário Popular SP','Celular: Agora é Manchete dentro do Diário Popular SP'],
+   ['assets/916648890cb5a88e.jpg','Smartphone scrolling, part 1','Rolagem no celular, parte 1'],
+   ['assets/c8a554b8f7127c51.jpg','Smartphone scrolling, part 2','Rolagem no celular, parte 2'],
+   ['assets/4fe1fa7e5fbb23ce.jpg','Smartphone login screen','Tela de login no celular']],
+  watchUrl:'https://brunocullen.com/reality-show-videos-teaser-trailers',
+  videos:[
+   ['Tutorial: Login','Tutorial: Login',''],
+   ['Tutorial: First Post','Tutorial: Primeira Postagem',''],
+   ['Video Ad (1)','Vídeo Ad (1)',''],
+   ['Shorts, Reels and TikTok video','Vídeo para Shorts, Reels e TikTok','0:23'],
+   ['Teaser Trailer (1)','Teaser Trailer (1)',''],
+   ['Teaser Trailer (2)','Teaser Trailer (2)',''],
+   ['Video Ad (2)','Vídeo Ad (2)','0:30']]},
+ inpe:{watchUrl:'https://brunocullen.com/user-onboarding-videos',
+  videos:[
+   ['Video 1: intranet introduction, login and released systems','Vídeo 1: apresentação da intranet, login e sistemas liberados','1:06'],
+   ['Video 2: home page, personalized area and access cards','Vídeo 2: página inicial, área personalizada e cartões de acesso','0:53'],
+   ['Video 3: personalize quick access and My workspace','Vídeo 3: personalizar o acesso rápido e a Minha área de trabalho','1:07']]},
+ buzz:{cap:'cap_buzz',layout:'phones',
+  images:[
+   ['assets/f602248e8df0b99b.png','Lifeguard: Begin','Lifeguard: Início'],
+   ['assets/dc7bdbb3484cc9f0.png','Lifeguard: Begin 02','Lifeguard: Início 02'],
+   ['assets/3faaa5fa00675eea.png','Lifeguard: Gym selection','Lifeguard: Seleção de academia'],
+   ['assets/67e3aab89ba7380c.png','Lifeguard: Gym selection 02','Lifeguard: Seleção de academia 02'],
+   ['assets/0a66438495b731de.png','Lifeguard: Phone or ID','Lifeguard: Telefone ou ID'],
+   ['assets/36bce31236a19e18.png','Lifeguard: Type received code','Lifeguard: Digitar o código recebido'],
+   ['assets/01d196dcce689c4a.png','Lifeguard: Terms and policies','Lifeguard: Termos e políticas'],
+   ['assets/39b1a305cfd2cbe5.png','Lifeguard: Connecting','Lifeguard: Conectando'],
+   ['assets/678b1373c441d736.png','Lifeguard: Dashboard','Lifeguard: Dashboard'],
+   ['assets/42ac31066884c5d9.png','Lifeguard: Training list','Lifeguard: Lista de treinos'],
+   ['assets/29e8920e33bf296e.png','Lifeguard: Feedback and finish','Lifeguard: Feedback e conclusão'],
+   ['assets/6524f7f1715b5eab.png','Lifeguard: Congratulations','Lifeguard: Parabéns']]},
+ solar:{cap:'cap_solar',layout:'wide',
+  images:[
+   ["assets/25cc600a870268a1.jpg","Cover: SolarView, energy that generates results","Capa: SolarView, energia que gera resultados"],
+   ["assets/dd79378ff0db126e.jpg","A mobile version in 24 hours: client and challenge","Uma versão mobile em 24 horas: cliente e desafio"],
+   ["assets/ced3dbcba95579ac.jpg","Login","Login"],
+   ["assets/eae43b1d65bfca20.jpg","Forgot password","Esqueci minha senha"],
+   ["assets/62e3d3e779e7267a.jpg","Let's start: create user","Vamos começar: criar usuário"],
+   ["assets/8665f3859f5b6ca0.jpg","Desktop dashboard: units, total savings and installed power","Dashboard desktop: unidades, economia total e potência instalada"],
+   ["assets/f585a144dcf13fb1.jpg","Onboarding: welcome message","Onboarding: mensagem de boas-vindas"],
+   ["assets/96d7d55ed1b33cad.jpg","Onboarding: this is the main menu","Onboarding: este é o menu principal"],
+   ["assets/d1925992fa7a2df4.jpg","Onboarding: the navigation tabs","Onboarding: as abas de navegação"],
+   ["assets/25a1aa6dde8b1e70.jpg","Onboarding: all about unities","Onboarding: tudo sobre as unidades"],
+   ["assets/586475d6f88319dc.jpg","Onboarding: the unity actions","Onboarding: as ações da unidade"],
+   ["assets/65dc45bfe50a500a.jpg","Location points on the map","Pontos de localização no mapa"],
+   ["assets/2fa5d60af52434c4.jpg","Mobile dashboard in Portuguese: overview, savings and ROI","Dashboard mobile em português: visão geral, economia e ROI"],
+   ["assets/c4b794985b0ced0f.jpg","Mobile version of the complete app","Versão mobile do app completo","span"],
+   ["assets/d64c42a91e74d9b0.jpg","Design System: global tokens","Design System: tokens globais","span"],
+   ["assets/195878ca059e9fde.jpg","Design System: brand tokens","Design System: tokens da marca","span"],
+   ["assets/4d62110dd018d27b.jpg","Feedback messages","Mensagens de feedback"],
+   ["assets/75abadb1f2b6c60a.jpg","Input fields","Campos de entrada"],
+   ["assets/b9a1c1233f6acf3c.jpg","Tag component anatomy","Anatomia do componente Tag","tall"],
+   ["assets/c97bdd238f8abbcd.jpg","Sidebar anatomy","Anatomia da barra lateral","tall"],
+   ["assets/23065e4db16cffac.jpg","Premium tags","Tags Premium"],
+   ["assets/c51e7c49e2112355.jpg","Reports","Relatórios"],
+   ["assets/c6c331fe9c9fb4cb.jpg","During development: undefined points discovered","Durante o desenvolvimento: pontos indefinidos descobertos"],
+   ["assets/4ef881989f6da87c.jpg","Results and thank you","Resultados e agradecimento","span"]]},
+ designjob:{cap:'cap_designjob',layout:'grid',
+  images:[
+   ['assets/6598766c8d21c51a.jpg','Meta Clube online campaign','Campanha online Meta Clube'],
+   ['assets/9cfb4561c4395046.jpg','Instagram carousel 1 of 8','Carrossel do Instagram 1 de 8'],
+   ['assets/3119a66a290d261b.jpg','Instagram carousel 2 of 8','Carrossel do Instagram 2 de 8'],
+   ['assets/f1d44ec6760c7fe6.jpg','Instagram carousel 3 of 8','Carrossel do Instagram 3 de 8'],
+   ['assets/f6c9f4f66498f5f4.jpg','Instagram carousel 4 of 8','Carrossel do Instagram 4 de 8'],
+   ['assets/46a25371e0dc4291.jpg','Instagram carousel 5 of 8','Carrossel do Instagram 5 de 8'],
+   ['assets/7ffd71d28bbf72c6.jpg','Instagram carousel 6 of 8','Carrossel do Instagram 6 de 8'],
+   ['assets/6945087a561922e3.jpg','Instagram carousel 7 of 8','Carrossel do Instagram 7 de 8'],
+   ['assets/36c5875b0977954d.jpg','Instagram carousel 8 of 8','Carrossel do Instagram 8 de 8'],
+   ['assets/6ad362d28b9fe207.jpg','DevVale campaign 1 of 3','Campanha DevVale 1 de 3'],
+   ['assets/e62a315ba53c6e1a.jpg','DevVale campaign 2 of 3','Campanha DevVale 2 de 3'],
+   ['assets/d4405396da25828d.jpg','DevVale campaign 3 of 3','Campanha DevVale 3 de 3'],
+   ['assets/685a6ec7c86c0946.jpg','Instagram, Facebook, Twitter and LinkedIn set 1','Conjunto Instagram, Facebook, Twitter e LinkedIn 1'],
+   ['assets/67e51b1b9b4c1a23.jpg','Instagram, Facebook, Twitter and LinkedIn set 2','Conjunto Instagram, Facebook, Twitter e LinkedIn 2'],
+   ['assets/3bb6d910de899c00.jpg','Social post set A, 1 of 7','Posts sociais conjunto A, 1 de 7'],
+   ['assets/e0014c30e8922669.jpg','Social post set A, 2 of 7','Posts sociais conjunto A, 2 de 7'],
+   ['assets/8697803a0d552871.jpg','Social post set A, 3 of 7','Posts sociais conjunto A, 3 de 7'],
+   ['assets/bccddbb739045f27.jpg','Social post set A, 4 of 7','Posts sociais conjunto A, 4 de 7'],
+   ['assets/bb296d6a6852b00c.jpg','Social post set A, 5 of 7','Posts sociais conjunto A, 5 de 7'],
+   ['assets/cc2087b6cc5ba406.jpg','Social post set A, 6 of 7','Posts sociais conjunto A, 6 de 7'],
+   ['assets/421b3e02e61b29df.jpg','Social post set A, 7 of 7','Posts sociais conjunto A, 7 de 7'],
+   ['assets/0657b042fde6e228.jpg','Google Ads piece','Peça de Google Ads'],
+   ['assets/ba0ec8615bd7dcae.jpg','Notebook for workshop','Caderno para workshop'],
+   ['assets/9f56e703964479d6.jpg','Folder','Folder'],
+   ['assets/ee71e25a11774b11.jpg','Website banner 1 of 3','Banner de site 1 de 3'],
+   ['assets/9c5fcb1e8f3415b2.jpg','Website banner 2 of 3','Banner de site 2 de 3'],
+   ['assets/dc093d20828e1a38.jpg','Website banner 3 of 3','Banner de site 3 de 3'],
+   ['assets/d2f77215d7f60c1b.jpg','Email template 1 of 2','Template de e-mail 1 de 2'],
+   ['assets/0845fd3bdacfb525.jpg','Email template 2 of 2','Template de e-mail 2 de 2'],
+   ['assets/67920c2f5b6b1a58.jpg','YouTube live thumbnail','Thumbnail de live do YouTube'],
+   ['assets/77cd96b9a04cf175.jpg','Talk banner','Banner para palestra'],
+   ['assets/d8eb1d4cf5b396a6.jpg','Email marketing mockup 1 of 2','Mockup de e-mail marketing 1 de 2'],
+   ['assets/cf6febf77e78c298.jpg','Email marketing mockup 2 of 2','Mockup de e-mail marketing 2 de 2'],
+   ['assets/efc6d62acea119ea.jpg','Social post set B, 1 of 9','Posts sociais conjunto B, 1 de 9'],
+   ['assets/5506dbef0a5e83d6.jpg','Social post set B, 2 of 9','Posts sociais conjunto B, 2 de 9'],
+   ['assets/167a56439d863a49.jpg','Social post set B, 3 of 9','Posts sociais conjunto B, 3 de 9'],
+   ['assets/c8aa41af401ffec5.jpg','Social post set B, 4 of 9','Posts sociais conjunto B, 4 de 9'],
+   ['assets/cceba0ce6fd0f3f6.jpg','Social post set B, 5 of 9','Posts sociais conjunto B, 5 de 9'],
+   ['assets/fd1b35e3876a4457.jpg','Social post set B, 6 of 9','Posts sociais conjunto B, 6 de 9'],
+   ['assets/aad0449d2ce10aa0.jpg','Social post set B, 7 of 9','Posts sociais conjunto B, 7 de 9'],
+   ['assets/43d380924d4b85cd.jpg','Social post set B, 8 of 9','Posts sociais conjunto B, 8 de 9'],
+   ['assets/8d3c6da0a5b77bc3.jpg','Social post set B, 9 of 9','Posts sociais conjunto B, 9 de 9'],
+   ['assets/59f452421919101a.jpg','YouTube thumbnail','Thumbnail do YouTube'],
+   ['assets/17e2f54748f400a3.jpg','YouTube thumbnail 1 of 2','Thumbnail do YouTube 1 de 2'],
+   ['assets/4ee7b85b0e4ddbdd.jpg','YouTube thumbnail 2 of 2','Thumbnail do YouTube 2 de 2'],
+   ['assets/f1d45b8aec321f40.jpg','Facebook cover page','Capa de página do Facebook'],
+   ['assets/42cc38509dfb1b3f.jpg','Facebook feed','Feed do Facebook']]}
+};
+function mediaHtml(id){
+ var m=MEDIA[id]; if(!m)return '';
+ var li=(LANG==='pt')?2:1, out='';
+ if(m.images&&m.images.length){
+  var figs=m.images.map(function(im){var alt=im[li]||im[1];return '<figure'+(im[3]?' class="'+im[3]+'"':'')+'><img src="'+im[0]+'" alt="'+alt+'" loading="lazy"><figcaption>'+alt+'</figcaption></figure>'}).join('');
+  out+='<div class="proj-block proj-media"><h4>'+t('d_gallery')+'</h4>'+(m.cap?'<p style="margin-bottom:20px">'+t(m.cap)+'</p>':'')+'<div class="gallery-grid '+(m.layout||'grid')+'">'+figs+'</div></div>';
+ }
+ if(m.videos&&m.videos.length){
+  var cards=m.videos.map(function(v){var ttl=v[li]||v[0];return '<a class="video-card" href="'+m.watchUrl+'" target="_blank" rel="noopener"><span class="video-play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg></span><span style="flex:1"><strong>'+ttl+'</strong>'+(v[2]?'<span>'+v[2]+'</span>':'')+'</span><span class="watch">'+t('watch_btn')+' ↗</span></a>'}).join('');
+  out+='<div class="proj-block proj-media"><h4>'+t('d_videos')+'</h4><p style="margin-bottom:20px">'+t('video_note')+'</p><div class="video-grid">'+cards+'</div></div>';
+ }
+ return out;
+}
+function mediaVideosHtml(id){
+ var m=MEDIA[id]; if(!m||!m.videos||!m.videos.length)return '';
+ var li=(LANG==='pt')?2:1;
+ var cards=m.videos.map(function(v){var ttl=v[li]||v[0];return '<a class="video-card" href="'+m.watchUrl+'" target="_blank" rel="noopener"><span class="video-play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg></span><span style="flex:1"><strong>'+ttl+'</strong>'+(v[2]?'<span>'+v[2]+'</span>':'')+'</span><span class="watch">'+t('watch_btn')+' ↗</span></a>'}).join('');
+ return '<div class="proj-block proj-media"><h4>'+t('d_videos')+'</h4><p style="margin-bottom:20px">'+t('video_note')+'</p><div class="video-grid">'+cards+'</div></div>';
+}
+function diarioHtml(){
+ var m=MEDIA.agora; var li=(LANG==='pt')?2:1; var figs='';
+ if(m&&m.images&&m.images.length){
+  figs=m.images.map(function(im){var alt=im[li]||im[1];return '<figure><img src="'+im[0]+'" alt="'+alt+'" loading="lazy"><figcaption>'+alt+'</figcaption></figure>'}).join('');
+ }
+ var logoAlt=(LANG==='pt')?'Logotipo criado para o Diário Popular de São Paulo: masthead em azul escuro, com São Paulo em vermelho sobre branco':'Logo created for Diário Popular de São Paulo: masthead in dark blue, with São Paulo in red on white';
+ return '<div class="proj-block diario-block">'
+  +'<h4>'+t('diario_kicker')+'</h4>'
+  +'<h3>'+t('diario_h')+'</h3>'
+  +'<p class="diario-lead">'+t('diario_lead')+'</p>'
+  +'<div class="diario-facts"><div class="diario-fact"><span>'+t('diario_f1_l')+'</span><strong>'+t('diario_f1_v')+'</strong></div><div class="diario-fact"><span>'+t('diario_f2_l')+'</span><strong>'+t('diario_f2_v')+'</strong></div><div class="diario-fact"><span>'+t('diario_f3_l')+'</span><strong>'+t('diario_f3_v')+'</strong></div></div>'
+  +'<div class="diario-logo-stage"><img src="assets/343f44dedab624b3.png" alt="'+logoAlt+'"></div>'
+  +'<p class="diario-logo-cap">'+t('diario_logo_cap')+'</p>'
+  +'<div class="diario-cols"><div><h5>'+t('diario_built_h')+'</h5><ul><li>'+t('diario_built_1')+'</li><li>'+t('diario_built_2')+'</li><li>'+t('diario_built_3')+'</li><li>'+t('diario_built_4')+'</li></ul></div><div><h5>'+t('diario_context_h')+'</h5><p>'+t('diario_context_p')+'</p></div></div>'
+  +'<div class="diario-outcome"><h5>'+t('diario_outcome_h')+'</h5><p>'+t('diario_outcome_p')+'</p></div>'
+  +(figs?'<p class="diario-gallery-head">'+t('diario_gallery_h')+'</p><p class="diario-gallery-intro">'+t('diario_gallery_p')+'</p><div class="proj-media" style="margin-top:0"><div class="gallery-grid phones">'+figs+'</div></div>':'')
+  +'</div>';
+}
+function findCase(id){var arr=getAllCases();for(var i=0;i<arr.length;i++){if(arr[i].id===id)return arr[i]}return null}
+function esc(s){return String(s||'')}
+function renderProjectPage(id){
+ var c=findCase(id); if(!c)return;
+ currentProjectId=id; openCaseId=id;
+ var idx=VISIBLE_CASE_IDS.indexOf(id); if(idx<0)idx=0;
+ var prevId=VISIBLE_CASE_IDS[(idx-1+VISIBLE_CASE_IDS.length)%VISIBLE_CASE_IDS.length];
+ var nextId=VISIBLE_CASE_IDS[(idx+1)%VISIBLE_CASE_IDS.length];
+ var prevC=findCase(prevId), nextC=findCase(nextId);
+ var heroHtml=c.video
+  ? '<div class="proj-hero-media"><video src="'+c.video+'" poster="'+(c.img||'')+'" autoplay muted loop playsinline preload="auto" aria-label="'+c.alt+'"></video><span class="wm">© Bruno Cullen / Cleave Studios</span></div>'
+  : c.img
+  ? '<div class="proj-hero-media"><img src="'+c.img+'" alt="'+c.alt+'"><span class="wm">© Bruno Cullen / Cleave Studios</span></div>'
+  : '<div class="proj-hero-media"><div class="proj-hero-fallback '+c.cls+'"><p class="fallback-kicker">'+c.tag+'</p><h2>'+c.short+'</h2></div><span class="wm">© Bruno Cullen / Cleave Studios</span></div>';
+ var coverNoteHtml=c.coverNote?'<div class="proj-cover-note"><p><strong>'+(LANG==='pt'?'Proposta de capa: ':'Cover proposal: ')+'</strong>'+c.coverNote.replace(/^(Proposta de capa: |Cover proposal: )/,'')+'</p></div>':'';
+ var pillsHtml=c.cats.map(function(x){return pill(x)}).join('');
+ var solucaoHtml=c.solucao.map(function(s){return '<li>'+s+'</li>'}).join('');
+ var html=''
+  +'<div class="proj-back-row"><button class="proj-back-btn" id="projBackBtn" type="button">'+(SHOW_WORK_ARCHIVE?t('proj_back_arrow'):'← '+t('feat_kicker'))+'</button><span class="proj-crumb">'+(SHOW_WORK_ARCHIVE?t('nav_work'):t('feat_kicker'))+' / <strong>'+c.short+'</strong></span></div>'
+  + heroHtml
+  + coverNoteHtml
+  +'<div class="proj-header"><p class="client-name">'+c.client+'</p><h1>'+c.title+'</h1><p class="lead">'+c.desc+'</p><div class="proj-meta-pills">'+pill(c.client,true)+pillsHtml+'</div></div>'
+  +'<div class="proj-meta-grid"><div class="proj-meta-cell"><span>'+t('proj_client')+'</span><strong>'+c.client+'</strong></div><div class="proj-meta-cell"><span>'+t('proj_scope')+'</span><p>'+c.cats.join(' · ')+'</p></div><div class="proj-meta-cell"><span>'+t('proj_deliver_short')+'</span><p>'+c.entregas+'</p></div></div>'
+  +'<div class="proj-content">'
+  + (c.overview
+    ? '<div class="proj-block"><h4>'+t('proj_overview')+'</h4><p>'+c.overview+'</p></div>'
+      +'<div class="proj-content-2col"><div class="proj-block"><h4>'+t('d_problem')+'</h4><p>'+c.problema+'</p></div><div class="proj-block"><h4>'+t('d_did')+'</h4><p>'+c.did+'</p></div></div>'
+    : '<div class="proj-block"><h4>'+t('d_briefing')+'</h4><p>'+c.briefing+'</p></div>'
+      +'<div class="proj-content-2col"><div class="proj-block"><h4>'+t('d_problem')+'</h4><p>'+c.problema+'</p></div><div class="proj-block"><h4>'+t('proj_overview')+'</h4><p>'+c.desc+' '+c.resultado+'</p></div></div>'
+      +'<div class="proj-block"><h4>'+t('d_did')+'</h4><ul>'+solucaoHtml+'</ul></div>')
+  +'<div class="proj-block result"><h4>'+t('d_result')+'</h4><p>'+c.resultado+'</p></div>'
+  + (id==='agora' ? diarioHtml() + mediaVideosHtml(id) : mediaHtml(id))
+  +'</div>'
+  +'<div class="proj-nav">'
+  +(prevC?'<button class="proj-nav-card" data-proj-nav="'+prevC.id+'" type="button"><span>← '+t('proj_prev')+'</span><strong>'+prevC.short+'</strong></button>':'')
+  +(nextC?'<button class="proj-nav-card next" data-proj-nav="'+nextC.id+'" type="button"><span>'+t('proj_next')+' →</span><strong>'+nextC.short+'</strong></button>':'')
+  +'</div>'
+  +'<div class="proj-cta"><div><h3>'+t('proj_cta_h')+'</h3><p>'+t('proj_cta_p')+'</p></div><button class="btn btn-primary" id="projCtaBtn" type="button">'+t('proj_cta_btn')+'</button></div>';
+ document.getElementById('projectPageContent').innerHTML=html;
+ var backBtn=document.getElementById('projBackBtn');
+ if(backBtn)backBtn.addEventListener('click',function(){if(SHOW_WORK_ARCHIVE){showPage('work')}else{showPage('home','trabalhos')}});
+ var ctaBtn=document.getElementById('projCtaBtn');
+ if(ctaBtn)ctaBtn.addEventListener('click',function(){showPage('home','contato')});
+ document.querySelectorAll('[data-proj-nav]').forEach(function(b){b.addEventListener('click',function(){openProject(b.getAttribute('data-proj-nav'))})});
+ respectReducedMotionVideos(document.getElementById('projectPageContent'));
+}
+function openProject(id){ var c=findCase(id); if(!c||!isVisibleCase(id))return; renderProjectPage(id); showPage('project'); try{ history.replaceState(null,'','#projeto/'+id); }catch(e){} }
+function openCase(id){ openProject(id); }
+function fillCase(c){ /* kept for language re-render compatibility */ renderProjectPage(c.id); }
+function closeCase(){ var mb=document.getElementById('modalBackdrop'); if(mb)mb.classList.remove('open'); document.body.style.overflow=''; }
+function showToast(msg){var el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');setTimeout(function(){el.classList.remove('show')},2600)}
+
+var revealObserver=null,revealSafetyTimer=null;
+function scheduleSafetyReveal(){
+ if(revealSafetyTimer)clearTimeout(revealSafetyTimer);
+ revealSafetyTimer=setTimeout(function(){
+  document.querySelectorAll('.reveal:not(.in)').forEach(function(el){el.classList.add('in')});
+ },450);
+}
+function observeReveals(){
+ var els=document.querySelectorAll('.reveal:not(.in)');
+ if(!('IntersectionObserver' in window)){els.forEach(function(el){el.classList.add('in')});return}
+ if(!revealObserver){
+  revealObserver=new IntersectionObserver(function(entries){
+   entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');revealObserver.unobserve(en.target)}})
+  },{threshold:0.12,rootMargin:'0px 0px -24px 0px'});
+ }
+ els.forEach(function(el){revealObserver.observe(el)});
+ scheduleSafetyReveal();
+}
+
+function applyLang(){
+ document.documentElement.lang=(LANG==='pt'?'pt-BR':'en');
+ document.title=t('title');
+ document.querySelectorAll('[data-i18n]').forEach(function(el){var v=t(el.getAttribute('data-i18n'));if(v)el.textContent=v});
+ document.querySelectorAll('[data-i18n-html]').forEach(function(el){var v=t(el.getAttribute('data-i18n-html'));if(v)el.innerHTML=v});
+ document.querySelectorAll('[data-i18n-ph]').forEach(function(el){var v=t(el.getAttribute('data-i18n-ph'));if(v)el.setAttribute('placeholder',v)});
+ document.querySelectorAll('[data-i18n-aria]').forEach(function(el){var v=t(el.getAttribute('data-i18n-aria'));if(v)el.setAttribute('aria-label',v)});
+ var en=document.getElementById('langEn'),pt=document.getElementById('langPt');
+ en.classList.toggle('active',LANG==='en'); pt.classList.toggle('active',LANG==='pt');
+ en.setAttribute('aria-pressed',LANG==='en'?'true':'false'); pt.setAttribute('aria-pressed',LANG==='pt'?'true':'false');
+ document.getElementById('menuBtn').setAttribute('aria-label', mobileNav.classList.contains('open')?t('menu_close'):t('menu_open'));
+ renderFeatured(); renderGrid(currentFilter);
+ if(currentProjectId && currentPage==='project'){ renderProjectPage(currentProjectId); }
+ var out=document.getElementById('msgOutput'); if(out&&!out.classList.contains('hidden')){out.classList.add('hidden'); out.textContent=''}
+}
+function setLang(l){ if(l===LANG)return; LANG=l; applyLang(); }
+
+var currentPage='home';
+function applyArchiveVisibility(){
+ document.querySelectorAll('[data-nav="work"]').forEach(function(el){el.classList.toggle('hidden',!SHOW_WORK_ARCHIVE)});
+ var wrap=document.getElementById('seeAllWorkWrap'); if(wrap)wrap.classList.toggle('hidden',!SHOW_WORK_ARCHIVE);
+}
+function showPage(p,scrollId){
+ if(p==='work'&&!SHOW_WORK_ARCHIVE){p='home';if(!scrollId)scrollId='trabalhos'}
+ currentPage=p;
+ document.querySelectorAll('[data-page]').forEach(function(el){el.style.display=(el.getAttribute('data-page')===p)?'':'none'});
+ var navKey=(p==='project')?(SHOW_WORK_ARCHIVE?'work':'home'):p;
+ document.querySelectorAll('.navlinks [data-nav]').forEach(function(a){a.classList.toggle('active',a.getAttribute('data-nav')===navKey)});
+ if(scrollId){var tgt=document.getElementById(scrollId);if(tgt){setTimeout(function(){tgt.scrollIntoView({behavior:'smooth',block:'start'})},30)}}else{window.scrollTo(0,0)}
+ observeReveals();
+}
+document.querySelectorAll('[data-nav]').forEach(function(a){
+ a.addEventListener('click',function(e){e.preventDefault();showPage(a.getAttribute('data-nav'),a.getAttribute('data-scroll')||null);var mn=document.getElementById('mobileNav');if(mn){mn.classList.remove('open')}});
+});
+
+applyArchiveVisibility(); renderFeatured(); renderGrid('all'); observeReveals(); showPage('home');
+/* deep link: #projeto/agora, #projeto/placerh, etc. */
+(function(){ try{ var h=window.location.hash||''; var m=h.match(/projeto\/([a-z]+)/i); if(m && findCase(m[1])){ openProject(m[1]); } }catch(e){} })();
+document.getElementById('langEn').addEventListener('click',function(){setLang('en')});
+document.getElementById('langPt').addEventListener('click',function(){setLang('pt')});
+document.getElementById('filters').addEventListener('click',function(e){if(e.target.classList.contains('filter-btn')){document.querySelectorAll('.filter-btn').forEach(function(b){b.classList.remove('active')});e.target.classList.add('active');renderGrid(e.target.getAttribute('data-filter'))}});
+var _mc2=document.getElementById('modalClose2'); if(_mc2)_mc2.addEventListener('click',closeCase);
+var _mcta=document.getElementById('modalCta'); if(_mcta)_mcta.addEventListener('click',function(e){e.preventDefault();closeCase();showPage('home','contato')});
+var _mbd=document.getElementById('modalBackdrop'); if(_mbd)_mbd.addEventListener('click',function(e){if(e.target===this)closeCase()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){ if(currentPage==='project'){ if(SHOW_WORK_ARCHIVE){showPage('work')}else{showPage('home','trabalhos')} } else { closeCase(); } }});
+var menuBtn=document.getElementById('menuBtn'),mobileNav=document.getElementById('mobileNav');
+menuBtn.addEventListener('click',function(){var open=mobileNav.classList.toggle('open');menuBtn.setAttribute('aria-label',open?t('menu_close'):t('menu_open'))});
+mobileNav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mobileNav.classList.remove('open');menuBtn.setAttribute('aria-label',t('menu_open'))})});
+document.getElementById('copyEmailBtn').addEventListener('click',function(){
+ var site='https://www.brunocullen.com';
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(site).then(function(){showToast(t('toast_site'))},function(){showToast(site)})}else{showToast(site)}
+});
+document.getElementById('contactForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ var name=document.getElementById('fName').value.trim(),type=document.getElementById('fType').value,msg=document.getElementById('fMsg').value.trim();
+ var out=document.getElementById('msgOutput');
+ out.textContent=t('msg_subject')+': ['+type+'] '+(LANG==='pt'?'Contato pelo portfólio, ':'Contact via the portfolio, ')+name+'\n\n'+t('msg_hello')+'\n\n'+msg+'\n\n'+name+'\n\n'+t('msg_note');
+ out.classList.remove('hidden');
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(out.textContent)}
+ showToast(t('toast_msg'));
+});
+if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+ document.querySelectorAll('video').forEach(function(v){v.removeAttribute('autoplay');v.pause()});
+}
+</script>
+</body>
+</html>
