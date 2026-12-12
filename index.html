@@ -1,4 +1,14 @@
 <!doctype html>
+<!--
+  Bruno Cullen portfolio: one self-contained page, no framework and no build step.
+  How to read this file in an interview:
+  1. The style block holds the design tokens, layout, mobile rules and animations.
+  2. The HTML below is the page skeleton: hero, featured cases, process, about, contact.
+  3. The script at the end holds all content as data (EN and PT) and renders the
+     case cards and case pages from that data, so adding a case means adding data,
+     not writing new markup. Only the 4 featured cases are visible right now; the
+     other cases stay in the data, hidden, ready to be switched back on.
+-->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -9,7 +19,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- STYLES: design tokens first, then layout, mobile rules and animations.
+     Each block below explains its purpose and the decision behind it. -->
 <style>
+/* ============================================================
+   DESIGN TOKENS (CSS variables)
+   Every color, radius and shadow used on the page is defined
+   once here. Components only reference the variable names, so
+   retheming the site means editing this block, nothing else.
+   Dark mode below redefines the same names with dark values:
+   the components do not change at all, they just receive the
+   new values when the system prefers a dark scheme.
+   ============================================================ */
 :root{
   --bg:#FFFFFF; --bg-alt:#F8FAFC; --surface:#FFFFFF;
   --ink:#1D1D1B; --ink2:#3F3F3B; --muted:#66665F; --line:#EFEDE7; --line2:#E4E2DA;
@@ -24,7 +45,13 @@
 html,body{overflow-x:hidden}
 @supports (overflow:clip){html,body{overflow-x:clip}}
 body{margin:0;font-family:'Noto Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
-/* No grid or flex child may force the page wider than the screen: navigation and layout always win over content size */
+/* BASE LAYOUT AND MOBILE WIDTH GUARD
+   The page must never scroll sideways on a phone. Three layers
+   protect that: overflow-x is clipped on html/body, every grid
+   and flex child gets min-width:0 so long content can shrink
+   instead of pushing the layout wider, and images are capped
+   at 100% width. Navigation and layout always win over content
+   size; text wraps or shrinks first. */
 .cases>*,.grid>*,.gallery-grid>*,.video-grid>*,.proj-content>*,.proj-content-2col>*,.diario-cols>*,.diario-facts>*,.proj-meta-grid>*,.proj-nav>*,.contact-grid>*,.about-grid>*,.process-grid>*,.detail-grid>*,.stats>*{min-width:0}
 .proj-media figure{min-width:0}
 .pill{max-width:100%}
@@ -35,7 +62,11 @@ img{max-width:100%;display:block}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 @media(min-width:768px){.wrap{padding:0 28px}}
 
-/* NAV */
+/* TOP NAVIGATION
+   Sticky header with the name, section links and the EN/PT
+   toggle. On narrow screens the links collapse into a menu
+   button and the contact button hides, so the bar never
+   overflows the phone width. */
 .topbar{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
 .topbar-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:62px}
 .logo{font-weight:600;font-size:17px;text-decoration:none;display:flex;align-items:center;letter-spacing:-.01em}
@@ -60,12 +91,20 @@ img{max-width:100%;display:block}
 .mobile-nav a{display:flex;align-items:center;min-height:46px;text-decoration:none;font-weight:600;border-bottom:1px solid var(--line);font-size:15px}
 .mobile-nav a:last-child{border:none}
 
-/* LANGUAGE TOGGLE */
+/* LANGUAGE TOGGLE (EN / PT)
+   Small pill switch in the header. The active language gets
+   the accent background; the JavaScript applyLang() function
+   keeps the visual state and aria-pressed in sync. */
 .lang-toggle{display:flex;border:1px solid var(--line2);border-radius:999px;overflow:hidden;background:var(--surface);flex-shrink:0}
 .lang-toggle button{border:none;background:transparent;padding:5px 10px;font-size:12px;font-weight:600;color:var(--muted);min-height:30px;line-height:1}
 .lang-toggle button.active{background:var(--accent);color:#fff}
 
-/* HERO */
+/* HERO
+   Text-only opening: headline, subtitle, short intro and two
+   calls to action. On phones the hero fills the full screen
+   height (100dvh minus the header) and distributes the space
+   evenly between title, text and buttons with space-between,
+   instead of leaving one big empty gap at the bottom. */
 .hero{padding:52px 0 48px}
 @media(min-width:768px){.hero{padding:68px 0 56px}}
 @media(max-width:767px){
@@ -84,6 +123,18 @@ img{max-width:100%;display:block}
 .eyebrow{font-size:13px;font-weight:600;color:var(--accent);margin:0 0 18px;letter-spacing:.02em}
 .hero h1{font-size:clamp(32px,4.6vw,46px);line-height:1.18;letter-spacing:-.02em;font-weight:600;margin:0 0 20px}
 .hero h1 em{font-style:normal;color:var(--accent)}
+/* THE CRACKED "Breaking" ANIMATION (the one signature effect)
+   The real word stays in the HTML, transparent, so layout and
+   meaning are preserved. Two copies of the word are drawn on
+   top with ::before and ::after, reading the text from the
+   data-text attribute. Each copy is clipped with a jagged
+   clip-path polygon: one keeps the top half, the other the
+   bottom half, and the two jagged edges match like a crack.
+   After a 1.5s delay (so the eye reaches the word first) the
+   halves slowly drift apart and tilt over 7 seconds, as if
+   the word is cracking in slow motion. With reduced-motion
+   enabled the animation is removed and the word sits still,
+   already cracked. */
 .cracked{position:relative;display:inline-block;color:transparent;white-space:nowrap}
 .cracked::before,.cracked::after{content:attr(data-text);position:absolute;left:0;top:0;width:100%;height:100%;color:var(--accent);pointer-events:none}
 .cracked::before{clip-path:polygon(0 0,100% 0,100% 40%,80% 47%,66% 36%,53% 51%,39% 42%,25% 55%,11% 46%,0 54%);transform:translate(-.045em,-.024em) rotate(-1.2deg);transform-origin:18% 50%;animation:crackTop 7s cubic-bezier(.22,.61,.36,1) 1.5s both}
@@ -106,12 +157,17 @@ img{max-width:100%;display:block}
 .stat strong span{color:var(--accent);font-size:16px;font-weight:600}
 .stat span.lbl{display:block;margin-top:3px;font-size:13px;color:var(--muted);line-height:1.45;max-width:190px}
 
-/* CLIENTS */
+/* CLIENT NAMES ROW
+   Simple wrapped row of client names; wraps onto more lines
+   on small screens instead of scrolling sideways. */
 .clients{padding:8px 0 4px}
 .clients-track{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 4px}
 .client{font-weight:600;font-size:13.5px;color:var(--muted);padding:4px 12px;white-space:nowrap}
 
-/* SECTIONS */
+/* PAGE SECTIONS
+   Shared vertical rhythm for every section and its heading
+   block. Sections alternate plain and soft-tinted backgrounds
+   to separate topics without heavy borders or decoration. */
 .section{padding:60px 0}
 @media(min-width:768px){.section{padding:76px 0}}
 .section-alt{background:var(--bg-alt);background:color-mix(in srgb, var(--bg-alt) 62%, transparent)}
@@ -120,7 +176,12 @@ img{max-width:100%;display:block}
 .sec-head p{color:var(--muted);margin:0;font-size:15.5px;line-height:1.7}
 .kicker{font-size:13px;font-weight:600;color:var(--accent);display:block;margin-bottom:14px;letter-spacing:.02em}
 
-/* REVEAL ANIMATION */
+/* SCROLL REVEAL ANIMATION
+   Elements with .reveal start slightly lower and transparent,
+   then fade up into place when they enter the viewport. The
+   JavaScript IntersectionObserver adds .in at the right moment
+   and --d staggers items in a group. Reduced-motion users see
+   everything immediately, with no movement. */
 .reveal{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s cubic-bezier(.22,.61,.36,1);transition-delay:var(--d,0ms)}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion: reduce){
@@ -128,12 +189,23 @@ img{max-width:100%;display:block}
   html{scroll-behavior:auto}
 }
 
-/* CARD ENTRANCE: runs on load, always ends fully visible */
+/* CARD ENTRANCE ANIMATION
+   Case and project cards fade up once when rendered, staggered
+   by --d. It always ends fully visible, so content can never
+   get stuck hidden if an animation is interrupted. */
 @keyframes cardIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .case-card,.proj{animation:cardIn .5s cubic-bezier(.22,.61,.36,1) both;animation-delay:var(--d,0ms)}
 @media (prefers-reduced-motion: reduce){ .case-card,.proj{animation:none} }
 
-/* FEATURED CASES */
+/* FEATURED CASE CARDS AND ANIMATED COVERS
+   Two columns on desktop, one column on phones. Each cover is
+   a short muted looping video (the animated cover) with the
+   still image as its poster, so something meaningful shows
+   before the video loads. Media uses object-fit:contain with
+   automatic height: the whole image is always visible, never
+   cropped into a square. Cases without media get a colored
+   fallback panel with the project name instead of a broken
+   image. The small watermark sits on every cover. */
 .cases{display:grid;gap:32px}
 @media(min-width:820px){.cases{grid-template-columns:1fr 1fr}}
 .case-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;text-align:left;width:100%;padding:0;display:block;transition:border-color .2s}
@@ -162,7 +234,11 @@ img{max-width:100%;display:block}
 .proj-cover-note strong{color:var(--ink)}
 .proj-cover-note p{margin:0}
 
-/* FILTER + GRID */
+/* WORK ARCHIVE: FILTERS AND PROJECT GRID
+   Category filter pills above a responsive grid (1, 2, then 3
+   columns). This archive is currently hidden from visitors
+   (see SHOW_WORK_ARCHIVE in the script) but fully built, so it
+   can be switched back on without new code. */
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}
 .filter-btn{min-height:40px;padding:8px 15px;border-radius:999px;border:1px solid var(--line2);background:var(--surface);font-weight:600;font-size:13px;color:var(--ink2)}
 .filter-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
@@ -179,7 +255,10 @@ img{max-width:100%;display:block}
 .proj .foot em{font-style:normal;color:var(--muted);font-weight:500}
 .badge-concept{background:var(--accent-soft);color:var(--accent-dark);border:1px solid var(--line);font-size:10.5px;font-weight:600;padding:3px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.03em;vertical-align:2px}
 
-/* PROCESS */
+/* PROCESS
+   Three cards: sprints, design systems, prototypes. The
+   message is problem first, interface second, so each card
+   lists outcomes, not just activities. */
 .process-grid{display:grid;gap:26px}
 @media(min-width:820px){.process-grid{grid-template-columns:repeat(3,1fr)}}
 .process-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:36px 30px}
@@ -192,7 +271,11 @@ img{max-width:100%;display:block}
 .process-card li::before{content:"•";position:absolute;left:0;color:var(--accent);font-weight:600}
 
 
-/* ABOUT */
+/* ABOUT AND RESUME
+   Two columns on desktop: career story with a timeline on the
+   left, skills grouped by area on the right. On phones they
+   stack, story first. The book callout explains why a
+   children's book belongs in a design portfolio. */
 .about-grid{display:grid;gap:40px}
 @media(min-width:960px){.about-grid{grid-template-columns:1.1fr .9fr;gap:52px}}
 .about-grid h2{font-size:clamp(24px,3.2vw,31px);letter-spacing:-.02em;line-height:1.25;margin:0 0 20px}
@@ -214,7 +297,11 @@ img{max-width:100%;display:block}
 .book-callout h4{margin:0 0 8px;font-size:15.5px}
 .book-callout p{margin:0;font-size:14px;color:var(--ink2);line-height:1.7}
 
-/* CONTACT */
+/* CONTACT
+   Two cards: direct contact options and a short form. There
+   is no server behind this page, so the form does not pretend
+   to send anything: it builds a ready-to-paste message and
+   copies it for the visitor's own email. */
 .contact-grid{display:grid;gap:28px}
 @media(min-width:820px){.contact-grid{grid-template-columns:1fr 1fr}}
 .contact-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:36px 28px}
@@ -231,7 +318,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;
 footer p{margin:0;font-size:13px;color:var(--muted)}
 footer a{font-weight:600;text-decoration:none}
 
-/* MODAL */
+/* MODAL AND TOAST
+   Overlay dialog kept for case details, plus a small toast
+   that confirms actions like copying the site address. The
+   modal becomes a bottom sheet on phones, full width and
+   easy to close with a thumb. */
 .modal-backdrop{position:fixed;inset:0;background:rgba(10,10,10,.6);z-index:80;display:none;align-items:flex-end;justify-content:center;padding:0}
 .modal-backdrop.open{display:flex}
 @media(min-width:768px){.modal-backdrop{align-items:center;padding:24px}}
@@ -262,7 +353,13 @@ footer a{font-weight:600;text-decoration:none}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .hidden{display:none!important}
 
-/* PROJECT INTERNAL PAGE */
+/* CASE PAGE (internal project page)
+   One template renders every case: animated cover, client and
+   title, a meta strip (client, scope, deliverables), then
+   problem, what I did, and result blocks, the gallery, and
+   previous/next navigation at the bottom. Because all cases
+   share this template, they stay consistent and a new case
+   needs data only, no new page. */
 .proj-page-section{padding:36px 0 72px}
 @media(min-width:768px){.proj-page-section{padding:48px 0 88px}}
 .proj-back-row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:32px;flex-wrap:wrap}
@@ -317,7 +414,13 @@ footer a{font-weight:600;text-decoration:none}
 .proj-cta h3{font-size:19px;font-weight:600;line-height:1.35;margin:0 0 8px}
 .proj-cta p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.65;max-width:520px}
 
-/* PROJECT MEDIA: GALLERY + VIDEOS */
+/* CASE MEDIA: GALLERY AND VIDEOS
+   Gallery layouts adapt to the material: wide screenshots,
+   phone screens, or a general grid. On small phones every
+   gallery becomes a single column at full width, so each
+   screen is readable and nothing is cropped. Videos are
+   cards that link out to where they already play, instead of
+   embedding heavy players in this page. */
 .proj-media{margin-top:28px}
 .proj-media .gallery-grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));align-items:start}
 .proj-media .gallery-grid.phones{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
@@ -345,7 +448,11 @@ footer a{font-weight:600;text-decoration:none}
 .logo-band{display:inline-flex;background:#0B1526;border-radius:12px;padding:14px 20px;margin-bottom:18px}
 .logo-band img{height:44px;width:auto;display:block}
 
-/* DIARIO POPULAR SUB-CASE (inside Agora é Manchete) */
+/* DIARIO POPULAR SUB-CASE
+   A story inside the Agora e Manchete case: the newspaper
+   project, its new logo, what was built, and an honest
+   outcome. It reuses the case block styling with a few
+   specific pieces (facts strip, logo stage, two columns). */
 .diario-block{padding:38px 28px}
 @media(min-width:768px){.diario-block{padding:44px 36px}}
 .diario-block h3{font-size:clamp(22px,3vw,27px);line-height:1.3;font-weight:600;letter-spacing:-.01em;margin:0 0 16px}
@@ -377,7 +484,10 @@ footer a{font-weight:600;text-decoration:none}
 .diario-gallery-head{margin:0 0 8px;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);font-weight:600}
 .diario-gallery-intro{font-size:14px;line-height:1.65;color:var(--muted);margin:0 0 20px}
 
-/* NARROW SCREENS: text yields, navigation never does */
+/* NARROW SCREEN FIXES
+   Last line of defense for very small phones: rows wrap,
+   buttons cap at the screen width, and long words break.
+   Text yields; navigation never does. */
 .proj-crumb{min-width:0}
 .logo-band{max-width:100%}
 .logo-band img{max-width:100%}
@@ -391,6 +501,9 @@ footer a{font-weight:600;text-decoration:none}
 </head>
 <body>
 
+<!-- HEADER: name, section navigation, EN/PT language toggle and contact button.
+     Links carry data-nav attributes; the script uses them to switch between the
+     home, work, about and case views without loading a new page. -->
 <header class="topbar">
   <div class="wrap topbar-in">
     <a class="logo" href="#inicio" data-nav="home"><span>Bruno Cullen<small>Cleave Studios</small></span></a>
@@ -412,7 +525,9 @@ footer a{font-weight:600;text-decoration:none}
 </header>
 
 <main id="inicio">
-  <!-- HERO -->
+  <!-- HERO: the opening statement. "Breaking" is the cracked-word animation
+       (see the .cracked rules in the CSS). The data-i18n attributes mark every
+       text the language toggle can swap between English and Portuguese. -->
   <section class="hero" data-page="home">
     <div class="wrap">
       <div class="hero-grid">
@@ -433,7 +548,9 @@ footer a{font-weight:600;text-decoration:none}
     </div>
   </section>
 
-  <!-- FEATURED -->
+  <!-- FEATURED CASES: the 4 visible cases. The cards are not written here;
+       renderFeatured() builds them from the case data in the script, including
+       each animated video cover. Hiding or showing a case is a data change. -->
   <section class="section" id="trabalhos" data-page="home">
     <div class="wrap">
       <div class="sec-head reveal">
@@ -448,7 +565,9 @@ footer a{font-weight:600;text-decoration:none}
     </div>
   </section>
 
-  <!-- ALL PROJECTS -->
+  <!-- WORK ARCHIVE: every project with category filters. Currently hidden
+       from visitors while cases are finished one by one; the markup and data
+       stay in place so it can return with one switch in the script. -->
   <section class="section" id="todos" data-page="work">
     <div class="wrap">
       <div class="sec-head reveal">
@@ -469,7 +588,8 @@ footer a{font-weight:600;text-decoration:none}
     </div>
   </section>
 
-  <!-- PROCESS -->
+  <!-- PROCESS: how the work is done. Sprints, design systems and prototypes,
+       always starting from the problem, not from the interface. -->
   <section class="section" id="processo" data-page="about">
     <div class="wrap">
       <div class="sec-head reveal">
@@ -486,7 +606,9 @@ footer a{font-weight:600;text-decoration:none}
   </section>
 
 
-  <!-- ABOUT -->
+  <!-- ABOUT AND RESUME: career timeline, skills by area, education and the
+       Milo book as a complete author project. The CV button leads to contact
+       instead of a public file download. -->
   <section class="section" id="sobre" data-page="about">
     <div class="wrap">
       <div class="about-grid">
@@ -520,14 +642,17 @@ footer a{font-weight:600;text-decoration:none}
     </div>
   </section>
 
-  <!-- PROJECT INTERNAL PAGE -->
+  <!-- CASE PAGE: an empty shell on purpose. renderProjectPage() fills it with
+       the selected case (cover, problem, process, result, gallery, and the
+       previous/next case navigation) using one shared template. -->
   <section class="proj-page-section" id="projeto" data-page="project">
     <div class="wrap">
       <div id="projectPageContent"></div>
     </div>
   </section>
 
-  <!-- CONTACT -->
+  <!-- CONTACT: direct options plus a short form. With no backend, the form
+       generates a ready message and copies it, so nothing is silently lost. -->
   <section class="section" id="contato" data-page="home">
     <div class="wrap">
       <div class="sec-head reveal">
@@ -559,6 +684,7 @@ footer a{font-weight:600;text-decoration:none}
   </section>
 </main>
 
+<!-- FOOTER: studio logo, copyright, back to top and the current site link. -->
 <footer>
   <div class="wrap" style="display:block">
     <div class="logo-band"><img src="assets/e156cfe8aef9ba2b.png" alt="Cleave Studios: Design. Insight. Growth"></div>
@@ -569,7 +695,8 @@ footer a{font-weight:600;text-decoration:none}
   </div>
 </footer>
 
-<!-- MODAL -->
+<!-- MODAL AND TOAST: overlay dialog shell and the small confirmation message
+     used after actions like copying the site address. -->
 <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
   <div class="modal">
     <div class="modal-hero" id="modalHero"></div>
@@ -587,7 +714,25 @@ footer a{font-weight:600;text-decoration:none}
 <div class="toast" id="toast">Copied!</div>
 
 <script>
+/* ============================================================
+   SCRIPT OVERVIEW
+   Plain JavaScript, no framework. Three ideas run the page:
+   1. Content as data: UI texts, cases, projects and media are
+      objects below, in English and Portuguese side by side.
+   2. Rendering: functions build the cards and case pages from
+      that data, so content changes never touch markup.
+   3. Views: sections are grouped with data-page attributes
+      (home, work, about, project) and showPage() displays one
+      group at a time, like pages inside a single file.
+   ============================================================ */
+/* Current language. English is the default because the audience is
+   international; the EN/PT toggle switches it at runtime. */
 var LANG='en';
+/* I18N: every interface text in both languages, keyed by name.
+   HTML elements point at a key with data-i18n (plain text),
+   data-i18n-html (text with markup), data-i18n-ph (placeholder)
+   or data-i18n-aria (aria-label). Keeping both languages in one
+   dictionary makes missing translations easy to spot. */
 var I18N={
 en:{
  title:'Bruno Cullen | Senior Product Designer',
@@ -690,8 +835,16 @@ pt:{
  msg_subject:'Assunto',msg_hello:'Olá, Bruno!',msg_note:'(No site final, este botão envia direto para o seu e-mail confirmado.)',menu_open:'Abrir menu',menu_close:'Fechar menu'
 }
 };
+/* t(key): look up a text in the current language, falling back to
+   English, then to the key itself, so a missing translation shows
+   something readable instead of breaking the page. */
 function t(k){return (I18N[LANG]&&I18N[LANG][k])||I18N.en[k]||k}
 
+/* CASES_DATA: the main cases, full content in EN and PT.
+   Each case carries its cover image, animated cover video, alt
+   text, client, categories, problem, what was done, deliverables
+   and result. The same id in both languages is what lets the
+   language toggle re-render the open case in the other language. */
 var CASES_DATA={
 en:[
  {id:'placerh',cls:'',img:'assets/a920832566aa7f6b.jpg',video:'assets/9a89e71ecc1a4223.mp4',alt:'PlaceRH landing: simplifying people management, from hiring to onboarding',tag:'Product · SaaS',short:'PlaceRH',title:'PlaceRH: Human Resources platform',client:'PlaceRH',cats:['Product Design','UX/UI','Design System'],desc:'HR platform redesign with its own design system. Clearer daily flows.',briefing:'A growing HR platform with inconsistent screens and long daily flows.',problema:'Inconsistency raised the learning curve, rework and errors.',solucao:['Audit of priority screens and flows','Design System with reusable components and documentation','Navigable prototypes of the critical flows before development'],entregas:'Complete UX/UI · Design System · Prototypes · Documented handoff',resultado:'One visual language and a scalable base, with less rework.'},
@@ -709,6 +862,9 @@ pt:[
  {id:'buzz',cls:'v-buzz',img:null,alt:'',tag:'Lisboa · Produto',short:'Buzzvel / BuzzLabs',title:'Buzzvel / BuzzLabs: apresentando o que ainda nem existia',client:'Buzzvel · BuzzLabs (Lisboa)',cats:['Produto','Apresentação','UX/UI'],desc:'Desenhar e apresentar soluções que a BuzzLabs ainda iria construir.',briefing:'A BuzzLabs (Buzzvel, Lisboa) precisava apresentar soluções ainda em concepção. Sem produto para mostrar, uma visão para tornar tangível.',problema:'Apresentar o futuro sem promessa vazia: o que é conceito, o que está em construção, o que cada solução resolve.',solucao:['Narrativa visual das soluções por problema, não por funcionalidade','Interfaces conceituais consistentes com a marca e o ecossistema Buzzvel','Material de apresentação pensado para conversa comercial real'],entregas:'UX/UI conceitual · Material de apresentação · Narrativa de produto',resultado:'Uma forma concreta e honesta de falar do futuro do produto.'},
  {id:'isu',cls:'',img:'assets/53dc5a2190992f01.jpg',alt:'Plataforma do 35º Space Studies Program da International Space University em tablet, celular e relógio',tag:'Internacional · Educação',short:'ISU',title:'ISU: consultoria de design e plataforma para o Space Studies Program',client:'International Space University',cats:['Consultoria','Plataforma','UX'],desc:'Consultoria de design e plataforma para um programa espacial global.',briefing:'O Space Studies Program reúne participantes do mundo inteiro. A plataforma precisava estar à altura da instituição.',problema:'Comunicar um programa complexo e internacional com clareza, para perfis muito diferentes.',solucao:['Consultoria de design e plataforma com olhar de experiência do participante','Organização de conteúdo e hierarquia para leitura internacional','Padrões visuais consistentes com o peso institucional da ISU'],entregas:'Consultoria de design · Plataforma · UX',resultado:'Instituição global de espaço confiando a experiência digital do seu programa principal.'}
 ]};
+/* EXTRA_DATA: the remaining cases, same shape as CASES_DATA.
+   They are complete in data but currently hidden from visitors
+   (see VISIBLE_CASE_IDS below) while each one is finished. */
 var EXTRA_DATA={
 en:[
  {id:'designjob',cls:'v-design',img:null,alt:'',tag:'Ads · Social',short:'This Is How a Design Job Is',title:'This Is How a Design Job Is: campaigns that show the work behind the work',client:'This Is How a Design Job Is',cats:['Campaigns','Social','Art Direction'],desc:'Campaigns, digital and social media about the design process itself.',briefing:'A series to show clients and followers what a design job really involves, beyond the final image.',problema:'Design is often reduced to “make it pretty”. The process, decisions and revisions stay invisible.',solucao:['Campaign pieces that turn process into story: briefing, sketch, revision and delivery','Short formats for social, with a direct tone and visual consistency','A visual system that can repeat across posts without losing freshness'],entregas:'Campaigns · Social content · Art direction',resultado:'A clearer conversation about value: the client sees the work behind the result.'},
@@ -724,13 +880,24 @@ pt:[
  {id:'nike',cls:'v-nike',img:null,alt:'',tag:'Conceito',short:'Nike — Conceito',title:'Nike: estudo conceitual de experiência de marca',client:'Nike — Projeto conceitual',cats:['Conceito','Experiência de marca','UI'],desc:'Estudo conceitual de experiência de marca. Não é projeto de cliente real.',briefing:'Um estudo conceitual: como seria uma experiência digital Nike se movimento e história do produto viessem primeiro?',problema:'Conceito precisa ser honesto: explorar livre, mas nunca apresentar estudo como trabalho de cliente.',solucao:['Conceito de experiência com ritmo visual forte e foco no produto','Interfaces desenhadas como estudo, claramente marcadas como conceito','Exploração de movimento e hierarquia para uma linguagem de marca esportiva'],entregas:'Conceito · Experiência de marca · Exploração de UI',resultado:'Um estudo que mostra repertório e direção de arte, claramente marcado como conceito.'},
  {id:'game',cls:'v-game',img:null,alt:'',tag:'Conceito · Games',short:'Game Concept',title:'Game Concept: mecânica, arte e experiência em um só estudo',client:'Game Concept — Estudo pessoal',cats:['Conceito','Games','Design de experiência'],desc:'Conceito de jogo, com exploração de mecânica, arte e experiência.',briefing:'Um conceito pessoal para explorar game design: mecânica simples, direção de arte clara e um loop completo.',problema:'Conceito de jogo precisa de mais que uma tela bonita: regras, feedback e progressão têm que fazer sentido juntos.',solucao:['Mecânica central e progressão definidas no papel antes de qualquer tela','Direção de arte e UI pensadas para leitura durante o jogo','Fluxo de experiência do primeiro toque ao replay'],entregas:'Conceito de jogo · Mecânica · Direção de arte · UI',resultado:'Uma base conceitual completa, pronta para prototipar no GDevelop.'}
 ]};
+/* PROJECT_ORDER: the intended reading order of all cases, kept for
+   when the hidden ones return. */
 var PROJECT_ORDER=['placerh','agora','solar','inpe','buzz','isu','designjob','momento','unicamp','nike','game'];
-/* Cases visíveis online: só os 4 de destaque. Os demais continuam nos dados acima, ocultos.
-   Para reativar um case, adicione o id dele a VISIBLE_CASE_IDS, na ordem desejada.
-   Para voltar a mostrar o arquivo de trabalhos, mude SHOW_WORK_ARCHIVE para true. */
+/* HIDDEN CASES SWITCH
+   Only the 4 featured cases are visible online. The others stay in
+   the data above, hidden, nothing deleted. To bring a case back,
+   add its id to VISIBLE_CASE_IDS in the desired order: it then
+   appears in the featured grid and joins the previous/next cycle.
+   To show the full work archive again, set SHOW_WORK_ARCHIVE to
+   true. Every render and navigation function checks isVisibleCase()
+   first, so a hidden case cannot be reached by clicking, by the
+   filters, or by a direct link. */
 var VISIBLE_CASE_IDS=['placerh','agora','solar','inpe'];
 var SHOW_WORK_ARCHIVE=false;
 function isVisibleCase(id){return VISIBLE_CASE_IDS.indexOf(id)!==-1}
+/* PROJECTS_DATA: the lighter archive list (title, category, short
+   description) used by the filterable grid. Each entry points to
+   its full case through caseId. */
 var PROJECTS_DATA={
 en:[
  {t:'PlaceRH',c:'produto',cat:'Product / SaaS',d:'HR platform with Design System and prototypes of the critical flows.',y:'full_case',caseId:'placerh'},
@@ -760,10 +927,21 @@ pt:[
 ]};
 function yLabel(y){ if(y==='full_case')return t('full_case'); if(y==='campaigns')return t('campaigns'); if(y==='concept')return t('concept'); return y; }
 
+/* Small shared state: active archive filter, and which case is open.
+   Kept in plain variables because the page has no framework store. */
 var currentFilter='all', openCaseId=null, currentProjectId=null;
 function pill(txt,acc){return '<span class="pill'+(acc?' accent':'')+'">'+txt+'</span>'}
 function getAllCases(){return CASES_DATA[LANG].concat(EXTRA_DATA[LANG])}
+/* Accessibility: if the visitor prefers reduced motion, animated
+   covers do not autoplay. They still show their poster image, so
+   the cover communicates without moving. Called after every render
+   that injects videos. */
 function respectReducedMotionVideos(root){try{if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){(root||document).querySelectorAll('video[autoplay]').forEach(function(v){v.removeAttribute('autoplay');v.pause()})}}catch(e){}}
+/* renderFeatured(): builds the featured case cards from CASES_DATA,
+   keeping only visible cases. Cover priority is animated video
+   first, then still image, then a colored name panel, so a case
+   never shows a broken cover. Cards are real buttons, keyboard
+   accessible, and clicking one opens its case page. */
 function renderFeatured(){
  var CASES=CASES_DATA[LANG].filter(function(c){return isVisibleCase(c.id)});
  document.getElementById('featuredCases').innerHTML=CASES.map(function(c,i){
@@ -779,6 +957,9 @@ function renderFeatured(){
  respectReducedMotionVideos(document.getElementById('featuredCases'));
  observeReveals();
 }
+/* renderGrid(filter): builds the archive grid for one category.
+   Hidden cases are filtered out here too, and an empty category
+   shows a short message instead of a blank area. */
 function renderGrid(filter){
  currentFilter=filter;
  var PROJECTS=PROJECTS_DATA[LANG];
@@ -790,6 +971,12 @@ function renderGrid(filter){
  document.querySelectorAll('#projectGrid [data-case]').forEach(function(b){b.addEventListener('click',function(){openProject(b.getAttribute('data-case'))})});
  observeReveals();
 }
+/* MEDIA: gallery images and videos per case id.
+   Each image entry is [file path, English caption, Portuguese
+   caption], and the caption doubles as the alt text, so images
+   stay described in both languages. The layout value picks the
+   gallery style: wide screenshots, phone screens, or a grid.
+   Videos link out to the page where they already play. */
 var MEDIA={
  placerh:{cap:'cap_placerh',layout:'grid',
   images:[
@@ -941,6 +1128,9 @@ var MEDIA={
    ['assets/f1d45b8aec321f40.jpg','Facebook cover page','Capa de página do Facebook'],
    ['assets/42cc38509dfb1b3f.jpg','Facebook feed','Feed do Facebook']]}
 };
+/* mediaHtml(id): turns a case's MEDIA entry into gallery and video
+   blocks for the case page. Images load lazily so a long gallery
+   does not slow down the first view of the case. */
 function mediaHtml(id){
  var m=MEDIA[id]; if(!m)return '';
  var li=(LANG==='pt')?2:1, out='';
@@ -954,12 +1144,19 @@ function mediaHtml(id){
  }
  return out;
 }
+/* mediaVideosHtml(id): videos-only version, used by the Agora e
+   Manchete case, whose images live inside the Diario Popular
+   sub-case block instead of a plain gallery. */
 function mediaVideosHtml(id){
  var m=MEDIA[id]; if(!m||!m.videos||!m.videos.length)return '';
  var li=(LANG==='pt')?2:1;
  var cards=m.videos.map(function(v){var ttl=v[li]||v[0];return '<a class="video-card" href="'+m.watchUrl+'" target="_blank" rel="noopener"><span class="video-play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg></span><span style="flex:1"><strong>'+ttl+'</strong>'+(v[2]?'<span>'+v[2]+'</span>':'')+'</span><span class="watch">'+t('watch_btn')+' ↗</span></a>'}).join('');
  return '<div class="proj-block proj-media"><h4>'+t('d_videos')+'</h4><p style="margin-bottom:20px">'+t('video_note')+'</p><div class="video-grid">'+cards+'</div></div>';
 }
+/* diarioHtml(): the Diario Popular sub-case inside Agora e Manchete.
+   It has its own structure (facts, new logo, context, honest
+   outcome, phone gallery), so it gets a dedicated builder instead
+   of forcing it into the generic case template. */
 function diarioHtml(){
  var m=MEDIA.agora; var li=(LANG==='pt')?2:1; var figs='';
  if(m&&m.images&&m.images.length){
@@ -978,8 +1175,17 @@ function diarioHtml(){
   +(figs?'<p class="diario-gallery-head">'+t('diario_gallery_h')+'</p><p class="diario-gallery-intro">'+t('diario_gallery_p')+'</p><div class="proj-media" style="margin-top:0"><div class="gallery-grid phones">'+figs+'</div></div>':'')
   +'</div>';
 }
+/* findCase(id): find a case by id in the current language, searching
+   featured and extra cases together. */
 function findCase(id){var arr=getAllCases();for(var i=0;i<arr.length;i++){if(arr[i].id===id)return arr[i]}return null}
 function esc(s){return String(s||'')}
+/* renderProjectPage(id): fills the case page shell from one case's
+   data: cover, meta strip, problem, process, result, gallery.
+   PREVIOUS / NEXT NAVIGATION: the neighbors are computed inside
+   VISIBLE_CASE_IDS with modulo arithmetic, so navigation cycles
+   only through the visible cases and wraps around: previous on the
+   first case goes to the last visible one, next on the last goes
+   back to the first. Hidden cases are skipped automatically. */
 function renderProjectPage(id){
  var c=findCase(id); if(!c)return;
  currentProjectId=id; openCaseId=id;
@@ -1024,12 +1230,25 @@ function renderProjectPage(id){
  document.querySelectorAll('[data-proj-nav]').forEach(function(b){b.addEventListener('click',function(){openProject(b.getAttribute('data-proj-nav'))})});
  respectReducedMotionVideos(document.getElementById('projectPageContent'));
 }
+/* openProject(id): the single door into a case page. It refuses
+   hidden or unknown ids, renders the case, switches the view, and
+   updates the URL hash (for example #projeto/agora) so a case can
+   be linked directly. openCase and fillCase are kept as aliases
+   for older calls. */
 function openProject(id){ var c=findCase(id); if(!c||!isVisibleCase(id))return; renderProjectPage(id); showPage('project'); try{ history.replaceState(null,'','#projeto/'+id); }catch(e){} }
 function openCase(id){ openProject(id); }
 function fillCase(c){ /* kept for language re-render compatibility */ renderProjectPage(c.id); }
 function closeCase(){ var mb=document.getElementById('modalBackdrop'); if(mb)mb.classList.remove('open'); document.body.style.overflow=''; }
 function showToast(msg){var el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');setTimeout(function(){el.classList.remove('show')},2600)}
 
+/* ENTRANCE ANIMATIONS
+   One IntersectionObserver watches every .reveal element and adds
+   .in when it scrolls into view, then stops watching it, so each
+   element animates once. A short safety timer reveals anything
+   still hidden after 450ms: if the observer misses an element
+   during a view switch, content still appears instead of staying
+   invisible. Without IntersectionObserver support, everything is
+   shown immediately. */
 var revealObserver=null,revealSafetyTimer=null;
 function scheduleSafetyReveal(){
  if(revealSafetyTimer)clearTimeout(revealSafetyTimer);
@@ -1049,6 +1268,14 @@ function observeReveals(){
  scheduleSafetyReveal();
 }
 
+/* LANGUAGE SWITCHING
+   applyLang() repaints the whole page in the current language:
+   document language and title, every data-i18n text (plain, HTML,
+   placeholder and aria variants), the toggle's active state and
+   aria-pressed, then it re-renders the dynamic parts (featured
+   cards, archive grid, and the open case page if one is showing)
+   because those are built from data, not static markup.
+   setLang() is the toggle entry point and ignores no-op clicks. */
 function applyLang(){
  document.documentElement.lang=(LANG==='pt'?'pt-BR':'en');
  document.title=t('title');
@@ -1066,11 +1293,22 @@ function applyLang(){
 }
 function setLang(l){ if(l===LANG)return; LANG=l; applyLang(); }
 
+/* VIEW SWITCHING
+   currentPage tracks which view is showing: home, work, about or
+   project. applyArchiveVisibility() hides the archive links and
+   the "see all work" button while the archive is switched off. */
 var currentPage='home';
 function applyArchiveVisibility(){
  document.querySelectorAll('[data-nav="work"]').forEach(function(el){el.classList.toggle('hidden',!SHOW_WORK_ARCHIVE)});
  var wrap=document.getElementById('seeAllWorkWrap'); if(wrap)wrap.classList.toggle('hidden',!SHOW_WORK_ARCHIVE);
 }
+/* showPage(view, scrollTarget): displays only the sections whose
+   data-page matches the view, marks the matching nav link active,
+   then either smooth-scrolls to a section inside the view or goes
+   to the top. Asking for the hidden archive redirects to the
+   featured cases on the home view, so old links still land
+   somewhere sensible. Reveal animations are re-armed for the
+   newly shown sections. */
 function showPage(p,scrollId){
  if(p==='work'&&!SHOW_WORK_ARCHIVE){p='home';if(!scrollId)scrollId='trabalhos'}
  currentPage=p;
@@ -1080,13 +1318,25 @@ function showPage(p,scrollId){
  if(scrollId){var tgt=document.getElementById(scrollId);if(tgt){setTimeout(function(){tgt.scrollIntoView({behavior:'smooth',block:'start'})},30)}}else{window.scrollTo(0,0)}
  observeReveals();
 }
+/* Navigation clicks: every data-nav link switches views in place
+   instead of reloading, and closes the mobile menu. */
 document.querySelectorAll('[data-nav]').forEach(function(a){
  a.addEventListener('click',function(e){e.preventDefault();showPage(a.getAttribute('data-nav'),a.getAttribute('data-scroll')||null);var mn=document.getElementById('mobileNav');if(mn){mn.classList.remove('open')}});
 });
 
+/* STARTUP, in order: apply the archive switch, render the featured
+   cards and archive grid, arm the entrance animations, show home.
+   Then the deep-link check opens a case directly when the URL hash
+   names one (hidden cases are still refused by openProject). */
 applyArchiveVisibility(); renderFeatured(); renderGrid('all'); observeReveals(); showPage('home');
-/* deep link: #projeto/agora, #projeto/placerh, etc. */
+/* Deep link: #projeto/agora, #projeto/placerh, etc. */
 (function(){ try{ var h=window.location.hash||''; var m=h.match(/projeto\/([a-z]+)/i); if(m && findCase(m[1])){ openProject(m[1]); } }catch(e){} })();
+/* EVENT WIRING: language toggle, archive filters, modal close,
+   Escape key (back from a case page, or close the modal), mobile
+   menu, copy-address button with clipboard feedback, and the
+   contact form, which builds a ready message, copies it, and
+   shows it on screen. Finally, reduced-motion visitors get all
+   videos paused, matching the CSS animation rules. */
 document.getElementById('langEn').addEventListener('click',function(){setLang('en')});
 document.getElementById('langPt').addEventListener('click',function(){setLang('pt')});
 document.getElementById('filters').addEventListener('click',function(e){if(e.target.classList.contains('filter-btn')){document.querySelectorAll('.filter-btn').forEach(function(b){b.classList.remove('active')});e.target.classList.add('active');renderGrid(e.target.getAttribute('data-filter'))}});
