@@ -298,12 +298,11 @@ img{max-width:100%;display:block}
 .book-callout p{margin:0;font-size:14px;color:var(--ink2);line-height:1.7}
 
 /* CONTACT
-   Two cards: direct contact options and a short form. There
-   is no server behind this page, so the form does not pretend
-   to send anything: it builds a ready-to-paste message and
-   copies it for the visitor's own email. */
-.contact-grid{display:grid;gap:28px}
-@media(min-width:820px){.contact-grid{grid-template-columns:1fr 1fr}}
+   One short form, centered. There is no server behind this
+   page, so the form does not pretend to send anything: it
+   builds a ready-to-paste message and copies it for the
+   visitor's own email. */
+.contact-grid{display:grid;gap:28px;max-width:720px;margin:0 auto}
 .contact-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:36px 28px}
 @media(min-width:768px){.contact-card{padding:40px 36px}}
 .contact-card h3{margin:0 0 12px;font-size:18px;line-height:1.35}
@@ -685,7 +684,7 @@ footer a{font-weight:600;text-decoration:none}
     </div>
   </section>
 
-  <!-- CONTACT: direct options plus a short form. With no backend, the form
+  <!-- CONTACT: one short form. With no backend, the form
        generates a ready message and copies it, so nothing is silently lost. -->
   <section class="section" id="contato" data-page="home">
     <div class="wrap">
@@ -695,15 +694,6 @@ footer a{font-weight:600;text-decoration:none}
         <p data-i18n="contact_p">Senior roles, freelance, UX/UI, design systems and onboarding video. I reply personally.</p>
       </div>
       <div class="contact-grid">
-        <div class="contact-card reveal">
-          <h3 data-i18n="c1_h">Straight to the point</h3>
-          <p data-i18n="c1_p">Use the form, or visit the current site.</p>
-          <div style="display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 20px">
-            <button class="btn btn-primary" id="copyEmailBtn" data-i18n="copy_btn">Copy site address</button>
-            <a class="btn btn-ghost" href="https://www.brunocullen.com" target="_blank" rel="noopener">brunocullen.com ↗</a>
-          </div>
-          <p style="font-size:13px" data-i18n="c1_note">The form generates a ready message to paste into your email.</p>
-        </div>
         <form class="contact-card reveal" id="contactForm" style="--d:100ms">
           <h3 data-i18n="form_h">Send a message</h3>
           <p data-i18n="form_p">Fill it in. The message opens ready in your email.</p>
@@ -718,13 +708,13 @@ footer a{font-weight:600;text-decoration:none}
   </section>
 </main>
 
-<!-- FOOTER: studio logo, copyright, back to top and the current site link. -->
+<!-- FOOTER: studio logo, copyright and back to top. -->
 <footer>
   <div class="wrap" style="display:block">
     <div class="logo-band"><img src="assets/e156cfe8aef9ba2b.png" alt="Cleave Studios: Design. Insight. Growth"></div>
     <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center">
     <p data-i18n="footer_l">© Bruno Cullen · Cleave Studios</p>
-    <p><a href="#inicio" data-nav="home" data-i18n="footer_top">Back to top ↑</a> &nbsp;·&nbsp; <a href="https://www.brunocullen.com" target="_blank" rel="noopener" data-i18n="footer_site">Current site ↗</a></p>
+    <p><a href="#inicio" data-nav="home" data-i18n="footer_top">Back to top ↑</a></p>
     </div>
   </div>
 </footer>
@@ -1467,10 +1457,6 @@ document.addEventListener('keydown',function(e){
 var menuBtn=document.getElementById('menuBtn'),mobileNav=document.getElementById('mobileNav');
 menuBtn.addEventListener('click',function(){var open=mobileNav.classList.toggle('open');menuBtn.setAttribute('aria-label',open?t('menu_close'):t('menu_open'))});
 mobileNav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mobileNav.classList.remove('open');menuBtn.setAttribute('aria-label',t('menu_open'))})});
-document.getElementById('copyEmailBtn').addEventListener('click',function(){
- var site='https://www.brunocullen.com';
- if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(site).then(function(){showToast(t('toast_site'))},function(){showToast(site)})}else{showToast(site)}
-});
 document.getElementById('contactForm').addEventListener('submit',function(e){
  e.preventDefault();
  var name=document.getElementById('fName').value.trim(),type=document.getElementById('fType').value,msg=document.getElementById('fMsg').value.trim();
