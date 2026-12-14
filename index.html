@@ -696,11 +696,13 @@ footer a{font-weight:600;text-decoration:none}
       <div class="contact-grid">
         <form class="contact-card reveal" id="contactForm" style="--d:100ms">
           <h3 data-i18n="form_h">Send a message</h3>
-          <p data-i18n="form_p">Fill it in. The message opens ready in your email.</p>
+          <p><span data-i18n="form_p">Write to</span>
+            <a href="mailto:brunocullen2@gmail.com" style="font-weight:600">brunocullen2@gmail.com</a>
+            <span data-i18n="form_p2">or use the form below.</span></p>
           <div class="field"><label for="fName" data-i18n="f_name">Your name</label><input id="fName" required data-i18n-ph="f_name_ph" placeholder="E.g.: Ana, product manager"></div>
           <div class="field"><label for="fType" data-i18n="f_type">Type of opportunity</label><select id="fType"><option data-i18n="opt1">Senior role, Product Design / UX/UI</option><option data-i18n="opt2">Freelance / Project</option><option data-i18n="opt3">Platform consulting / Design System</option><option data-i18n="opt4">Video / Onboarding</option><option data-i18n="opt5">Other</option></select></div>
           <div class="field"><label for="fMsg" data-i18n="f_msg">Message</label><textarea id="fMsg" required data-i18n-ph="f_msg_ph" placeholder="Say in 2 or 3 lines what you need and the deadline..."></textarea></div>
-          <button class="btn btn-accent" type="submit" style="width:100%;margin-top:6px" data-i18n="form_btn">Generate ready message</button>
+          <button class="btn btn-accent" type="submit" style="width:100%;margin-top:6px" data-i18n="form_btn">Send message</button>
           <div id="msgOutput" class="notice hidden" style="margin-top:20px;white-space:pre-wrap"></div>
         </form>
       </div>
@@ -806,9 +808,9 @@ en:{
  c1_note:'The form generates a ready message to paste into your email.',
  c1_tip:'<strong>Tip for applications:</strong> in the final version, the password for the full portfolio is printed on the CV and in the application letter, so the hiring manager gets in directly, without asking, and your images stay protected from the general public.',
  c1_resp:'<strong>Response:</strong> usually within 1 business day',c1_full:'<strong>Full portfolio:</strong> 6 public cases plus the full archive with password access for recruiters',
- form_h:'Send a message',form_p:'Fill it in. The message opens ready in your email.',
+ form_h:'Send a message',form_p:'Write to',form_p2:'or use the form below.',
  f_name:'Your name',f_name_ph:'E.g.: Ana, product manager',f_type:'Type of opportunity',opt1:'Senior role, Product Design / UX/UI',opt2:'Freelance / Project',opt3:'Platform consulting / Design System',opt4:'Video / Onboarding',opt5:'Other',
- f_msg:'Message',f_msg_ph:'Say in 2 or 3 lines what you need and the deadline...',form_btn:'Generate ready message',
+ f_msg:'Message',f_msg_ph:'Say in 2 or 3 lines what you need and the deadline...',form_btn:'Send message',
  footer_l:'© Bruno Cullen · Cleave Studios',footer_top:'Back to top ↑',footer_site:'Current site ↗',
  modal_cta:'I want a project like this',modal_back:'Back to projects',
  open_case:'Open case →',view_final:'Open project →',concept:'Concept',full_case:'Full case',campaigns:'Campaigns',
@@ -819,7 +821,7 @@ en:{
  proj_back:'All work',proj_back_arrow:'← All work',proj_client:'Client',proj_scope:'Scope',proj_deliver_short:'Deliverables',
  proj_prev:'Previous project',proj_next:'Next project',proj_cta_h:'Want a project like this?',proj_cta_p:'Tell me about your product, platform or onboarding. I reply personally.',proj_cta_btn:'Start a conversation',proj_overview:'Overview',
  toast_site:'Site copied: brunocullen.com',toast_final:'On the final site, this project opens its full page.',toast_msg:'Message ready and copied. Paste it into your email.',
- msg_subject:'Subject',msg_hello:'Hello, Bruno!',msg_note:'(On the final site, this button sends straight to your confirmed email.)',menu_open:'Open menu',menu_close:'Close menu'
+ msg_subject:'Subject',msg_hello:'Hello, Bruno!',msg_note:'',menu_open:'Open menu',menu_close:'Close menu'
 },
 pt:{
  title:'Bruno Cullen | Senior Product Designer',
@@ -856,9 +858,9 @@ pt:{
  c1_note:'O formulário gera a mensagem pronta para colar no seu e-mail.',
  c1_tip:'<strong>Dica para candidaturas:</strong> na versão final, a senha do portfólio completo vai impressa no CV e na carta de candidatura, o gerente entra direto, sem precisar pedir, e suas imagens continuam protegidas do público geral.',
  c1_resp:'<strong>Resposta:</strong> normalmente em até 1 dia útil',c1_full:'<strong>Portfólio completo:</strong> 6 cases públicos + arquivo completo com acesso por senha para recrutadores',
- form_h:'Enviar uma mensagem',form_p:'Preencha. A mensagem abre pronta no seu e-mail.',
+ form_h:'Enviar uma mensagem',form_p:'Escreva para',form_p2:'ou use o formulário abaixo.',
  f_name:'Seu nome',f_name_ph:'Ex.: Ana, gerente de produto',f_type:'Tipo de oportunidade',opt1:'Vaga sênior, Product Design / UX/UI',opt2:'Freela / Projeto',opt3:'Consultoria de plataforma / Design System',opt4:'Vídeo / Onboarding',opt5:'Outro',
- f_msg:'Mensagem',f_msg_ph:'Conte em 2 a 3 linhas o que você precisa e o prazo...',form_btn:'Gerar mensagem pronta',
+ f_msg:'Mensagem',f_msg_ph:'Conte em 2 a 3 linhas o que você precisa e o prazo...',form_btn:'Enviar mensagem',
  footer_l:'© Bruno Cullen · Cleave Studios',footer_top:'Voltar ao topo ↑',footer_site:'Site atual ↗',
  modal_cta:'Quero um projeto assim',modal_back:'Voltar aos projetos',
  open_case:'Abrir case →',view_final:'Abrir projeto →',concept:'Conceito',full_case:'Case completo',campaigns:'Campanhas',
@@ -869,7 +871,7 @@ pt:{
  proj_back:'Todos os trabalhos',proj_back_arrow:'← Todos os trabalhos',proj_client:'Cliente',proj_scope:'Escopo',proj_deliver_short:'Entregas',
  proj_prev:'Projeto anterior',proj_next:'Próximo projeto',proj_cta_h:'Quer um projeto assim?',proj_cta_p:'Me conte sobre seu produto, plataforma ou onboarding. Respondo pessoalmente.',proj_cta_btn:'Começar uma conversa',proj_overview:'Visão geral',
  toast_site:'Site copiado: brunocullen.com',toast_final:'No site final, este projeto abre a página completa dele.',toast_msg:'Mensagem pronta e copiada, cole no seu e-mail.',
- msg_subject:'Assunto',msg_hello:'Olá, Bruno!',msg_note:'(No site final, este botão envia direto para o seu e-mail confirmado.)',menu_open:'Abrir menu',menu_close:'Fechar menu'
+ msg_subject:'Assunto',msg_hello:'Olá, Bruno!',msg_note:'',menu_open:'Abrir menu',menu_close:'Fechar menu'
 }
 };
 /* t(key): look up a text in the current language, falling back to
@@ -1461,9 +1463,12 @@ document.getElementById('contactForm').addEventListener('submit',function(e){
  e.preventDefault();
  var name=document.getElementById('fName').value.trim(),type=document.getElementById('fType').value,msg=document.getElementById('fMsg').value.trim();
  var out=document.getElementById('msgOutput');
- out.textContent=t('msg_subject')+': ['+type+'] '+(LANG==='pt'?'Contato pelo portfólio, ':'Contact via the portfolio, ')+name+'\n\n'+t('msg_hello')+'\n\n'+msg+'\n\n'+name+'\n\n'+t('msg_note');
+ var subject='['+type+'] '+(LANG==='pt'?'Contato pelo portfólio, ':'Contact via the portfolio, ')+name;
+ var body=t('msg_hello')+'\n\n'+msg+'\n\n'+name;
+ out.textContent=subject+'\n\n'+body;
  out.classList.remove('hidden');
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(out.textContent)}
+ window.location.href='mailto:brunocullen2@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
  showToast(t('toast_msg'));
 });
 if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){
