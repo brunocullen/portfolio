@@ -150,6 +150,23 @@ img{max-width:100%;display:block}
 @keyframes crackTop{0%{transform:translate(0,0) rotate(0deg)}100%{transform:translate(-.045em,-.024em) rotate(-1.2deg)}}
 @keyframes crackBottom{0%{transform:translate(0,0) rotate(0deg)}100%{transform:translate(.045em,.03em) rotate(.8deg)}}
 @media (prefers-reduced-motion: reduce){ .cracked::before,.cracked::after{animation:none} }
+/* EARTHQUAKE: when "Breaking" cracks, the whole page trembles
+   once, small and decaying, like the crack shook the site.
+   Starts with the crack at 1.5s and settles in about a second. */
+@keyframes quake{
+  0%{transform:translate(0,0)}
+  10%{transform:translate(-4px,2px)}
+  20%{transform:translate(4px,-2px)}
+  30%{transform:translate(-3px,-3px)}
+  40%{transform:translate(3px,3px)}
+  50%{transform:translate(-2px,1px)}
+  62%{transform:translate(2px,-1px)}
+  74%{transform:translate(-1px,1px)}
+  86%{transform:translate(1px,0)}
+  100%{transform:translate(0,0)}
+}
+header,main,footer{animation:quake 1.1s ease-in-out 1.6s both}
+@media (prefers-reduced-motion: reduce){ header,main,footer{animation:none} }
 .hero-subtitle{font-size:clamp(19px,2.5vw,23px);line-height:1.5;font-weight:500;color:var(--ink);letter-spacing:-.01em;margin:0 0 22px}
 .hero-lead{font-size:17px;line-height:1.75;color:var(--ink2);margin:0 0 34px}
 .hero-lead strong{color:var(--ink)}
