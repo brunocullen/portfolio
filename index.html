@@ -416,11 +416,15 @@ footer a{font-weight:600;text-decoration:none}
 
 /* CASE MEDIA: GALLERY AND VIDEOS
    Gallery layouts adapt to the material: wide screenshots,
-   phone screens, or a general grid. On small phones every
-   gallery becomes a single column at full width, so each
-   screen is readable and nothing is cropped. Videos are
-   cards that link out to where they already play, instead of
-   embedding heavy players in this page. */
+   phone screens, or a general grid. Wide is the default for
+   product cases, with two large columns on desktop, so the
+   screens stay readable for recruiters and managers. Every
+   gallery image is also a button that opens the lightbox
+   below at full size. On small phones every gallery becomes
+   a single column at full width, so each screen is readable
+   and nothing is cropped. Videos are cards that link out to
+   where they already play, instead of embedding heavy
+   players in this page. */
 .proj-media{margin-top:28px}
 .proj-media .gallery-grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));align-items:start}
 .proj-media .gallery-grid.phones{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
@@ -434,6 +438,36 @@ footer a{font-weight:600;text-decoration:none}
 .proj-media figure.tall img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain}
 .proj-media .gallery-grid.phones figure img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain}
 .proj-media figcaption{padding:10px 12px;font-size:12px;color:var(--muted);line-height:1.5;background:var(--surface)}
+.gallery-hint{font-size:12.5px;color:var(--muted);margin:0 0 20px}
+.gallery-open{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;position:relative}
+.gallery-open::after{content:"⤢";position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:rgba(17,24,39,.72);color:#fff;display:grid;place-items:center;font-size:17px;line-height:1;opacity:.92}
+.gallery-open:hover::after,.gallery-open:focus-visible::after{background:var(--accent)}
+.gallery-open:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+
+/* IMAGE LIGHTBOX
+   Clicking any gallery image opens it here, as large as the
+   screen allows, with its caption and previous/next buttons.
+   Escape, the close button, or a click on the dark backdrop
+   closes it; arrow keys move between images. */
+.lightbox{position:fixed;inset:0;z-index:120;background:rgba(8,12,20,.93);display:none;align-items:center;justify-content:center;padding:20px}
+.lightbox.open{display:flex}
+.lightbox-figure{margin:0;max-width:min(1240px,100%);max-height:100%;display:flex;flex-direction:column;align-items:center;gap:12px}
+.lightbox-figure img{max-width:100%;max-height:calc(100vh - 124px);width:auto;height:auto;object-fit:contain;border-radius:10px;background:#fff;box-shadow:0 24px 70px rgba(0,0,0,.45)}
+.lightbox-figure figcaption{color:#e5e7eb;font-size:13.5px;line-height:1.55;text-align:center;max-width:900px}
+.lightbox-btn{position:absolute;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(17,24,39,.74);color:#fff;font-size:25px;line-height:1;display:grid;place-items:center;cursor:pointer;z-index:2}
+.lightbox-btn:hover{background:var(--accent)}
+.lightbox-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.lightbox-close{top:16px;right:16px}
+.lightbox-prev{left:16px;top:50%;transform:translateY(-50%)}
+.lightbox-next{right:16px;top:50%;transform:translateY(-50%)}
+@media(max-width:640px){
+  .lightbox{padding:12px}
+  .lightbox-figure img{max-height:calc(100vh - 156px)}
+  .lightbox-figure figcaption{padding:0 42px}
+  .lightbox-btn{width:40px;height:40px}
+  .lightbox-prev{left:8px}.lightbox-next{right:8px}
+  .lightbox-close{top:10px;right:10px}
+}
 .video-grid{display:grid;gap:16px}
 @media(min-width:720px){.video-grid{grid-template-columns:1fr 1fr}}
 .video-card{display:flex;align-items:center;flex-wrap:wrap;gap:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:20px;text-decoration:none;transition:border-color .18s}
@@ -713,6 +747,19 @@ footer a{font-weight:600;text-decoration:none}
 </div>
 <div class="toast" id="toast">Copied!</div>
 
+<!-- IMAGE LIGHTBOX: one shared overlay for every case gallery.
+     JavaScript fills the image and caption when a gallery
+     image is clicked. -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+  <button class="lightbox-btn lightbox-close" id="lightboxClose" type="button" aria-label="Close image">×</button>
+  <button class="lightbox-btn lightbox-prev" id="lightboxPrev" type="button" aria-label="Previous image">‹</button>
+  <figure class="lightbox-figure">
+    <img id="lightboxImg" src="" alt="">
+    <figcaption id="lightboxCaption"></figcaption>
+  </figure>
+  <button class="lightbox-btn lightbox-next" id="lightboxNext" type="button" aria-label="Next image">›</button>
+</div>
+
 <script>
 /* ============================================================
    SCRIPT OVERVIEW
@@ -776,7 +823,7 @@ en:{
  modal_cta:'I want a project like this',modal_back:'Back to projects',
  open_case:'Open case →',view_final:'Open project →',concept:'Concept',full_case:'Full case',campaigns:'Campaigns',
  d_briefing:'Reconstructed briefing',d_problem:'The problem',d_deliver:'Deliverables',d_did:'What I did',d_result:'Result',close:'Close',
- d_gallery:'Gallery',d_videos:'Videos',watch_btn:'Watch on the current site',video_note:'The videos play in the Adobe player on the current site. Tap a video to watch it there.',
+ d_gallery:'Gallery',gallery_hint:'Click an image to see it larger, with details.',img_open:'Open image larger',img_close:'Close image',img_prev:'Previous image',img_next:'Next image',d_videos:'Videos',watch_btn:'Watch on the current site',video_note:'The videos play in the Adobe player on the current site. Tap a video to watch it there.',
  cap_solar:'Screens from the original SolarView case, in order: cover, the 24 hour challenge, login and onboarding, desktop dashboard, mobile version, design tokens and components, reports and results.',cap_placerh:'PlaceRH screens from the original case, in order: landing, project overview, entering the app, login, welcome, notifications, people list, messages, contracts, review, sending, mobile version, Inside Sales, design system and conclusion.',cap_agora:'Screenshots from the current portfolio: the Agora é Manchete area inside Diário Popular SP on mobile.',cap_buzz:'Lifeguard Fitness App screens, a Buzzvel client project: the full flow, from sign up to the workout dashboard.',cap_designjob:'Campaign pieces from the current portfolio: carousels, posts, banners, email and thumbnails.',
  diario_kicker:'Part of this case · Inside Agora é Manchete',diario_h:'Diário Popular de São Paulo',diario_lead:'In 2024, <strong>Agora é Manchete produced the Diário Popular de São Paulo</strong>: a complete newspaper project, with its own platform, the participatory area inside it, and all the launch content. Below, the screens as they went live and a new masthead created for the newspaper.',diario_f1_l:'Year',diario_f1_v:'2024',diario_f2_l:'Produced by',diario_f2_v:'Agora é Manchete',diario_f3_l:'Status',diario_f3_v:'Complete project. The publication did not continue.',diario_logo_cap:'<strong>New masthead created for Diário Popular de São Paulo:</strong> a classic newspaper nameplate with a modern finish, in dark blue and red on white. The original site used a blackletter masthead, as seen in the screens below.',diario_built_h:'What was built',diario_built_1:'Newspaper platform at diariopopularsp.com.br, with homepage, news sections and mobile reading',diario_built_2:'The Agora é Manchete area inside the newspaper, where readers publish their own stories',diario_built_3:'Login and publishing flow designed for readers who had never used a CMS',diario_built_4:'Video tutorials, launch video and vertical content to bring readers in',diario_context_h:'The context',diario_context_p:'Diário Popular is a traditional São Paulo newspaper name. The 2024 attempt was to bring it back as a digital newspaper, with participatory journalism as its difference: the reader does not only read, the reader reports.',diario_outcome_h:'An honest outcome',diario_outcome_p:'<strong>The venture did not work out and the publication did not continue.</strong> The design work, however, was complete: platform, publishing flow, onboarding and launch content were designed and delivered. The screens below are from the real site, as it was in 2024.',diario_gallery_h:'The platform, as it went live',diario_gallery_p:'Real screens from the current portfolio, all on mobile: the homepage with the original masthead, the news feed, and the login for reader reporters.',
  proj_back:'All work',proj_back_arrow:'← All work',proj_client:'Client',proj_scope:'Scope',proj_deliver_short:'Deliverables',
@@ -826,7 +873,7 @@ pt:{
  modal_cta:'Quero um projeto assim',modal_back:'Voltar aos projetos',
  open_case:'Abrir case →',view_final:'Abrir projeto →',concept:'Conceito',full_case:'Case completo',campaigns:'Campanhas',
  d_briefing:'Briefing reconstruído',d_problem:'O problema',d_deliver:'Entregas',d_did:'O que eu fiz',d_result:'Resultado',close:'Fechar',
- d_gallery:'Galeria',d_videos:'Vídeos',watch_btn:'Assistir no site atual',video_note:'Os vídeos tocam no player da Adobe, no site atual. Toque em um vídeo para assistir lá.',
+ d_gallery:'Galeria',gallery_hint:'Clique em uma imagem para ver maior, com detalhes.',img_open:'Abrir imagem maior',img_close:'Fechar imagem',img_prev:'Imagem anterior',img_next:'Próxima imagem',d_videos:'Vídeos',watch_btn:'Assistir no site atual',video_note:'Os vídeos tocam no player da Adobe, no site atual. Toque em um vídeo para assistir lá.',
  cap_solar:'Telas do case original da SolarView, na ordem: capa, o desafio das 24 horas, login e onboarding, dashboard desktop, versão mobile, tokens e componentes do design system, relatórios e resultados.',cap_placerh:'Telas do PlaceRH do case original, na ordem: landing, project overview, entrando no app, login, boas-vindas, notificações, lista de pessoas, mensagens, contratos, revisão, envio, versão mobile, Inside Sales, design system e conclusão.',cap_agora:'Capturas do portfólio atual: a área do Agora é Manchete dentro do Diário Popular SP, no celular.',cap_buzz:'Telas do Lifeguard Fitness App, projeto de cliente da Buzzvel: o fluxo completo, do cadastro ao dashboard de treino.',cap_designjob:'Peças de campanha do portfólio atual: carrosséis, posts, banners, e-mail e thumbnails.',
  diario_kicker:'Parte deste case · Dentro do Agora é Manchete',diario_h:'Diário Popular de São Paulo',diario_lead:'Em 2024, o <strong>Agora é Manchete produziu o Diário Popular de São Paulo</strong>: um projeto completo de jornal, com plataforma própria, a área participativa dentro dele e todo o conteúdo de lançamento. Abaixo, as telas como foram ao ar e um novo logotipo criado para o jornal.',diario_f1_l:'Ano',diario_f1_v:'2024',diario_f2_l:'Produzido por',diario_f2_v:'Agora é Manchete',diario_f3_l:'Situação',diario_f3_v:'Projeto completo. A publicação não continuou.',diario_logo_cap:'<strong>Novo logotipo criado para o Diário Popular de São Paulo:</strong> um masthead clássico de jornal, com acabamento moderno, em azul escuro e vermelho sobre branco. O site original usava um masthead em letra gótica, como se vê nas telas abaixo.',diario_built_h:'O que foi construído',diario_built_1:'Plataforma do jornal em diariopopularsp.com.br, com capa, editorias e leitura no celular',diario_built_2:'A área Agora é Manchete dentro do jornal, onde o leitor publica as próprias notícias',diario_built_3:'Fluxo de login e publicação pensado para leitores que nunca usaram um CMS',diario_built_4:'Tutoriais em vídeo, vídeo de lançamento e conteúdo vertical para trazer o leitor',diario_context_h:'O contexto',diario_context_p:'Diário Popular é um nome tradicional do jornalismo paulista. A tentativa de 2024 foi trazê-lo de volta como jornal digital, com o jornalismo participativo como diferencial: o leitor não só lê, o leitor noticia.',diario_outcome_h:'Um desfecho honesto',diario_outcome_p:'<strong>A empreitada não deu certo e a publicação não continuou.</strong> O trabalho de design, porém, foi completo: plataforma, fluxo de publicação, onboarding e conteúdo de lançamento foram desenhados e entregues. As telas abaixo são do site real, como ele estava em 2024.',diario_gallery_h:'A plataforma, como foi ao ar',diario_gallery_p:'Telas reais do portfólio atual, todas no celular: a capa com o masthead original, o feed de notícias e o login dos leitores repórteres.',
  proj_back:'Todos os trabalhos',proj_back_arrow:'← Todos os trabalhos',proj_client:'Cliente',proj_scope:'Escopo',proj_deliver_short:'Entregas',
@@ -978,7 +1025,7 @@ function renderGrid(filter){
    gallery style: wide screenshots, phone screens, or a grid.
    Videos link out to the page where they already play. */
 var MEDIA={
- placerh:{cap:'cap_placerh',layout:'grid',
+ placerh:{cap:'cap_placerh',layout:'wide',
   images:[
    ['assets/a920832566aa7f6b.jpg','PlaceRH landing: simplifying people management, from hiring to onboarding','Landing do PlaceRH: simplificando a gestão de pessoas, da contratação ao onboarding'],
    ['assets/f93fc060582d7c70.jpg','Project Overview: PlaceHR client, 6 months of continuous development and the features in this case','Project Overview: cliente PlaceHR, 6 meses de desenvolvimento contínuo e os tópicos deste case'],
@@ -1128,6 +1175,15 @@ var MEDIA={
    ['assets/f1d45b8aec321f40.jpg','Facebook cover page','Capa de página do Facebook'],
    ['assets/42cc38509dfb1b3f.jpg','Facebook feed','Feed do Facebook']]}
 };
+/* galleryFigureHtml(image, languageIndex, index): one gallery
+   figure. The image sits inside a button so recruiters can
+   click or tap it and see the screen large in the lightbox;
+   the data attributes carry the position used by the
+   previous/next navigation. */
+function galleryFigureHtml(im,li,index){
+ var alt=im[li]||im[1], attr=alt.replace(/"/g,'&quot;');
+ return '<figure'+(im[3]?' class="'+im[3]+'"':'')+'><button class="gallery-open" type="button" data-gallery-index="'+index+'" aria-label="'+t('img_open')+': '+attr+'"><img src="'+im[0]+'" alt="'+attr+'" loading="lazy"></button><figcaption>'+alt+'</figcaption></figure>';
+}
 /* mediaHtml(id): turns a case's MEDIA entry into gallery and video
    blocks for the case page. Images load lazily so a long gallery
    does not slow down the first view of the case. */
@@ -1135,8 +1191,8 @@ function mediaHtml(id){
  var m=MEDIA[id]; if(!m)return '';
  var li=(LANG==='pt')?2:1, out='';
  if(m.images&&m.images.length){
-  var figs=m.images.map(function(im){var alt=im[li]||im[1];return '<figure'+(im[3]?' class="'+im[3]+'"':'')+'><img src="'+im[0]+'" alt="'+alt+'" loading="lazy"><figcaption>'+alt+'</figcaption></figure>'}).join('');
-  out+='<div class="proj-block proj-media"><h4>'+t('d_gallery')+'</h4>'+(m.cap?'<p style="margin-bottom:20px">'+t(m.cap)+'</p>':'')+'<div class="gallery-grid '+(m.layout||'grid')+'">'+figs+'</div></div>';
+  var figs=m.images.map(function(im,index){return galleryFigureHtml(im,li,index)}).join('');
+  out+='<div class="proj-block proj-media"><h4>'+t('d_gallery')+'</h4>'+(m.cap?'<p style="margin-bottom:8px">'+t(m.cap)+'</p>':'')+'<p class="gallery-hint">'+t('gallery_hint')+'</p><div class="gallery-grid '+(m.layout||'wide')+'">'+figs+'</div></div>';
  }
  if(m.videos&&m.videos.length){
   var cards=m.videos.map(function(v){var ttl=v[li]||v[0];return '<a class="video-card" href="'+m.watchUrl+'" target="_blank" rel="noopener"><span class="video-play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg></span><span style="flex:1"><strong>'+ttl+'</strong>'+(v[2]?'<span>'+v[2]+'</span>':'')+'</span><span class="watch">'+t('watch_btn')+' ↗</span></a>'}).join('');
@@ -1160,7 +1216,7 @@ function mediaVideosHtml(id){
 function diarioHtml(){
  var m=MEDIA.agora; var li=(LANG==='pt')?2:1; var figs='';
  if(m&&m.images&&m.images.length){
-  figs=m.images.map(function(im){var alt=im[li]||im[1];return '<figure><img src="'+im[0]+'" alt="'+alt+'" loading="lazy"><figcaption>'+alt+'</figcaption></figure>'}).join('');
+  figs=m.images.map(function(im,index){return galleryFigureHtml(im,li,index)}).join('');
  }
  var logoAlt=(LANG==='pt')?'Logotipo criado para o Diário Popular de São Paulo: masthead em azul escuro, com São Paulo em vermelho sobre branco':'Logo created for Diário Popular de São Paulo: masthead in dark blue, with São Paulo in red on white';
  return '<div class="proj-block diario-block">'
@@ -1172,7 +1228,7 @@ function diarioHtml(){
   +'<p class="diario-logo-cap">'+t('diario_logo_cap')+'</p>'
   +'<div class="diario-cols"><div><h5>'+t('diario_built_h')+'</h5><ul><li>'+t('diario_built_1')+'</li><li>'+t('diario_built_2')+'</li><li>'+t('diario_built_3')+'</li><li>'+t('diario_built_4')+'</li></ul></div><div><h5>'+t('diario_context_h')+'</h5><p>'+t('diario_context_p')+'</p></div></div>'
   +'<div class="diario-outcome"><h5>'+t('diario_outcome_h')+'</h5><p>'+t('diario_outcome_p')+'</p></div>'
-  +(figs?'<p class="diario-gallery-head">'+t('diario_gallery_h')+'</p><p class="diario-gallery-intro">'+t('diario_gallery_p')+'</p><div class="proj-media" style="margin-top:0"><div class="gallery-grid phones">'+figs+'</div></div>':'')
+  +(figs?'<p class="diario-gallery-head">'+t('diario_gallery_h')+'</p><p class="diario-gallery-intro">'+t('diario_gallery_p')+' '+t('gallery_hint')+'</p><div class="proj-media" style="margin-top:0"><div class="gallery-grid phones">'+figs+'</div></div>':'')
   +'</div>';
 }
 /* findCase(id): find a case by id in the current language, searching
@@ -1228,6 +1284,7 @@ function renderProjectPage(id){
  var ctaBtn=document.getElementById('projCtaBtn');
  if(ctaBtn)ctaBtn.addEventListener('click',function(){showPage('home','contato')});
  document.querySelectorAll('[data-proj-nav]').forEach(function(b){b.addEventListener('click',function(){openProject(b.getAttribute('data-proj-nav'))})});
+ wireGalleryLightbox(document.getElementById('projectPageContent'));
  respectReducedMotionVideos(document.getElementById('projectPageContent'));
 }
 /* openProject(id): the single door into a case page. It refuses
@@ -1239,6 +1296,51 @@ function openProject(id){ var c=findCase(id); if(!c||!isVisibleCase(id))return; 
 function openCase(id){ openProject(id); }
 function fillCase(c){ /* kept for language re-render compatibility */ renderProjectPage(c.id); }
 function closeCase(){ var mb=document.getElementById('modalBackdrop'); if(mb)mb.classList.remove('open'); document.body.style.overflow=''; }
+/* IMAGE LIGHTBOX
+   One overlay shared by every case gallery. It reads the
+   current case's MEDIA images, so previous/next always walks
+   the gallery the visitor is looking at, in the current
+   language. Opening remembers the clicked thumbnail so focus
+   returns to it when the lightbox closes. */
+var lightboxIndex=0, lightboxReturnFocus=null;
+function currentGalleryImages(){ var m=MEDIA[currentProjectId]; return (m&&m.images)?m.images:[]; }
+function showLightboxImage(index){
+ var images=currentGalleryImages(); if(!images.length)return;
+ lightboxIndex=(index+images.length)%images.length;
+ var im=images[lightboxIndex], li=(LANG==='pt')?2:1, alt=im[li]||im[1];
+ var img=document.getElementById('lightboxImg');
+ img.src=im[0]; img.alt=alt;
+ document.getElementById('lightboxCaption').textContent=alt+' ('+(lightboxIndex+1)+' / '+images.length+')';
+ document.getElementById('lightboxClose').setAttribute('aria-label',t('img_close'));
+ document.getElementById('lightboxPrev').setAttribute('aria-label',t('img_prev'));
+ document.getElementById('lightboxNext').setAttribute('aria-label',t('img_next'));
+ var many=images.length>1;
+ document.getElementById('lightboxPrev').style.display=many?'':'none';
+ document.getElementById('lightboxNext').style.display=many?'':'none';
+}
+function openLightbox(index,trigger){
+ if(!currentGalleryImages().length)return;
+ lightboxReturnFocus=trigger||document.activeElement;
+ showLightboxImage(index);
+ var lb=document.getElementById('lightbox');
+ lb.classList.add('open'); lb.setAttribute('aria-hidden','false');
+ document.body.style.overflow='hidden';
+ document.getElementById('lightboxClose').focus();
+}
+function closeLightbox(){
+ var lb=document.getElementById('lightbox');
+ if(!lb.classList.contains('open'))return;
+ lb.classList.remove('open'); lb.setAttribute('aria-hidden','true');
+ document.body.style.overflow='';
+ document.getElementById('lightboxImg').removeAttribute('src');
+ if(lightboxReturnFocus&&lightboxReturnFocus.focus)lightboxReturnFocus.focus();
+}
+function stepLightbox(step){ showLightboxImage(lightboxIndex+step); }
+function wireGalleryLightbox(root){
+ root.querySelectorAll('.gallery-open').forEach(function(btn){
+  btn.addEventListener('click',function(){openLightbox(parseInt(btn.getAttribute('data-gallery-index'),10)||0,btn)});
+ });
+}
 function showToast(msg){var el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');setTimeout(function(){el.classList.remove('show')},2600)}
 
 /* ENTRANCE ANIMATIONS
@@ -1343,7 +1445,25 @@ document.getElementById('filters').addEventListener('click',function(e){if(e.tar
 var _mc2=document.getElementById('modalClose2'); if(_mc2)_mc2.addEventListener('click',closeCase);
 var _mcta=document.getElementById('modalCta'); if(_mcta)_mcta.addEventListener('click',function(e){e.preventDefault();closeCase();showPage('home','contato')});
 var _mbd=document.getElementById('modalBackdrop'); if(_mbd)_mbd.addEventListener('click',function(e){if(e.target===this)closeCase()});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){ if(currentPage==='project'){ if(SHOW_WORK_ARCHIVE){showPage('work')}else{showPage('home','trabalhos')} } else { closeCase(); } }});
+/* Lightbox controls: close and previous/next buttons, plus a
+   click on the dark area around the image. */
+document.getElementById('lightboxClose').addEventListener('click',closeLightbox);
+document.getElementById('lightboxPrev').addEventListener('click',function(){stepLightbox(-1)});
+document.getElementById('lightboxNext').addEventListener('click',function(){stepLightbox(1)});
+document.getElementById('lightbox').addEventListener('click',function(e){if(e.target===this||e.target.classList.contains('lightbox-figure'))closeLightbox()});
+/* Keyboard: with the lightbox open, Escape closes it and the
+   arrow keys walk the gallery. Otherwise Escape leaves the
+   case page, as before. */
+document.addEventListener('keydown',function(e){
+ var lb=document.getElementById('lightbox');
+ if(lb.classList.contains('open')){
+  if(e.key==='Escape')closeLightbox();
+  else if(e.key==='ArrowLeft')stepLightbox(-1);
+  else if(e.key==='ArrowRight')stepLightbox(1);
+  return;
+ }
+ if(e.key==='Escape'){ if(currentPage==='project'){ if(SHOW_WORK_ARCHIVE){showPage('work')}else{showPage('home','trabalhos')} } else { closeCase(); } }
+});
 var menuBtn=document.getElementById('menuBtn'),mobileNav=document.getElementById('mobileNav');
 menuBtn.addEventListener('click',function(){var open=mobileNav.classList.toggle('open');menuBtn.setAttribute('aria-label',open?t('menu_close'):t('menu_open'))});
 mobileNav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mobileNav.classList.remove('open');menuBtn.setAttribute('aria-label',t('menu_open'))})});

@@ -27,6 +27,10 @@ Featured cases: PlaceRH, Agora é Manchete, SolarView and INPE.
 - Mobile first. The layout never exceeds the phone width, the hero
   fills the smartphone screen, and project images always show whole,
   without cropping.
+- Case galleries use large images, two columns on desktop and one on
+  phones. Clicking any gallery image opens it full screen in a
+  lightbox, with caption and previous/next navigation, so recruiters
+  can inspect the screens in detail.
 - Animated covers are short looping videos with no zoom and identical
   first and last frames, so the loop is seamless.
 - Hosted on GitHub Pages from the `main` branch. Every push
