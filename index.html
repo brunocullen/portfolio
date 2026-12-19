@@ -150,6 +150,9 @@ img{max-width:100%;display:block}
 @keyframes crackTop{0%{transform:translate(0,0) rotate(0deg)}100%{transform:translate(-.045em,-.024em) rotate(-1.2deg)}}
 @keyframes crackBottom{0%{transform:translate(0,0) rotate(0deg)}100%{transform:translate(.045em,.03em) rotate(.8deg)}}
 @media (prefers-reduced-motion: reduce){ .cracked::before,.cracked::after{animation:none} }
+/* Blue shards: tiny fragments that fly off the crack line when
+   "Breaking" breaks, then fall and fade. Spawned by script. */
+.shard{position:absolute;pointer-events:none;z-index:3}
 /* IMPACT: when "Breaking" cracks, the page takes one hard
    hit and vibrates briefly, fast and small, decaying like a
    struck surface. Not a shake: a jolt, then a buzz that dies. */
@@ -1420,7 +1423,7 @@ function applyLang(){
  if(currentProjectId && currentPage==='project'){ renderProjectPage(currentProjectId); }
  var out=document.getElementById('msgOutput'); if(out&&!out.classList.contains('hidden')){out.classList.add('hidden'); out.textContent=''}
 }
-function setLang(l){ if(l===LANG)return; LANG=l; applyLang(); }
+function setLang(l){ if(l===LANG)return; LANG=l; applyLang(); setTimeout(spawnShards,1650); }
 
 /* VIEW SWITCHING
    currentPage tracks which view is showing: home, work, about or
@@ -1509,6 +1512,36 @@ document.getElementById('contactForm').addEventListener('submit',function(e){
 if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){
  document.querySelectorAll('video').forEach(function(v){v.removeAttribute('autoplay');v.pause()});
 }
+
+/* spawnShards(): when the hero word cracks, throw a handful of
+   small blue fragments off the crack line. Each shard flies out,
+   falls and fades in under a second, then removes itself.
+   Runs once on load, timed with the crack and the impact, and
+   again if the visitor switches language (the word re-cracks).
+   Skipped entirely for reduced-motion visitors. */
+function spawnShards(){
+ if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ var word=document.querySelector('.cracked'); if(!word)return;
+ var blues=['#2563EB','#3B82F6','#60A5FA','#1D4ED8'];
+ for(var i=0;i<16;i++){
+  var sh=document.createElement('span'); sh.className='shard';
+  var size=3+Math.random()*6;
+  sh.style.width=size+'px'; sh.style.height=(size*.7)+'px';
+  sh.style.left=(8+Math.random()*84)+'%';
+  sh.style.top=(38+Math.random()*22)+'%';
+  sh.style.background=blues[i%blues.length];
+  sh.style.clipPath='polygon(0 0,100% '+(20+Math.random()*40)+'%,'+(30+Math.random()*40)+'% 100%)';
+  word.appendChild(sh);
+  var dx=(Math.random()-.5)*130, dy=26+Math.random()*64, rot=(Math.random()-.5)*540;
+  var anim=sh.animate([
+   {transform:'translate(0,0) rotate(0deg)',opacity:1},
+   {transform:'translate('+(dx*.7)+'px,'+(-14-Math.random()*20)+'px) rotate('+(rot*.6)+'deg)',opacity:1,offset:.35},
+   {transform:'translate('+dx+'px,'+dy+'px) rotate('+rot+'deg)',opacity:0}
+  ],{duration:750+Math.random()*450,easing:'cubic-bezier(.22,.61,.36,1)'});
+  (function(el,a){a.onfinish=function(){el.remove()}})(sh,anim);
+ }
+}
+setTimeout(spawnShards,1650);
 </script>
 </body>
 </html>
