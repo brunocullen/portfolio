@@ -421,6 +421,9 @@ footer a{font-weight:600;text-decoration:none}
    script adds .shine; the gradient is clipped to the text. */
 .proj-stat strong.shine{background:linear-gradient(100deg,var(--accent) 35%,#BFDBFE 50%,var(--accent) 65%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:statShine 1.1s ease-out both}
 @keyframes statShine{from{background-position:110% 0}to{background-position:-110% 0}}
+/* Scrolling back up, the light sweeps the other way. */
+.proj-stat strong.shine-rev{animation-name:statShineRev}
+@keyframes statShineRev{from{background-position:-110% 0}to{background-position:110% 0}}
 @media (prefers-reduced-motion: reduce){.proj-stat strong.shine{animation:none}}
 .proj-stat span{display:block;margin-top:8px;font-size:13.5px;line-height:1.5;color:var(--muted)}
 @media(max-width:640px){.proj-stats{grid-template-columns:1fr}}
@@ -1321,16 +1324,27 @@ function renderProjectPage(id){
  if(ctaBtn)ctaBtn.addEventListener('click',function(){showPage('home','contato')});
  document.querySelectorAll('[data-proj-nav]').forEach(function(b){b.addEventListener('click',function(){openProject(b.getAttribute('data-proj-nav'))})});
  wireGalleryLightbox(document.getElementById('projectPageContent'));
- /* Shine each highlight number once as it scrolls into view,
-    staggered left to right so the row lights up in sequence. */
+ /* Shine each highlight number once as it enters the screen,
+    staggered left to right. It replays on every entry: scrolling
+    down the light sweeps one way, scrolling back up it sweeps
+    in reverse. Direction comes from the scroll position. */
  var statNums=document.querySelectorAll('#projectPageContent .proj-stat strong');
  if('IntersectionObserver' in window){
+  var lastScrollY=window.scrollY||0, scrollDir=1;
+  window.addEventListener('scroll',function(){
+   var y=window.scrollY||0;
+   if(y!==lastScrollY){scrollDir=(y>lastScrollY)?1:-1; lastScrollY=y;}
+  },{passive:true});
   var statObs=new IntersectionObserver(function(entries){
    entries.forEach(function(en){
     if(en.isIntersecting){
      var el=en.target, idx=Array.prototype.indexOf.call(statNums,el);
-     setTimeout(function(){el.classList.add('shine')},(idx%3)*160);
-     statObs.unobserve(el);
+     setTimeout(function(){
+      el.classList.remove('shine','shine-rev');
+      void el.offsetWidth;
+      el.classList.add('shine');
+      if(scrollDir<0)el.classList.add('shine-rev');
+     },(idx%3)*160);
     }
    });
   },{threshold:.4});
