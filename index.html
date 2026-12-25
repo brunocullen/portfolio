@@ -170,7 +170,7 @@ img{max-width:100%;display:block}
   84%{transform:translate(-.2px,0)}
   100%{transform:translate(0,0)}
 }
-header,main,footer{animation:quake .55s linear 1.6s both}
+body.variant-breaking header,body.variant-breaking main,body.variant-breaking footer{animation:quake .55s linear 1.6s both}
 @media (prefers-reduced-motion: reduce){ header,main,footer{animation:none} }
 .hero-subtitle{font-size:clamp(19px,2.5vw,23px);line-height:1.5;font-weight:500;color:var(--ink);letter-spacing:-.01em;margin:0 0 22px}
 .hero-lead{font-size:17px;line-height:1.75;color:var(--ink2);margin:0 0 34px}
@@ -425,6 +425,7 @@ footer a{font-weight:600;text-decoration:none}
 .proj-stat strong.shine-rev{animation-name:statShineRev}
 @keyframes statShineRev{from{background-position:-110% 0}to{background-position:110% 0}}
 @media (prefers-reduced-motion: reduce){.proj-stat strong.shine{animation:none}}
+.posture-quote{font-size:clamp(19px,2.4vw,24px);line-height:1.5;font-weight:500;color:var(--ink);border-left:3px solid var(--accent);padding-left:18px;margin:36px 0;max-width:760px}
 .proj-stat span{display:block;margin-top:8px;font-size:13.5px;line-height:1.5;color:var(--muted)}
 @media(max-width:640px){.proj-stats{grid-template-columns:1fr}}
 .proj-meta-grid{display:grid;gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface);margin-bottom:44px}
@@ -611,18 +612,40 @@ footer a{font-weight:600;text-decoration:none}
     <div class="wrap">
       <div class="hero-grid">
         <div class="reveal in">
-          <p class="eyebrow">Product Design · UX/UI · Design System · Motion</p>
-          <h1 data-i18n-html="hero_h1">Real Design Requires <span class="cracked" data-text="Breaking">Breaking</span> rules</h1>
-          <p class="hero-subtitle" data-i18n="hero_subtitle">Solving real problems, not only aesthetics.</p>
-          <p class="hero-lead" data-i18n-html="hero_lead">I’m a senior designer with 20 years across tech, marketing and audiovisual. Platforms for <strong>INPE, ISU, UNICAMP and Buzzvel</strong>, always starting from the problem.</p>
+          <p class="eyebrow" id="heroEyebrow">Senior Product Designer · Systems &amp; Design Systems</p>
+          <h1 id="heroTitle">Real Design Requires <span class="cracked" data-text="Breaking">Breaking</span> rules</h1>
+          <p class="hero-subtitle" id="heroSub">Solving real problems, not only aesthetics.</p>
+          <p class="hero-lead" id="heroLead">I’m a senior designer with 20 years across tech, marketing and audiovisual. Platforms for <strong>INPE, ISU, UNICAMP and Buzzvel</strong>, always starting from the problem.</p>
           <div class="hero-ctas">
-            <a class="btn btn-accent" href="#trabalhos" data-i18n="hero_cta1">See featured cases</a>
-            <a class="btn btn-ghost" href="#sobre" data-nav="about" data-i18n="hero_cta2">My resume</a>
+            <a class="btn btn-accent" href="#trabalhos" id="heroCta1">See featured cases</a>
+            <a class="btn btn-ghost" href="#sobre" id="heroCta2">My resume</a>
           </div>
           <div class="hero-meta">
             <span class="chip"><i></i> <span data-i18n="hero_chip1">Available for projects and senior roles</span></span>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- SPRINT: the B2B consulting home detail, visible only in the
+       #sprint variant. Closed scope, urgent pain, no fixed team. -->
+  <section class="section" id="sprint-detalhes" data-page="home" hidden>
+    <div class="wrap">
+      <div class="sec-head reveal in">
+        <span class="kicker" data-i18n="sprint_kicker">15-day Sprint</span>
+        <h2 data-i18n="sprint_h2">Closed scope. One critical flow. Fifteen days.</h2>
+        <p data-i18n="sprint_p">For B2B SaaS and complex software where first access loses users and generates support tickets.</p>
+      </div>
+      <div class="proj-stats">
+        <div class="proj-stat"><strong>01</strong><span data-i18n="sprint_1">UX audit of the first-access flow, with the friction points mapped</span></div>
+        <div class="proj-stat"><strong>02</strong><span data-i18n="sprint_2">Redesign of the critical flow, ready for engineering handoff</span></div>
+        <div class="proj-stat"><strong>03</strong><span data-i18n="sprint_3">Onboarding video so users activate without opening a ticket</span></div>
+      </div>
+      <p class="posture-quote" data-i18n="sprint_quote">Less decorative aesthetics, more clarity where the client decides.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-accent" href="#contato" data-i18n="sprint_cta">Book a 15-min diagnosis</a>
       </div>
     </div>
   </section>
@@ -830,6 +853,7 @@ en:{
  unit_years:'years',unit_projects:'projects',unit_cases:'cases',
  stat1:'of experience across design, tech, marketing and video',stat2:'focused on UI/UX and Product Design',stat3:'in the full portfolio, a selection in this prototype',stat4:'complete and featured, with briefing and results',
  clients_aria:'Clients',
+ sprint_kicker:'15-day Sprint',sprint_h2:'Closed scope. One critical flow. Fifteen days.',sprint_p:'For B2B SaaS and complex software where first access loses users and generates support tickets.',sprint_1:'UX audit of the first-access flow, with the friction points mapped',sprint_2:'Redesign of the critical flow, ready for engineering handoff',sprint_3:'Onboarding video so users activate without opening a ticket',sprint_quote:'Less decorative aesthetics, more clarity where the client decides.',sprint_cta:'Book a 15-min diagnosis',
  feat_kicker:'Featured work',feat_h2:'Complete cases, from start to finish',feat_p:'Problem, approach and result. Tap a case to open its page.',
  feat_all_btn:'See all work',feat_note:'The Agora é Manchete cover is an animated proposal: the modern logo in it is a redesign proposal, not the client logo. The Buzzvel cover will be replaced with the real image as soon as it is released. The others already use the current images from the site.',
  all_kicker:'Archive',all_h2:'All projects in this selection',all_p:'Each project with its own page. Filter by area.',
@@ -880,6 +904,7 @@ pt:{
  unit_years:'anos',unit_projects:'projetos',unit_cases:'cases',
  stat1:'de trajetória em design, tech, marketing e vídeo',stat2:'focado em UI/UX e Product Design',stat3:'no portfólio completo, seleção neste protótipo',stat4:'completos em destaque, com briefing e resultado',
  clients_aria:'Clientes',
+ sprint_kicker:'Sprint de 15 dias',sprint_h2:'Escopo fechado. Um fluxo crítico. Quinze dias.',sprint_p:'Para SaaS B2B e softwares complexos onde o primeiro acesso perde usuários e gera tickets de suporte.',sprint_1:'Auditoria de UX do fluxo de primeiro acesso, com os pontos de atrito mapeados',sprint_2:'Redesign do fluxo crítico, pronto para handoff de engenharia',sprint_3:'Vídeo de onboarding para o usuário ativar sem abrir ticket',sprint_quote:'Menos estética decorativa, mais clareza onde o cliente decide.',sprint_cta:'Agendar diagnóstico (15 min)',
  feat_kicker:'Trabalhos em destaque',feat_h2:'Cases completos, com começo, meio e fim',feat_p:'Problema, abordagem e resultado. Toque em um case para abrir a página dele.',
  feat_all_btn:'Ver todos os trabalhos',feat_note:'A capa do Agora é Manchete é uma proposta animada: o logotipo moderno nela é uma proposta de redesign, não o logotipo do cliente. A capa da Buzzvel será trocada pela imagem real assim que for liberada. As demais já são as imagens atuais do site.',
  all_kicker:'Arquivo',all_h2:'Todos os projetos da seleção',all_p:'Cada projeto com sua página. Filtre por área.',
@@ -1311,6 +1336,7 @@ function renderProjectPage(id){
       +'<div class="proj-block"><h4>'+t('d_did')+'</h4><ul>'+solucaoHtml+'</ul></div>')
   +'<div class="proj-block result"><h4>'+t('d_result')+'</h4><p>'+c.resultado+'</p></div>'
   + (id==='agora' ? diarioHtml() + mediaVideosHtml(id) : mediaHtml(id))
+  +'<p class="posture-quote">'+(LANG==='pt'?'Padrões servem ao usuário; quando o fluxo trava, eu questiono a premissa antes de redesenhar.':'Patterns serve the user; when the flow stalls, I question the premise before redesigning.')+'</p>'
   +'</div>'
   +'<div class="proj-nav">'
   +(prevC?'<button class="proj-nav-card" data-proj-nav="'+prevC.id+'" type="button"><span>← '+t('proj_prev')+'</span><strong>'+prevC.short+'</strong></button>':'')
@@ -1458,7 +1484,7 @@ function applyLang(){
  if(currentProjectId && currentPage==='project'){ renderProjectPage(currentProjectId); }
  var out=document.getElementById('msgOutput'); if(out&&!out.classList.contains('hidden')){out.classList.add('hidden'); out.textContent=''}
 }
-function setLang(l){ if(l===LANG)return; LANG=l; applyLang(); setTimeout(spawnShards,1650); }
+function setLang(l){ if(l===LANG)return; LANG=l; applyLang(); applyHomeVariant(); }
 
 /* VIEW SWITCHING
    currentPage tracks which view is showing: home, work, about or
@@ -1577,6 +1603,58 @@ function spawnShards(){
  }
 }
 setTimeout(spawnShards,1650);
+
+/* HOME VARIANTS: three homes, one per situation.
+   Default (no hash): Senior Product Designer, for hiring managers.
+   #sprint: B2B consulting sprint, for founders with urgent pain.
+   #breaking: the signature home, cracked word, impact, shards.
+   The posture quotes live outside the hero: in every case page
+   and in the sprint section, so the stance shows without the
+   toll of leading with it. */
+var HOME_VARIANTS={
+ produto:{
+  en:{eyebrow:'Senior Product Designer · Systems & Design Systems',title:'Solving complex product problems from discovery to handoff.',sub:'Dashboards, platforms, and design systems for INPE, ISU, and UNICAMP — aligning business, UX, and engineering in the same room.',lead:'',cta1:'View featured cases',cta2:'Resume & background'},
+  pt:{eyebrow:'Senior Product Designer · Sistemas & Design Systems',title:'Resolvo problemas complexos de produto, do discovery ao handoff.',sub:'Dashboards, plataformas e design systems para INPE, ISU e UNICAMP — conectando negócio, UX e engenharia na mesma mesa.',lead:'',cta1:'Ver cases em destaque',cta2:'Currículo & histórico'}
+ },
+ sprint:{
+  en:{eyebrow:'For B2B SaaS & complex software',title:'Unlock first-access activation in 15 days.',sub:'UX audit, critical flow redesign, and onboarding video to cut drop-off and support tickets — with zero engineering overhead.',lead:'',cta1:'See 15-day Sprint',cta2:'Book a 15-min diagnosis'},
+  pt:{eyebrow:'Para SaaS B2B e softwares complexos',title:'Destrave o primeiro acesso do seu sistema em 15 dias.',sub:'Auditoria de UX, redesign do fluxo crítico e vídeo de onboarding para reduzir abandono e tickets de suporte — sem travar engenharia.',lead:'',cta1:'Ver o Sprint de 15 dias',cta2:'Agendar diagnóstico (15 min)'}
+ },
+ breaking:{
+  en:{eyebrow:'Product Design · UX/UI · Design System · Motion',title:'Real Design Requires <span class="cracked" data-text="Breaking">Breaking</span> rules',sub:'Solving real problems, not only aesthetics.',lead:'I’m a senior designer with 20 years across tech, marketing and audiovisual. Platforms for <strong>INPE, ISU, UNICAMP and Buzzvel</strong>, always starting from the problem.',cta1:'See featured cases',cta2:'My resume'},
+  pt:{eyebrow:'Product Design · UX/UI · Design System · Motion',title:'Um design de verdade exige <span class="cracked" data-text="quebrar">quebrar</span> regras',sub:'Resolvendo problemas reais, não só estética.',lead:'Sou designer sênior, com 20 anos entre tecnologia, marketing e audiovisual. Plataformas para <strong>INPE, ISU, UNICAMP e Buzzvel</strong>, sempre a partir do problema.',cta1:'Ver cases em destaque',cta2:'Meu currículo'}
+ }
+};
+function homeVariant(){
+ var h=(window.location.hash||'').toLowerCase();
+ if(h.indexOf('sprint')>=0)return 'sprint';
+ if(h.indexOf('breaking')>=0)return 'breaking';
+ return 'produto';
+}
+function applyHomeVariant(){
+ var v=homeVariant(), d=HOME_VARIANTS[v][LANG];
+ document.body.classList.remove('variant-produto','variant-sprint','variant-breaking');
+ document.body.classList.add('variant-'+v);
+ document.getElementById('heroEyebrow').textContent=d.eyebrow;
+ document.getElementById('heroTitle').innerHTML=d.title;
+ document.getElementById('heroSub').textContent=d.sub;
+ var lead=document.getElementById('heroLead');
+ lead.innerHTML=d.lead; lead.style.display=d.lead?'':'none';
+ var c1=document.getElementById('heroCta1'), c2=document.getElementById('heroCta2');
+ c1.textContent=d.cta1; c2.textContent=d.cta2;
+ if(v==='sprint'){
+  c1.href='#sprint-detalhes'; c1.removeAttribute('data-nav');
+  c2.href='#contato'; c2.removeAttribute('data-nav');
+ }else{
+  c1.href='#trabalhos'; c1.removeAttribute('data-nav');
+  c2.href='#sobre'; c2.setAttribute('data-nav','about');
+ }
+ var sprintSec=document.getElementById('sprint-detalhes');
+ if(sprintSec)sprintSec.hidden=(v!=='sprint');
+ if(v==='breaking')setTimeout(spawnShards,1650);
+}
+window.addEventListener('hashchange',applyHomeVariant);
+applyHomeVariant();
 </script>
 </body>
 </html>
