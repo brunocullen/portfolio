@@ -426,7 +426,10 @@ footer a{font-weight:600;text-decoration:none}
 @keyframes statShineRev{from{background-position:-110% 0}to{background-position:110% 0}}
 @media (prefers-reduced-motion: reduce){.proj-stat strong.shine{animation:none}}
 .route-svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.route-from{color:var(--accent)}
+/* "discovery" also starts in the normal text color, turns
+   blue first, and only then the dot leaves it toward handoff. */
+.route-from{transition:color .45s ease}
+.route-from.started{color:var(--accent)}
 /* "handoff" starts in the normal text color and turns blue
    only when the traveling dot touches it. */
 .route-to{transition:color .45s ease}
@@ -1703,6 +1706,7 @@ function drawRoute(){
  pulse.style.opacity='0';
  svg.appendChild(path); svg.appendChild(pulse); svg.appendChild(dot);
  title.appendChild(svg);
+ setTimeout(function(){from.classList.add('started')},300);
  setTimeout(function(){
   path.style.transition='opacity .5s ease'; path.style.opacity='.85';
  },700);
