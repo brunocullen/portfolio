@@ -586,7 +586,7 @@ footer a{font-weight:600;text-decoration:none}
      home, work, about and case views without loading a new page. -->
 <header class="topbar">
   <div class="wrap topbar-in">
-    <a class="logo" href="#inicio" data-nav="home"><span>Bruno Cullen<small>Cleave Studios</small></span></a>
+    <a class="logo" href="#inicio" data-nav="home"><span>Bruno Cullen</span></a>
     <nav class="navlinks" aria-label="Main">
       <a href="#inicio" data-nav="home" data-i18n="nav_home">Home</a><a href="#todos" data-nav="work" data-i18n="nav_work">Work</a><a href="#sobre" data-nav="about" data-i18n="nav_about">About &amp; Resume</a>
     </nav>
@@ -779,12 +779,11 @@ footer a{font-weight:600;text-decoration:none}
   </section>
 </main>
 
-<!-- FOOTER: studio logo, copyright and back to top. -->
+<!-- FOOTER: copyright and back to top. -->
 <footer>
   <div class="wrap" style="display:block">
-    <div class="logo-band"><img src="assets/e156cfe8aef9ba2b.png" alt="Cleave Studios: Design. Insight. Growth"></div>
     <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center">
-    <p data-i18n="footer_l">© Bruno Cullen · Cleave Studios</p>
+    <p data-i18n="footer_l">© Bruno Cullen</p>
     <p><a href="#inicio" data-nav="home" data-i18n="footer_top">Back to top ↑</a></p>
     </div>
   </div>
@@ -881,7 +880,7 @@ en:{
  form_h:'Send a message',form_p:'Write to',form_p2:'or use the form below.',
  f_name:'Your name',f_name_ph:'E.g.: Ana, product manager',f_type:'Type of opportunity',opt1:'Senior role, Product Design / UX/UI',opt2:'Freelance / Project',opt3:'Platform consulting / Design System',opt4:'Video / Onboarding',opt5:'Other',
  f_msg:'Message',f_msg_ph:'Say in 2 or 3 lines what you need and the deadline...',form_btn:'Send message',
- footer_l:'© Bruno Cullen · Cleave Studios',footer_top:'Back to top ↑',footer_site:'Current site ↗',
+ footer_l:'© Bruno Cullen',footer_top:'Back to top ↑',footer_site:'Current site ↗',
  modal_cta:'I want a project like this',modal_back:'Back to projects',
  open_case:'Open case →',view_final:'Open project →',concept:'Concept',full_case:'Full case',campaigns:'Campaigns',
  d_briefing:'Reconstructed briefing',d_problem:'The problem',d_deliver:'Deliverables',d_did:'What I did',d_result:'Result',close:'Close',
@@ -932,7 +931,7 @@ pt:{
  form_h:'Enviar uma mensagem',form_p:'Escreva para',form_p2:'ou use o formulário abaixo.',
  f_name:'Seu nome',f_name_ph:'Ex.: Ana, gerente de produto',f_type:'Tipo de oportunidade',opt1:'Vaga sênior, Product Design / UX/UI',opt2:'Freela / Projeto',opt3:'Consultoria de plataforma / Design System',opt4:'Vídeo / Onboarding',opt5:'Outro',
  f_msg:'Mensagem',f_msg_ph:'Conte em 2 a 3 linhas o que você precisa e o prazo...',form_btn:'Enviar mensagem',
- footer_l:'© Bruno Cullen · Cleave Studios',footer_top:'Voltar ao topo ↑',footer_site:'Site atual ↗',
+ footer_l:'© Bruno Cullen',footer_top:'Voltar ao topo ↑',footer_site:'Site atual ↗',
  modal_cta:'Quero um projeto assim',modal_back:'Voltar aos projetos',
  open_case:'Abrir case →',view_final:'Abrir projeto →',concept:'Conceito',full_case:'Case completo',campaigns:'Campanhas',
  d_briefing:'Briefing reconstruído',d_problem:'O problema',d_deliver:'Entregas',d_did:'O que eu fiz',d_result:'Resultado',close:'Fechar',
@@ -1056,10 +1055,10 @@ function renderFeatured(){
  var CASES=CASES_DATA[LANG].filter(function(c){return isVisibleCase(c.id)});
  document.getElementById('featuredCases').innerHTML=CASES.map(function(c,i){
   var media=c.video
-   ? '<div class="case-media"><video src="'+c.video+'" poster="'+(c.img||'')+'" autoplay muted loop playsinline preload="auto" aria-label="'+c.alt+'"></video><span class="wm">© Bruno Cullen / Cleave Studios</span></div>'
+   ? '<div class="case-media"><video src="'+c.video+'" poster="'+(c.img||'')+'" autoplay muted loop playsinline preload="auto" aria-label="'+c.alt+'"></video><span class="wm">© Bruno Cullen</span></div>'
    : c.img
-   ? '<div class="case-media"><img src="'+c.img+'" alt="'+c.alt+'" loading="lazy"><span class="wm">© Bruno Cullen / Cleave Studios</span></div>'
-   : '<div class="case-media"><div class="case-media-fallback '+c.cls+'"><h3>'+c.short+'</h3></div><span class="wm">© Bruno Cullen / Cleave Studios</span></div>';
+   ? '<div class="case-media"><img src="'+c.img+'" alt="'+c.alt+'" loading="lazy"><span class="wm">© Bruno Cullen</span></div>'
+   : '<div class="case-media"><div class="case-media-fallback '+c.cls+'"><h3>'+c.short+'</h3></div><span class="wm">© Bruno Cullen</span></div>';
   var coverNoteHtml=c.coverNote?'<p class="cover-note"><strong>'+(LANG==='pt'?'Proposta de capa: ':'Cover proposal: ')+'</strong>'+c.coverNote.replace(/^(Proposta de capa: |Cover proposal: )/,'')+'</p>':'';
   return '<button class="case-card" style="--d:'+(i%2)*90+'ms" data-case="'+c.id+'">'+media+coverNoteHtml+'<div class="case-body"><p class="client-name">'+c.client+'</p><h3>'+c.title+'</h3><p class="desc">'+c.desc+'</p><div class="case-foot"><span class="tags">'+c.cats.join(' · ')+'</span><strong>'+t('open_case')+'</strong></div></div></button>'
  }).join('');
@@ -1313,10 +1312,10 @@ function renderProjectPage(id){
  var nextId=VISIBLE_CASE_IDS[(idx+1)%VISIBLE_CASE_IDS.length];
  var prevC=findCase(prevId), nextC=findCase(nextId);
  var heroHtml=c.video
-  ? '<div class="proj-hero-media"><video src="'+c.video+'" poster="'+(c.img||'')+'" autoplay muted loop playsinline preload="auto" aria-label="'+c.alt+'"></video><span class="wm">© Bruno Cullen / Cleave Studios</span></div>'
+  ? '<div class="proj-hero-media"><video src="'+c.video+'" poster="'+(c.img||'')+'" autoplay muted loop playsinline preload="auto" aria-label="'+c.alt+'"></video><span class="wm">© Bruno Cullen</span></div>'
   : c.img
-  ? '<div class="proj-hero-media"><img src="'+c.img+'" alt="'+c.alt+'"><span class="wm">© Bruno Cullen / Cleave Studios</span></div>'
-  : '<div class="proj-hero-media"><div class="proj-hero-fallback '+c.cls+'"><p class="fallback-kicker">'+c.tag+'</p><h2>'+c.short+'</h2></div><span class="wm">© Bruno Cullen / Cleave Studios</span></div>';
+  ? '<div class="proj-hero-media"><img src="'+c.img+'" alt="'+c.alt+'"><span class="wm">© Bruno Cullen</span></div>'
+  : '<div class="proj-hero-media"><div class="proj-hero-fallback '+c.cls+'"><p class="fallback-kicker">'+c.tag+'</p><h2>'+c.short+'</h2></div><span class="wm">© Bruno Cullen</span></div>';
  var coverNoteHtml=c.coverNote?'<div class="proj-cover-note"><p><strong>'+(LANG==='pt'?'Proposta de capa: ':'Cover proposal: ')+'</strong>'+c.coverNote.replace(/^(Proposta de capa: |Cover proposal: )/,'')+'</p></div>':'';
  var pillsHtml=c.cats.map(function(x){return pill(x)}).join('');
  var solucaoHtml=c.solucao.map(function(s){return '<li>'+s+'</li>'}).join('');
