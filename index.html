@@ -1665,7 +1665,12 @@ function applyHomeVariant(){
  var sprintSec=document.getElementById('sprint-detalhes');
  if(sprintSec)sprintSec.hidden=(v!=='sprint');
  if(v==='breaking')setTimeout(spawnShards,1650);
- if(v==='produto')requestAnimationFrame(drawRoute);
+ if(v==='produto'){
+  /* Wait for fonts and layout to settle before measuring the
+     words, otherwise the route is drawn from stale positions. */
+  var startRoute=function(){setTimeout(drawRoute,350)};
+  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(startRoute)}else{startRoute()}
+ }
 }
 window.addEventListener('hashchange',applyHomeVariant);
 applyHomeVariant();
@@ -1680,6 +1685,9 @@ function drawRoute(){
  var title=document.getElementById('heroTitle');
  var from=title.querySelector('.route-from'), to=title.querySelector('.route-to');
  if(!from||!to)return;
+ /* Never stack routes: a redraw replaces the previous one. */
+ title.querySelectorAll('.route-svg').forEach(function(el){el.remove()});
+ from.classList.remove('started'); to.classList.remove('arrived');
  var tr=title.getBoundingClientRect(), fr=from.getBoundingClientRect(), tor=to.getBoundingClientRect();
  var x1=fr.left-tr.left+fr.width/2, y1=fr.bottom-tr.top+6;
  var x2=tor.left-tr.left+tor.width/2, y2=tor.bottom-tr.top+6;
