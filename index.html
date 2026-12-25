@@ -425,6 +425,11 @@ footer a{font-weight:600;text-decoration:none}
 .proj-stat strong.shine-rev{animation-name:statShineRev}
 @keyframes statShineRev{from{background-position:-110% 0}to{background-position:110% 0}}
 @media (prefers-reduced-motion: reduce){.proj-stat strong.shine{animation:none}}
+.ink-underline{position:relative;white-space:nowrap}
+.ink-underline svg{position:absolute;left:-2%;bottom:-.14em;width:104%;height:.28em;overflow:visible;pointer-events:none}
+.ink-underline path{fill:none;stroke:var(--accent);stroke-width:5;stroke-linecap:round;stroke-dasharray:320;stroke-dashoffset:320;opacity:.9;animation:inkStroke .9s cubic-bezier(.22,.61,.36,1) .7s both}
+@keyframes inkStroke{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion: reduce){.ink-underline path{animation:none;stroke-dashoffset:0}}
 .posture-quote{font-size:clamp(19px,2.4vw,24px);line-height:1.5;font-weight:500;color:var(--ink);border-left:3px solid var(--accent);padding-left:18px;margin:36px 0;max-width:760px}
 .proj-stat span{display:block;margin-top:8px;font-size:13.5px;line-height:1.5;color:var(--muted)}
 @media(max-width:640px){.proj-stats{grid-template-columns:1fr}}
@@ -1616,8 +1621,8 @@ var HOME_VARIANTS={
   pt:{eyebrow:'Senior Product Designer · Sistemas & Design Systems',title:'Resolvo problemas complexos de produto, do discovery ao handoff.',sub:'Dashboards, plataformas e design systems para INPE, ISU e UNICAMP — conectando negócio, UX e engenharia na mesma mesa.',lead:'',cta1:'Ver cases em destaque',cta2:'Currículo & histórico'}
  },
  sprint:{
-  en:{eyebrow:'For B2B SaaS & complex software',title:'Unlock first-access activation in 15 days.',sub:'UX audit, critical flow redesign, and onboarding video to cut drop-off and support tickets — with zero engineering overhead.',lead:'',cta1:'See 15-day Sprint',cta2:'Book a 15-min diagnosis'},
-  pt:{eyebrow:'Para SaaS B2B e softwares complexos',title:'Destrave o primeiro acesso do seu sistema em 15 dias.',sub:'Auditoria de UX, redesign do fluxo crítico e vídeo de onboarding para reduzir abandono e tickets de suporte — sem travar engenharia.',lead:'',cta1:'Ver o Sprint de 15 dias',cta2:'Agendar diagnóstico (15 min)'}
+  en:{eyebrow:'For B2B SaaS & complex software',title:'Unlock first-access activation in <span class="ink-underline">15 days<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16 C 70 8, 150 20, 296 10"/></svg></span>.',sub:'UX audit, critical flow redesign, and onboarding video to cut drop-off and support tickets — with zero engineering overhead.',lead:'',cta1:'See 15-day Sprint',cta2:'Book a 15-min diagnosis'},
+  pt:{eyebrow:'Para SaaS B2B e softwares complexos',title:'Destrave o primeiro acesso do seu sistema em <span class="ink-underline">15 dias<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16 C 70 8, 150 20, 296 10"/></svg></span>.',sub:'Auditoria de UX, redesign do fluxo crítico e vídeo de onboarding para reduzir abandono e tickets de suporte — sem travar engenharia.',lead:'',cta1:'Ver o Sprint de 15 dias',cta2:'Agendar diagnóstico (15 min)'}
  },
  breaking:{
   en:{eyebrow:'Product Design · UX/UI · Design System · Motion',title:'Real Design Requires <span class="cracked" data-text="Breaking">Breaking</span> rules',sub:'Solving real problems, not only aesthetics.',lead:'I’m a senior designer with 20 years across tech, marketing and audiovisual. Platforms for <strong>INPE, ISU, UNICAMP and Buzzvel</strong>, always starting from the problem.',cta1:'See featured cases',cta2:'My resume'},
