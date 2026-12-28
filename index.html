@@ -439,6 +439,7 @@ footer a{font-weight:600;text-decoration:none}
 .ink-underline path{fill:none;stroke:var(--accent);stroke-width:5;stroke-linecap:round;stroke-dasharray:320;stroke-dashoffset:320;opacity:.9;animation:inkStroke .9s cubic-bezier(.22,.61,.36,1) .7s both}
 @keyframes inkStroke{to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion: reduce){.ink-underline path{animation:none;stroke-dashoffset:0}}
+.proj-proto-row{margin:0 0 36px}.proj-proto-row .btn{min-height:52px;padding:12px 28px;font-size:15px;border-radius:999px}
 .posture-quote{font-size:clamp(19px,2.4vw,24px);line-height:1.5;font-weight:500;color:var(--ink);border-left:3px solid var(--accent);padding-left:18px;margin:36px 0;max-width:760px}
 .proj-stat span{display:block;margin-top:8px;font-size:13.5px;line-height:1.5;color:var(--muted)}
 @media(max-width:640px){.proj-stats{grid-template-columns:1fr}}
@@ -1338,6 +1339,7 @@ function renderProjectPage(id){
   + heroHtml
   + coverNoteHtml
   +'<div class="proj-header"><p class="client-name">'+c.client+'</p><h1>'+c.title+'</h1><p class="lead">'+c.desc+'</p><div class="proj-meta-pills">'+pill(c.client,true)+pillsHtml+'</div></div>'
+  + (id==='placerh'?'<div class="proj-proto-row"><a class="btn btn-primary" href="prototipo-placehr/" target="_blank" rel="noopener">'+(LANG==='pt'?'Acessar Protótipo':'Open Prototype')+' ↗</a></div>':'')
   + (c.stats?'<div class="proj-stats">'+c.stats.map(function(x){return '<div class="proj-stat"><strong>'+x[0]+'</strong><span>'+x[1]+'</span></div>'}).join('')+'</div>':'')
   +'<div class="proj-meta-grid"><div class="proj-meta-cell"><span>'+t('proj_client')+'</span><strong>'+c.client+'</strong></div><div class="proj-meta-cell"><span>'+t('proj_scope')+'</span><p>'+c.cats.join(' · ')+'</p></div><div class="proj-meta-cell"><span>'+t('proj_deliver_short')+'</span><p>'+c.entregas+'</p></div></div>'
   +'<div class="proj-content">'
