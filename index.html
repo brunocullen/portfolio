@@ -14,8 +14,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" type="image/png" href="favicon.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon-bc.png">
+<link rel="apple-touch-icon" href="apple-touch-icon-bc.png">
 <title>Bruno Cullen | Senior Product Designer</title>
 <!-- Share preview: how the link looks on LinkedIn and WhatsApp. -->
 <meta name="description" content="Senior Product Designer. UX/UI, design systems and motion. Complete cases: PlaceRH, Agora é Manchete, SolarView and INPE.">
@@ -78,8 +78,12 @@ img{max-width:100%;display:block}
    overflows the phone width. */
 .topbar{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
 .topbar-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:62px}
-.logo{font-weight:600;font-size:17px;text-decoration:none;display:flex;align-items:center;letter-spacing:-.01em}
-.logo small{display:block;font-size:11px;color:var(--muted);font-weight:500;line-height:1.2}
+.logo{text-decoration:none;display:flex;align-items:center;color:var(--ink);flex-shrink:0}
+/* Wordmark logo: 'bruno cullen.' vector outlines with the diagonal cut
+   in the o and the blue full stop. Letters use currentColor so the
+   logo follows the light/dark theme; the dot stays brand blue. */
+.logo-svg{height:25px;width:auto;display:block}
+@media(max-width:480px){.logo-svg{height:22px}}
 .navlinks{display:none;gap:2px}
 @media(min-width:820px){.navlinks{display:flex}}
 .navlinks a{text-decoration:none;font-size:14px;font-weight:600;padding:9px 13px;border-radius:8px;color:var(--ink2)}
@@ -602,7 +606,7 @@ footer a{font-weight:600;text-decoration:none}
      home, work, about and case views without loading a new page. -->
 <header class="topbar">
   <div class="wrap topbar-in">
-    <a class="logo" href="#inicio" data-nav="home"><span>Bruno Cullen</span></a>
+    <a class="logo" href="#inicio" data-nav="home" aria-label="Bruno Cullen — home"><svg class="logo-svg" viewBox="40 -790 6080 820" role="img" aria-label="bruno cullen." focusable="false"><defs><mask id="logo-o-cut" maskUnits="userSpaceOnUse" x="40" y="-790" width="6080" height="820"><rect x="40" y="-790" width="6080" height="820" fill="#fff"/><rect x="2450" y="-481" width="340" height="52" fill="#000" transform="rotate(38 2620 -455)"/></mask></defs><g fill="currentColor" transform="scale(1 -1)" mask="url(#logo-o-cut)"><path transform="translate(0 0)" d="M189 577Q189 544 187 514Q185 484 184 468H189Q211 502 250 525Q290 548 352 548Q449 548 508 478Q568 408 568 270Q568 131 508 60Q448 -10 351 -10Q288 -10 250 12Q211 35 189 66H181L161 0H83V760H189ZM327 462Q249 462 219 416Q189 371 189 277V269Q189 176 218 126Q248 77 329 77Q393 77 426 127Q459 177 459 271Q459 462 327 462Z"/><path transform="translate(602 0)" d="M349 549Q363 549 380 548Q396 546 408 544L397 445Q371 452 343 452Q303 452 268 432Q232 412 210 374Q189 337 189 284V0H83V539H167L181 443H185Q211 486 252 518Q293 549 349 549Z"/><path transform="translate(1009 0)" d="M547 539V0H462L447 71H442Q416 29 370 10Q324 -10 273 -10Q178 -10 128 37Q78 84 78 186V539H185V202Q185 77 294 77Q377 77 409 126Q441 175 441 266V539Z"/><path transform="translate(1621 0)" d="M356 549Q450 549 500 502Q550 455 550 351V0H445V336Q445 462 334 462Q251 462 220 413Q189 364 189 272V0H83V539H167L182 467H188Q214 509 260 529Q305 549 356 549Z"/><path transform="translate(2233 0)" d="M558 270Q558 136 489 63Q420 -10 303 -10Q230 -10 174 23Q117 56 84 118Q52 181 52 270Q52 404 120 476Q188 549 306 549Q380 549 436 516Q493 484 526 422Q558 360 558 270ZM161 270Q161 179 196 128Q230 77 305 77Q380 77 414 128Q449 179 449 270Q449 362 414 412Q379 461 304 461Q229 461 195 412Q161 362 161 270Z"/><path transform="translate(3066 0)" d="M300 -10Q188 -10 120 56Q52 123 52 266Q52 366 85 428Q118 490 176 520Q234 549 308 549Q353 549 392 540Q432 530 458 518L426 432Q398 443 366 451Q335 459 307 459Q161 459 161 267Q161 175 197 127Q233 79 303 79Q348 79 382 89Q417 99 446 115V23Q417 6 383 -2Q349 -10 300 -10Z"/><path transform="translate(3538 0)" d="M547 539V0H462L447 71H442Q416 29 370 10Q324 -10 273 -10Q178 -10 128 37Q78 84 78 186V539H185V202Q185 77 294 77Q377 77 409 126Q441 175 441 266V539Z"/><path transform="translate(4150 0)" d="M189 0H83V760H189Z"/><path transform="translate(4404 0)" d="M189 0H83V760H189Z"/><path transform="translate(4658 0)" d="M295 549Q401 549 462 484Q523 418 523 305V247H161Q163 164 204 120Q246 76 321 76Q373 76 414 86Q454 95 497 114V26Q456 8 415 -1Q374 -10 317 -10Q238 -10 178 21Q119 52 86 114Q52 175 52 265Q52 356 82 419Q113 482 168 516Q222 549 295 549ZM295 467Q238 467 204 430Q169 393 163 325H417Q416 388 386 428Q357 467 295 467Z"/><path transform="translate(5212 0)" d="M356 549Q450 549 500 502Q550 455 550 351V0H445V336Q445 462 334 462Q251 462 220 413Q189 364 189 272V0H83V539H167L182 467H188Q214 509 260 529Q305 549 356 549Z"/></g><circle cx="5947" cy="-95" r="95" fill="#2563EB"/></svg></a>
     <nav class="navlinks" aria-label="Main">
       <a href="#inicio" data-nav="home" data-i18n="nav_home">Home</a><a href="#todos" data-nav="work" data-i18n="nav_work">Work</a><a href="#sobre" data-nav="about" data-i18n="nav_about">About &amp; Resume</a>
     </nav>
