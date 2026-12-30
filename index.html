@@ -634,7 +634,7 @@ footer a{font-weight:600;text-decoration:none}
           <p class="hero-lead" id="heroLead">I’m a senior designer with 20 years across tech, marketing and audiovisual. Platforms for <strong>INPE, ISU, UNICAMP and Buzzvel</strong>, always starting from the problem.</p>
           <div class="hero-ctas">
             <a class="btn btn-accent" href="#trabalhos" id="heroCta1">See featured cases</a>
-            <a class="btn btn-ghost" href="#sobre" id="heroCta2">My resume</a>
+            <a class="btn btn-ghost" href="#sobre" id="heroCta2" data-nav="about">My resume</a>
           </div>
           <div class="hero-meta">
             <span class="chip"><i></i> <span data-i18n="hero_chip1">Available for projects and senior roles</span></span>
@@ -1517,6 +1517,10 @@ function setLang(l){ if(l===LANG)return; LANG=l; applyLang(); applyHomeVariant()
    project. applyArchiveVisibility() hides the archive links and
    the "see all work" button while the archive is switched off. */
 var currentPage='home';
+/* Which home variant the visitor arrived on. Kept in memory so
+   in-page hashes (#sobre, #contato, #trabalhos) never drop the
+   visitor onto a different home. */
+var currentVariant=null;
 function applyArchiveVisibility(){
  document.querySelectorAll('[data-nav="work"]').forEach(function(el){el.classList.toggle('hidden',!SHOW_WORK_ARCHIVE)});
  var wrap=document.getElementById('seeAllWorkWrap'); if(wrap)wrap.classList.toggle('hidden',!SHOW_WORK_ARCHIVE);
@@ -1538,9 +1542,25 @@ function showPage(p,scrollId){
  observeReveals();
 }
 /* Navigation clicks: every data-nav link switches views in place
-   instead of reloading, and closes the mobile menu. */
-document.querySelectorAll('[data-nav]').forEach(function(a){
- a.addEventListener('click',function(e){e.preventDefault();showPage(a.getAttribute('data-nav'),a.getAttribute('data-scroll')||null);var mn=document.getElementById('mobileNav');if(mn){mn.classList.remove('open')}});
+   instead of reloading, and closes the mobile menu. One delegated
+   listener on the document, so links whose data-nav is set later
+   by applyHomeVariant() (the hero resume button) work too.
+   Opening About writes the variant into the hash (#sobre on the
+   default home, #breaking/sobre, #sprint/sobre), so a copied
+   link, the back button and returning Home all stay on the home
+   the visitor arrived on. No link ever points between homes. */
+document.addEventListener('click',function(e){
+ var a=(e.target&&e.target.closest)?e.target.closest('[data-nav]'):null;
+ if(!a)return;
+ e.preventDefault();
+ var nav=a.getAttribute('data-nav'), scroll=a.getAttribute('data-scroll')||null;
+ var v=currentVariant||'produto';
+ try{
+  if(nav==='about'){history.pushState(null,'',v==='produto'?'#sobre':'#'+v+'/sobre')}
+  else if(nav==='home'){history.pushState(null,'',scroll?(v==='produto'?'#'+scroll:'#'+v+'/'+scroll):(v==='produto'?'#inicio':'#'+v))}
+ }catch(err){}
+ showPage(nav,scroll);
+ var mn=document.getElementById('mobileNav');if(mn){mn.classList.remove('open')}
 });
 
 /* STARTUP, in order: apply the archive switch, render the featured
@@ -1655,10 +1675,15 @@ function homeVariant(){
  var h=(window.location.hash||'').toLowerCase();
  if(h.indexOf('sprint')>=0)return 'sprint';
  if(h.indexOf('breaking')>=0)return 'breaking';
+ /* In-page hashes (#sobre, #contato, #trabalhos) carry no variant:
+    keep the home the visitor is already on instead of resetting
+    to the default one. */
+ if(currentVariant)return currentVariant;
  return 'produto';
 }
 function applyHomeVariant(){
  var v=homeVariant(), d=HOME_VARIANTS[v][LANG];
+ currentVariant=v;
  document.body.classList.remove('variant-produto','variant-sprint','variant-breaking');
  document.body.classList.add('variant-'+v);
  document.getElementById('heroEyebrow').textContent=d.eyebrow;
@@ -1685,8 +1710,24 @@ function applyHomeVariant(){
   if(document.fonts&&document.fonts.ready){document.fonts.ready.then(startRoute)}else{startRoute()}
  }
 }
-window.addEventListener('hashchange',applyHomeVariant);
+/* routeHash(): the hash also names the view, so a pasted #sobre
+   link opens About & Resume on load (not the top of the home),
+   #breaking/sobre keeps the signature home behind it, and the
+   back button returning to #breaking, #sprint or #inicio lands
+   back on that same home. Anchor hashes inside the home view
+   (#trabalhos, #sprint-detalhes) are left to the browser. */
+function routeHash(){
+ var h=(window.location.hash||'').toLowerCase();
+ if(h.indexOf('sobre')>=0){showPage('about');return}
+ if(h===''||h==='#inicio'||h==='#sprint'||h==='#breaking'||h.indexOf('contato')>=0){
+  if(currentPage==='about'||currentPage==='project'){
+   showPage('home',h.indexOf('contato')>=0?'contato':null);
+  }
+ }
+}
+window.addEventListener('hashchange',function(){applyHomeVariant();routeHash()});
 applyHomeVariant();
+routeHash();
 
 /* drawRoute(): on the product home, a dotted route travels
    from "discovery" to "handoff" under the headline, with a dot
